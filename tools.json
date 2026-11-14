@@ -1,0 +1,14 @@
+{
+  "_note": "The list bin/catalogue builds catalogue.json from. Facts only: what each tool is called, its one job, and where it lives. A tool is listed as coming until its repo is public and has a published release.",
+  "tools": [
+    { "id": "justfits", "product": "Just Fits", "job": "Make a file small enough to send.", "repo": "ponder-dev/just-fits" },
+    { "id": "justjpeg", "product": "Just JPEG", "job": "Convert HEIC photos and camera RAW files to JPEG or PNG, thousands at a time.", "repo": "ponder-dev/just-jpeg" },
+    { "id": "justcut", "product": "Just Cut", "job": "Cut a video down and put the pieces in order.", "repo": "ponder-dev/just-cut" },
+    { "id": "justcolor", "product": "Just Color", "job": "Make a video look right.", "repo": "ponder-dev/just-color" },
+    { "id": "justsound", "product": "Just Sound", "job": "Make the audio in a video sound right.", "repo": "ponder-dev/just-sound" },
+    { "id": "justcaption", "product": "Just Caption", "job": "Put captions on a video.", "repo": "ponder-dev/just-caption" },
+    { "id": "justoverlay", "product": "Just Overlay", "job": "Put things on top of a video.", "repo": "ponder-dev/just-overlay" },
+    { "id": "justzip", "product": "Just Zip", "job": "Make an archive the other person can actually open.", "repo": "ponder-dev/just-zip" },
+    { "id": "justtoolbelt", "product": "Just Tool Belt", "job": "Install the Just tools, keep them current if you ask it to, and run them alone or as a workflow.", "repo": "ponder-dev/just-tool-belt" }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "schema": "ponderdev.catalogue/1",
+  "serial": 1,
+  "generated": "2026-11-14T00:15:26.682Z",
+  "tools": [
+    {
+      "id": "justfits",
+      "product": "Just Fits",
+      "job": "Make a file small enough to send.",
+      "status": "released",
+      "page": "https://ponderdev.com/tools/justfits",
+      "assets": {
+        "linux-x86_64": {
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.1.0/JustFits-linux-x86_64.tar.gz",
+          "sha256": "3bb7dfad63261105e61e345e9ea7f8452400bf78de3f72d78ff0e9ae6ceb03e0",
+          "bytes": 177449236
+        }
+      },
+      "needs": [],
+      "repo": "https://github.com/ponder-dev/just-fits",
+      "version": "1.1.0",
+      "released": "2026-08-10",
+      "downloads": {
+        "mac-dmg": {
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.1.0/JustFits-mac.dmg",
+          "sha256": "e6b95103283b36393386c671ab7e6e23ae28717889118be40d09533bda88f69a",
+          "bytes": 314478163
+        },
+        "windows-setup": {
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.1.0/JustFits-windows-setup.exe",
+          "sha256": "808e82aef8b66dadb2b8b202dcd9be5624a3a1a9e3255d07fbd27ae3b26f3e43",
+          "bytes": 180366939
+        },
+        "windows-portable": {
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.1.0/JustFits-windows-portable.exe",
+          "sha256": "a756f5b91789dcd6a8a51f435e064f8babcf1a7ce36abb2461d40058b152077d",
+          "bytes": 180112952
+        },
+        "linux-appimage": {
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.1.0/JustFits-linux-x86_64.AppImage",
+          "sha256": "792fec96b0f033b8ad1ee92ad9ca0d3c5f701f41e5a59be41623ce6807ff0dc2",
+          "bytes": 187462156
+        },
+        "linux-tar": {
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.1.0/JustFits-linux-x86_64.tar.gz",
+          "sha256": "3bb7dfad63261105e61e345e9ea7f8452400bf78de3f72d78ff0e9ae6ceb03e0",
+          "bytes": 177449236
+        }
+      }
+    },
+    {
+      "id": "justjpeg",
+      "product": "Just JPEG",
+      "job": "Convert HEIC photos and camera RAW files to JPEG or PNG, thousands at a time.",
+      "status": "released",
+      "page": "https://ponderdev.com/tools/justjpeg",
+      "assets": {
+        "linux-x86_64": {
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.1.0/JustJPEG-linux-x86_64.tar.gz",
+          "sha256": "b4435c9da6ba655e0ec60f4e26a758ee2459bb539f685c8cde0766099e54b183",
+          "bytes": 124790281
+        }
+      },
+      "needs": [],
+      "repo": "https://github.com/ponder-dev/just-jpeg",
+      "version": "1.1.0",
+      "released": "2026-08-10",
+      "downloads": {
+        "mac-dmg": {
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.1.0/JustJPEG-mac.dmg",
+          "sha256": "75defdd6f420f2ee875fe3c3a53b9a17358462f45a4652149a48858b6157ee7e",
+          "bytes": 221147522
+        },
+        "windows-setup": {
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.1.0/JustJPEG-windows-setup.exe",
+          "sha256": "e56a0c80227f15e15e82cedff7a393b7d51e96dee8bbc760d7e47fa91b7984ec",
+          "bytes": 102770814
+        },
+        "windows-portable": {
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.1.0/JustJPEG-windows-portable.exe",
+          "sha256": "c016f06d5b581006b22c5003c9a5c6bf0cd2e4cf9bc10ddf45696732c02cad3f",
+          "bytes": 102531573
+        },
+        "linux-appimage": {
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.1.0/JustJPEG-linux-x86_64.AppImage",
+          "sha256": "018a641e8d206be99b901fbb713611fef58c63bf8b2efc8142fb08fcdef258b9",
+          "bytes": 132005441
+        },
+        "linux-tar": {
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.1.0/JustJPEG-linux-x86_64.tar.gz",
+          "sha256": "b4435c9da6ba655e0ec60f4e26a758ee2459bb539f685c8cde0766099e54b183",
+          "bytes": 124790281
+        }
+      }
+    },
+    {
+      "id": "justcut",
+      "product": "Just Cut",
+      "job": "Cut a video down and put the pieces in order.",
+      "status": "coming",
+      "page": "https://ponderdev.com/tools/justcut",
+      "assets": {},
+      "needs": [],
+      "repo": "https://github.com/ponder-dev/just-cut"
+    },
+    {
+      "id": "justcolor",
+      "product": "Just Color",
+      "job": "Make a video look right.",
+      "status": "coming",
+      "page": "https://ponderdev.com/tools/justcolor",
+      "assets": {},
+      "needs": [],
+      "repo": "https://github.com/ponder-dev/just-color"
+    },
+    {
+      "id": "justsound",
+      "product": "Just Sound",
+      "job": "Make the audio in a video sound right.",
+      "status": "coming",
+      "page": "https://ponderdev.com/tools/justsound",
+      "assets": {},
+      "needs": [],
+      "repo": "https://github.com/ponder-dev/just-sound"
+    },
+    {
+      "id": "justcaption",
+      "product": "Just Caption",
+      "job": "Put captions on a video.",
+      "status": "coming",
+      "page": "https://ponderdev.com/tools/justcaption",
+      "assets": {},
+      "needs": [],
+      "repo": "https://github.com/ponder-dev/just-caption"
+    },
+    {
+      "id": "justoverlay",
+      "product": "Just Overlay",
+      "job": "Put things on top of a video.",
+      "status": "coming",
+      "page": "https://ponderdev.com/tools/justoverlay",
+      "assets": {},
+      "needs": [],
+      "repo": "https://github.com/ponder-dev/just-overlay"
+    },
+    {
+      "id": "justzip",
+      "product": "Just Zip",
+      "job": "Make an archive the other person can actually open.",
+      "status": "coming",
+      "page": "https://ponderdev.com/tools/justzip",
+      "assets": {},
+      "needs": [],
+      "repo": "https://github.com/ponder-dev/just-zip"
+    },
+    {
+      "id": "justtoolbelt",
+      "product": "Just Tool Belt",
+      "job": "Install the Just tools, keep them current if you ask it to, and run them alone or as a workflow.",
+      "status": "coming",
+      "page": "https://ponderdev.com/tools/justtoolbelt",
+      "assets": {},
+      "needs": [],
+      "repo": "https://github.com/ponder-dev/just-tool-belt"
+    }
+  ]
+}
