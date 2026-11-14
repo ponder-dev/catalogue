@@ -1,0 +1,266 @@
+{
+  "schema": "ponderdev.cli-describe/1",
+  "name": "justfits",
+  "product": "Just Fits",
+  "version": "1.2.0",
+  "licence": "GPL-3.0-or-later",
+  "command": "justfits",
+  "job": "Make a video or image small enough to send, under an exact size limit.",
+  "network": false,
+  "accepts": {
+    "mediaTypes": [
+      "video/*",
+      "image/*"
+    ],
+    "extensions": [
+      ".mp4",
+      ".mov",
+      ".m4v",
+      ".mkv",
+      ".webm",
+      ".avi",
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp",
+      ".gif"
+    ]
+  },
+  "emits": {
+    "mediaTypes": [
+      "video/mp4",
+      "image/jpeg"
+    ],
+    "extensions": [
+      ".mp4",
+      ".jpg"
+    ]
+  },
+  "arguments": [
+    {
+      "name": "file",
+      "type": "path",
+      "required": false,
+      "repeatable": false,
+      "help": "the file to shrink. \"-\" or none reads stdin"
+    }
+  ],
+  "options": [
+    {
+      "flags": [
+        "--to"
+      ],
+      "name": "to",
+      "metavar": "target",
+      "type": "string",
+      "default": "discord",
+      "help": "where it is going, or a plain size like 25MB",
+      "values": [
+        "discord",
+        "discord-basic",
+        "discord-boost3",
+        "discord-nitro",
+        "gmail",
+        "outlook",
+        "whatsapp",
+        "signal",
+        "imessage",
+        "slack",
+        "telegram"
+      ],
+      "valuesOpen": true
+    },
+    {
+      "flags": [
+        "-o",
+        "--output",
+        "--out"
+      ],
+      "name": "output",
+      "metavar": "path",
+      "type": "path",
+      "default": null,
+      "help": "where to write it. \"-\" means stdout. default: beside the input as name-fits.mp4"
+    },
+    {
+      "flags": [
+        "--json"
+      ],
+      "name": "json",
+      "type": "boolean",
+      "help": "results as JSON lines on stdout (stderr when the file goes to stdout)"
+    },
+    {
+      "flags": [
+        "--progress"
+      ],
+      "name": "progress",
+      "type": "boolean",
+      "help": "with --json, progress as JSON lines on stderr"
+    },
+    {
+      "flags": [
+        "--dry-run"
+      ],
+      "name": "dry-run",
+      "type": "boolean",
+      "help": "say what would happen and write nothing"
+    },
+    {
+      "flags": [
+        "-q",
+        "--quiet"
+      ],
+      "name": "quiet",
+      "type": "boolean",
+      "help": "nothing on stderr but errors"
+    },
+    {
+      "flags": [
+        "-h",
+        "--help"
+      ],
+      "name": "help",
+      "type": "boolean",
+      "help": "this, and nothing else"
+    },
+    {
+      "flags": [
+        "-V",
+        "--version"
+      ],
+      "name": "version",
+      "type": "boolean",
+      "help": "the version number"
+    },
+    {
+      "flags": [
+        "--describe"
+      ],
+      "name": "describe",
+      "type": "boolean",
+      "help": "what this command line accepts, as JSON"
+    }
+  ],
+  "targets": [
+    {
+      "id": "discord",
+      "bytes": 10000000,
+      "label": "Discord, free account"
+    },
+    {
+      "id": "discord-basic",
+      "bytes": 50000000,
+      "label": "Discord Nitro Basic"
+    },
+    {
+      "id": "discord-boost3",
+      "bytes": 100000000,
+      "label": "Discord, level 3 boosted server"
+    },
+    {
+      "id": "discord-nitro",
+      "bytes": 500000000,
+      "label": "Discord Nitro"
+    },
+    {
+      "id": "gmail",
+      "bytes": 18248175,
+      "label": "Gmail"
+    },
+    {
+      "id": "outlook",
+      "bytes": 14598540,
+      "label": "Outlook and Microsoft 365"
+    },
+    {
+      "id": "whatsapp",
+      "bytes": 16000000,
+      "label": "WhatsApp video"
+    },
+    {
+      "id": "signal",
+      "bytes": 100000000,
+      "label": "Signal"
+    },
+    {
+      "id": "imessage",
+      "bytes": 100000000,
+      "label": "iMessage"
+    },
+    {
+      "id": "slack",
+      "bytes": 1000000000,
+      "label": "Slack"
+    },
+    {
+      "id": "telegram",
+      "bytes": 2000000000,
+      "label": "Telegram"
+    }
+  ],
+  "output": {
+    "video": "name-fits.mp4 beside the input",
+    "picture": "name-fits.jpg beside the input",
+    "taken": "name-fits 2.mp4, then 3, never over an existing file"
+  },
+  "result": {
+    "fields": {
+      "input": "path",
+      "output": "path",
+      "path": "path",
+      "before": "integer",
+      "after": "integer",
+      "target": "integer",
+      "attempts": "integer",
+      "width": "integer",
+      "height": "integer"
+    }
+  },
+  "needs": [
+    {
+      "id": "ffmpeg",
+      "kind": "binary",
+      "bundled": "in the desktop app; the npm install uses ffmpeg from the PATH"
+    }
+  ],
+  "io": {
+    "stdin": "read when the file is \"-\", or when no file is named and stdin is not a terminal (gives up after 10 seconds of nothing)",
+    "stdout": "the file itself with -o -, or when the input came from stdin and no -o was given; otherwise JSON lines with --json, otherwise nothing",
+    "stderr": "progress and messages for people; JSON lines when stdout carries the file"
+  },
+  "exitCodes": [
+    {
+      "code": 0,
+      "meaning": "Done, or it already fit."
+    },
+    {
+      "code": 1,
+      "meaning": "Failed. Nothing usable was written."
+    },
+    {
+      "code": 2,
+      "meaning": "Usage: a bad option, a missing value, an unknown target or a missing input. Nothing was started."
+    },
+    {
+      "code": 4,
+      "meaning": "Done, but still over the target after every try. The closest result was written."
+    },
+    {
+      "code": 129,
+      "meaning": "Stopped by a hang-up. Part files removed."
+    },
+    {
+      "code": 130,
+      "meaning": "Stopped with Ctrl-C. Part files removed."
+    },
+    {
+      "code": 143,
+      "meaning": "Stopped by a terminate signal. Part files removed."
+    }
+  ],
+  "guarantees": [
+    "never writes over an input or an existing file",
+    "nothing is uploaded"
+  ]
+}

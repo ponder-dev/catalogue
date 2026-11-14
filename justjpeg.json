@@ -1,0 +1,232 @@
+{
+  "schema": "ponderdev.cli-describe/1",
+  "name": "justjpeg",
+  "product": "Just JPEG",
+  "version": "1.2.0",
+  "licence": "GPL-3.0-or-later",
+  "command": "justjpeg",
+  "job": "Convert HEIC and other photos to JPEG or PNG, keeping dates and cameras.",
+  "network": false,
+  "accepts": {
+    "mediaTypes": [
+      "image/heic",
+      "image/heif",
+      "image/avif",
+      "image/jpeg",
+      "image/png",
+      "image/tiff",
+      "image/webp"
+    ],
+    "extensions": [
+      ".heic",
+      ".heif",
+      ".avif",
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".tif",
+      ".tiff",
+      ".webp"
+    ]
+  },
+  "emits": {
+    "mediaTypes": [
+      "image/jpeg",
+      "image/png"
+    ],
+    "extensions": [
+      ".jpg",
+      ".png"
+    ]
+  },
+  "arguments": [
+    {
+      "name": "input",
+      "type": "path",
+      "required": false,
+      "repeatable": true,
+      "help": "files or folders. None reads one image from stdin"
+    }
+  ],
+  "options": [
+    {
+      "flags": [
+        "-f",
+        "--format"
+      ],
+      "name": "format",
+      "metavar": "jpeg|png",
+      "type": "string",
+      "values": [
+        "jpeg",
+        "png"
+      ],
+      "default": "jpeg",
+      "help": "what to write"
+    },
+    {
+      "flags": [
+        "-q",
+        "--quality"
+      ],
+      "name": "quality",
+      "metavar": "40-100",
+      "type": "integer",
+      "range": [
+        40,
+        100
+      ],
+      "default": 85,
+      "help": "jpeg quality, the app's default"
+    },
+    {
+      "flags": [
+        "-s",
+        "--size"
+      ],
+      "name": "size",
+      "metavar": "pixels",
+      "type": "integer",
+      "default": 0,
+      "help": "shrink so the long edge is at most this. 0 keeps the size"
+    },
+    {
+      "flags": [
+        "-o",
+        "--out",
+        "--output"
+      ],
+      "name": "output",
+      "metavar": "dir",
+      "type": "path",
+      "default": null,
+      "help": "the folder to write into. default: beside each original"
+    },
+    {
+      "flags": [
+        "--strip"
+      ],
+      "name": "strip",
+      "type": "boolean",
+      "help": "drop the metadata (date, camera, location)"
+    },
+    {
+      "flags": [
+        "--best"
+      ],
+      "name": "best",
+      "type": "boolean",
+      "help": "full colour resolution, slower, for keepers"
+    },
+    {
+      "flags": [
+        "--overwrite"
+      ],
+      "name": "overwrite",
+      "type": "boolean",
+      "help": "replace this tool's own earlier output instead of renaming. Never an original"
+    },
+    {
+      "flags": [
+        "--dry-run"
+      ],
+      "name": "dry-run",
+      "type": "boolean",
+      "help": "say what would be written, and write nothing"
+    },
+    {
+      "flags": [
+        "--json"
+      ],
+      "name": "json",
+      "type": "boolean",
+      "help": "one JSON line per file, then a done line"
+    },
+    {
+      "flags": [
+        "--quiet"
+      ],
+      "name": "quiet",
+      "type": "boolean",
+      "help": "say nothing but errors"
+    },
+    {
+      "flags": [
+        "-h",
+        "--help"
+      ],
+      "name": "help",
+      "type": "boolean",
+      "help": "this, and nothing else"
+    },
+    {
+      "flags": [
+        "-V",
+        "--version"
+      ],
+      "name": "version",
+      "type": "boolean",
+      "help": "the version number"
+    },
+    {
+      "flags": [
+        "--describe"
+      ],
+      "name": "describe",
+      "type": "boolean",
+      "help": "what this command line accepts, as JSON"
+    }
+  ],
+  "result": {
+    "fields": {
+      "input": "path",
+      "output": "path",
+      "in": "path",
+      "out": "path",
+      "width": "integer",
+      "height": "integer",
+      "bytes": "integer"
+    }
+  },
+  "needs": [],
+  "io": {
+    "stdin": "one image, read when no input is named and stdin is not a terminal (gives up after 10 seconds of nothing)",
+    "stdout": "the converted image when reading stdin (any --format; --json is not printed then, there is nowhere for it to go), otherwise JSON lines with --json, otherwise nothing",
+    "stderr": "a line per file for people, and errors"
+  },
+  "exitCodes": [
+    {
+      "code": 0,
+      "meaning": "Done: everything converted, or skipped on purpose."
+    },
+    {
+      "code": 1,
+      "meaning": "Failed. Nothing was converted."
+    },
+    {
+      "code": 2,
+      "meaning": "Usage: a bad option or value, or no input. Nothing was started."
+    },
+    {
+      "code": 3,
+      "meaning": "Partly done: some files converted and some failed."
+    },
+    {
+      "code": 129,
+      "meaning": "Stopped by a hang-up. No half-written file is left."
+    },
+    {
+      "code": 130,
+      "meaning": "Stopped with Ctrl-C. No half-written file is left."
+    },
+    {
+      "code": 143,
+      "meaning": "Stopped by a terminate signal. No half-written file is left."
+    }
+  ],
+  "guarantees": [
+    "never writes over an original",
+    "writes to a temporary name and renames, so a stopped run leaves no half image",
+    "nothing is uploaded"
+  ]
+}
