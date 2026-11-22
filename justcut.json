@@ -1,0 +1,353 @@
+{
+  "schema": "ponderdev.cli-describe/1",
+  "name": "justcut",
+  "product": "Just Cut",
+  "version": "1.0.0",
+  "licence": "GPL-3.0-or-later",
+  "kit": "1.0.0",
+  "command": "justcut",
+  "job": "Cut a video down and put the pieces in order.",
+  "network": false,
+  "accepts": {
+    "mediaTypes": [
+      "video/*"
+    ],
+    "extensions": [
+      ".mp4",
+      ".mov",
+      ".m4v",
+      ".mkv",
+      ".webm",
+      ".avi",
+      ".mpg",
+      ".mpeg",
+      ".wmv",
+      ".flv"
+    ]
+  },
+  "emits": {
+    "mediaTypes": [
+      "video/mp4"
+    ],
+    "extensions": [
+      ".mp4"
+    ]
+  },
+  "arguments": [
+    {
+      "name": "clip",
+      "type": "path",
+      "required": true,
+      "repeatable": true,
+      "help": "a video file, or a folder, which means the videos inside it (subfolders too; hidden files passed over) in the order a file browser lists them, with any clip options after the folder applied to each of them. --job takes files only. Clips are joined in the order they are named, and any clip option written after a clip describes that clip. Whether a file is a clip is decided by reading it, not by its name: anything ffmpeg reads as moving picture is one, and a still picture is refused."
+    }
+  ],
+  "options": [
+    {
+      "flags": [
+        "--trim"
+      ],
+      "name": "trim",
+      "metavar": "start:end",
+      "section": "Clips",
+      "scope": "clip",
+      "type": "timespan",
+      "repeatable": true,
+      "help": "the part to keep. Each side is seconds, mm:ss or hh:mm:ss, and both sides are written the same way so the colon in the middle is never ambiguous. Leave a side off for \"from the start\" or \"to the end\": \":30\" is the first 30 seconds, \"1:00:\" is from one minute onwards."
+    },
+    {
+      "flags": [
+        "--speed"
+      ],
+      "name": "speed",
+      "metavar": "n",
+      "section": "Clips",
+      "scope": "clip",
+      "type": "number",
+      "repeatable": true,
+      "range": {
+        "min": 0.1,
+        "max": 10
+      },
+      "default": 1,
+      "help": "playback speed from 0.1 to 10. 1 leaves it alone."
+    },
+    {
+      "flags": [
+        "--transition"
+      ],
+      "name": "transition",
+      "metavar": "name",
+      "section": "Clips",
+      "scope": "clip or whole edit",
+      "type": "enum",
+      "repeatable": true,
+      "values": [
+        "cut",
+        "fade",
+        "slide"
+      ],
+      "default": "cut",
+      "help": "how this clip joins the one before it. Given before any clip it sets the join for the whole edit."
+    },
+    {
+      "flags": [
+        "--format"
+      ],
+      "name": "format",
+      "metavar": "name",
+      "section": "Whole edit",
+      "scope": "whole edit",
+      "type": "enum",
+      "repeatable": false,
+      "values": [
+        "source",
+        "vertical",
+        "square",
+        "wide"
+      ],
+      "default": "source",
+      "help": "what shape to finish in."
+    },
+    {
+      "flags": [
+        "--pan"
+      ],
+      "name": "pan",
+      "metavar": "x,y",
+      "section": "Whole edit",
+      "scope": "whole edit",
+      "type": "point",
+      "repeatable": false,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "default": "0.5,0.5",
+      "help": "where to sit the picture when reframing crops it, 0 to 1 on each axis. Default 0.5,0.5, the middle."
+    },
+    {
+      "flags": [
+        "-o",
+        "--output"
+      ],
+      "name": "output",
+      "metavar": "path",
+      "section": "Output",
+      "scope": "whole edit",
+      "type": "path",
+      "repeatable": false,
+      "default": null,
+      "help": "where to write, a name ending in .mp4. Defaults to name-edit.mp4 beside the first clip, then name-edit 2.mp4 and so on. Never a clip, and never a file that is already there: it refuses instead of overwriting. Not \"-\": an MP4 cannot be read before it is finished."
+    },
+    {
+      "flags": [
+        "--job"
+      ],
+      "name": "job",
+      "metavar": "path|-",
+      "section": "Whole edit",
+      "scope": "whole edit",
+      "type": "path",
+      "repeatable": false,
+      "help": "read the whole edit from a project file instead of from flags, \"-\" for standard input, which is the only time standard input is read. Flags given as well win, so a saved project can be re-run to another shape."
+    },
+    {
+      "flags": [
+        "--lossless"
+      ],
+      "name": "lossless",
+      "metavar": null,
+      "section": "Output",
+      "scope": "whole edit",
+      "type": "boolean",
+      "repeatable": false,
+      "default": false,
+      "help": "write a lossless intermediate instead of a file to send: the same MP4, with H.264 at -qp 0 and ALAC sound. Often ten times the size, and not every player opens it. For a step in the middle of a chain of tools."
+    },
+    {
+      "flags": [
+        "--json"
+      ],
+      "name": "json",
+      "metavar": null,
+      "section": "Output",
+      "scope": "whole edit",
+      "type": "boolean",
+      "repeatable": false,
+      "default": false,
+      "help": "results as JSON lines on stdout instead of the bare path: a result line, or an error line, then a done line."
+    },
+    {
+      "flags": [
+        "--progress"
+      ],
+      "name": "progress",
+      "metavar": null,
+      "section": "Output",
+      "scope": "whole edit",
+      "type": "boolean",
+      "repeatable": false,
+      "default": false,
+      "help": "with --json, progress as JSON lines on stderr."
+    },
+    {
+      "flags": [
+        "--dry-run"
+      ],
+      "name": "dry-run",
+      "metavar": null,
+      "section": "Output",
+      "scope": "whole edit",
+      "type": "boolean",
+      "repeatable": false,
+      "default": false,
+      "help": "print the timeline and the ffmpeg command it would run, and then run nothing at all. The clips are still read, to measure them. With --json the plan is the result line."
+    },
+    {
+      "flags": [
+        "--quiet"
+      ],
+      "name": "quiet",
+      "metavar": null,
+      "section": "Output",
+      "scope": "whole edit",
+      "type": "boolean",
+      "repeatable": false,
+      "default": false,
+      "help": "nothing on stderr but errors: no progress, no notes about the clips and no closing line."
+    },
+    {
+      "flags": [
+        "--describe"
+      ],
+      "name": "describe",
+      "metavar": null,
+      "section": "Output",
+      "scope": "whole edit",
+      "type": "boolean",
+      "repeatable": false,
+      "default": false,
+      "help": "print these options as JSON, with their types, defaults and ranges, and then do nothing else. For a script, or an assistant, that would otherwise be guessing at flags."
+    },
+    {
+      "flags": [
+        "-h",
+        "--help"
+      ],
+      "name": "help",
+      "metavar": null,
+      "section": "Output",
+      "scope": "whole edit",
+      "type": "boolean",
+      "repeatable": false,
+      "default": false,
+      "help": "this."
+    },
+    {
+      "flags": [
+        "-V",
+        "--version"
+      ],
+      "name": "version",
+      "metavar": null,
+      "section": "Output",
+      "scope": "whole edit",
+      "type": "boolean",
+      "repeatable": false,
+      "default": false,
+      "help": "version."
+    }
+  ],
+  "jobFile": {
+    "help": "what --job reads, and the same shape the window builds. Every field except src has a default, so the shortest useful project is a list of paths.",
+    "example": {
+      "clips": [
+        {
+          "src": "a.mp4",
+          "in": 0,
+          "out": 12,
+          "speed": 1,
+          "transition": "fade"
+        }
+      ],
+      "format": "vertical",
+      "pan": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "output": {
+    "video": "name-edit.mp4 beside the first clip, H.264 and AAC",
+    "taken": "name-edit 2.mp4, then 3, never over an existing file",
+    "size": "the first clip's picture, upright, cropped to the format's shape and never scaled up; later clips are scaled and cropped to match it. The frame rate is the highest among the clips.",
+    "lossless": "with --lossless, the same MP4 with H.264 at -qp 0 and ALAC sound"
+  },
+  "result": {
+    "fields": {
+      "input": "path",
+      "inputs": "path[]",
+      "output": "path",
+      "bytes": "integer",
+      "duration": "number",
+      "width": "integer",
+      "height": "integer",
+      "fps": "number",
+      "format": "string",
+      "lossless": "boolean",
+      "clips": "integer",
+      "notes": "string[]"
+    }
+  },
+  "needs": [
+    {
+      "id": "ffmpeg",
+      "kind": "binary",
+      "bundled": "in the desktop app; the npm install uses ffmpeg from the PATH"
+    },
+    {
+      "id": "ffprobe",
+      "kind": "binary",
+      "bundled": "in the desktop app; the npm install uses ffprobe from the PATH"
+    }
+  ],
+  "io": {
+    "stdin": "the project, as JSON, when --job is given \"-\". Never read otherwise.",
+    "stdout": "the path of the file it wrote, on one line, so it pipes into whatever comes next. --dry-run prints the timeline and the ffmpeg command instead. With --json, JSON lines and nothing else.",
+    "stderr": "progress, notes and errors for people, so a script can tell them from the result. With --json and --progress, progress as JSON lines."
+  },
+  "exitCodes": [
+    {
+      "code": 0,
+      "meaning": "Done. --help, --version, --describe and --dry-run also exit 0, having written no file."
+    },
+    {
+      "code": 1,
+      "meaning": "Failed: a clip that is not a video, no ffmpeg, or an encode that went wrong. Nothing usable was written."
+    },
+    {
+      "code": 2,
+      "meaning": "Usage: a bad option or value, a bad job file, no clips, a missing clip, an edit that does not fit its clips, or an output name it will not write to. Nothing was started."
+    },
+    {
+      "code": 129,
+      "meaning": "Stopped by a hang-up. The encoder is stopped and its part file deleted."
+    },
+    {
+      "code": 130,
+      "meaning": "Stopped with Ctrl-C. The encoder is stopped and its part file deleted."
+    },
+    {
+      "code": 143,
+      "meaning": "Stopped by a terminate signal. The encoder is stopped and its part file deleted."
+    }
+  ],
+  "guarantees": [
+    "Clips are only ever read.",
+    "It refuses to write over any file that already exists, including a clip.",
+    "It writes to a temporary name beside the output and renames it at the end, so a stopped run leaves nothing behind.",
+    "It makes no network connection of any kind.",
+    "The same clips and the same flags give the same output, so a run is repeatable."
+  ]
+}

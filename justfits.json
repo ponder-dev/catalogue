@@ -2,8 +2,9 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justfits",
   "product": "Just Fits",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "licence": "GPL-3.0-or-later",
+  "kit": "1.0.0",
   "command": "justfits",
   "job": "Make a video or image small enough to send, under an exact size limit.",
   "network": false,
@@ -22,6 +23,7 @@
       ".jpg",
       ".jpeg",
       ".png",
+      ".heic",
       ".webp",
       ".gif"
     ]
@@ -41,8 +43,8 @@
       "name": "file",
       "type": "path",
       "required": false,
-      "repeatable": false,
-      "help": "the file to shrink. \"-\" or none reads stdin"
+      "repeatable": true,
+      "help": "the file to shrink, or several, or a folder of them (subfolders too). \"-\" or none reads stdin"
     }
   ],
   "options": [
@@ -80,7 +82,7 @@
       "metavar": "path",
       "type": "path",
       "default": null,
-      "help": "where to write it. \"-\" means stdout. default: beside the input as name-fits.mp4"
+      "help": "where to write it (one file). \"-\" means stdout. default: beside the input as name-fits.mp4; a folder's go into a new \"folder (fitted)\" beside it"
     },
     {
       "flags": [
@@ -97,6 +99,14 @@
       "name": "progress",
       "type": "boolean",
       "help": "with --json, progress as JSON lines on stderr"
+    },
+    {
+      "flags": [
+        "--beside"
+      ],
+      "name": "beside",
+      "type": "boolean",
+      "help": "with a folder, save each result beside its original as name-fits instead of in a new \"folder (fitted)\""
     },
     {
       "flags": [
@@ -202,7 +212,9 @@
   "output": {
     "video": "name-fits.mp4 beside the input",
     "picture": "name-fits.jpg beside the input",
-    "taken": "name-fits 2.mp4, then 3, never over an existing file"
+    "taken": "name-fits 2.mp4, then 3, never over an existing file",
+    "withO": "-o names the result: a video must end in .mp4 and a picture in .jpg. A file that already fits is copied to -o as it is and reported as a result line, not a skip, and may keep its own extension",
+    "several": "each file fitted on its own; files named on their own beside their originals, a folder's into a new folder beside it, \"folder (fitted)\" (then \"folder (fitted) 2\"), subfolders mirrored, each result named name-fits as beside its original, files that already fit copied in under that name so the folder is complete, the folder itself untouched; --beside puts every result beside its original instead; -o and stdin take one file only"
   },
   "result": {
     "fields": {
@@ -214,7 +226,8 @@
       "target": "integer",
       "attempts": "integer",
       "width": "integer",
-      "height": "integer"
+      "height": "integer",
+      "notes": "array of strings, present when the video is long for the target (a small, blurry or softer picture)"
     }
   },
   "needs": [
@@ -241,6 +254,10 @@
     {
       "code": 2,
       "meaning": "Usage: a bad option, a missing value, an unknown target or a missing input. Nothing was started."
+    },
+    {
+      "code": 3,
+      "meaning": "Several files: some were done and some failed. Each file has its own line under --json."
     },
     {
       "code": 4,
