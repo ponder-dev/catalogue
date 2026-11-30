@@ -2,16 +2,17 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justfits",
   "product": "Just Fits",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "licence": "GPL-3.0-or-later",
-  "kit": "1.0.0",
+  "kit": "1.1.0",
   "command": "justfits",
-  "job": "Make a video or image small enough to send, under an exact size limit.",
+  "job": "Make a video, image or sound file small enough to send, under an exact size limit.",
   "network": false,
   "accepts": {
     "mediaTypes": [
       "video/*",
-      "image/*"
+      "image/*",
+      "audio/*"
     ],
     "extensions": [
       ".mp4",
@@ -25,17 +26,28 @@
       ".png",
       ".heic",
       ".webp",
-      ".gif"
+      ".gif",
+      ".mp3",
+      ".m4a",
+      ".aac",
+      ".wav",
+      ".flac",
+      ".ogg",
+      ".opus",
+      ".aif",
+      ".aiff"
     ]
   },
   "emits": {
     "mediaTypes": [
       "video/mp4",
-      "image/jpeg"
+      "image/jpeg",
+      "audio/mp4"
     ],
     "extensions": [
       ".mp4",
-      ".jpg"
+      ".jpg",
+      ".m4a"
     ]
   },
   "arguments": [
@@ -82,7 +94,7 @@
       "metavar": "path",
       "type": "path",
       "default": null,
-      "help": "where to write it (one file). \"-\" means stdout. default: beside the input as name-fits.mp4; a folder's go into a new \"folder (fitted)\" beside it"
+      "help": "where to write it (one file). \"-\" means stdout. default: beside the input as name-fits.mp4 (sound: name-fits.m4a); a folder's go into a new \"folder (fitted)\" beside it"
     },
     {
       "flags": [
@@ -212,8 +224,9 @@
   "output": {
     "video": "name-fits.mp4 beside the input",
     "picture": "name-fits.jpg beside the input",
+    "sound": "name-fits.m4a beside the input (AAC, cover art left out)",
     "taken": "name-fits 2.mp4, then 3, never over an existing file",
-    "withO": "-o names the result: a video must end in .mp4 and a picture in .jpg. A file that already fits is copied to -o as it is and reported as a result line, not a skip, and may keep its own extension",
+    "withO": "-o names the result: a video must end in .mp4, a picture in .jpg and a sound file in .m4a. A file that already fits is copied to -o as it is and reported as a result line, not a skip, and may keep its own extension",
     "several": "each file fitted on its own; files named on their own beside their originals, a folder's into a new folder beside it, \"folder (fitted)\" (then \"folder (fitted) 2\"), subfolders mirrored, each result named name-fits as beside its original, files that already fit copied in under that name so the folder is complete, the folder itself untouched; --beside puts every result beside its original instead; -o and stdin take one file only"
   },
   "result": {
@@ -227,7 +240,10 @@
       "attempts": "integer",
       "width": "integer",
       "height": "integer",
-      "notes": "array of strings, present when the video is long for the target (a small, blurry or softer picture)"
+      "kind": "'video', 'image' or 'audio'",
+      "kbps": "integer, sound only: the bitrate it was encoded at",
+      "channels": "integer, sound only: 1 or 2",
+      "notes": "array of strings, present when the video is long for the target (a small, blurry or softer picture), or a sound file is too long for it"
     }
   },
   "needs": [

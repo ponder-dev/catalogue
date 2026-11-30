@@ -1,0 +1,425 @@
+{
+  "schema": "ponderdev.cli-describe/1",
+  "name": "justzip",
+  "product": "Just Zip",
+  "version": "1.0.0",
+  "licence": "GPL-3.0-or-later",
+  "kit": "1.1.0",
+  "command": "justzip",
+  "job": "Make a zip archive that opens cleanly on any machine, and list, check or unpack zip and tar archives safely.",
+  "network": false,
+  "accepts": {
+    "mediaTypes": [
+      "*/*",
+      "inode/directory"
+    ],
+    "extensions": [
+      "*"
+    ],
+    "byVerb": {
+      "make": {
+        "mediaTypes": [
+          "*/*",
+          "inode/directory"
+        ],
+        "extensions": [
+          "*"
+        ]
+      },
+      "extract": {
+        "mediaTypes": [
+          "application/zip",
+          "application/gzip",
+          "application/x-tar"
+        ],
+        "extensions": [
+          ".zip",
+          ".tar.gz",
+          ".tgz",
+          ".tar"
+        ]
+      },
+      "list": {
+        "mediaTypes": [
+          "application/zip",
+          "application/gzip",
+          "application/x-tar"
+        ],
+        "extensions": [
+          ".zip",
+          ".tar.gz",
+          ".tgz",
+          ".tar"
+        ]
+      },
+      "check": {
+        "mediaTypes": [
+          "application/zip",
+          "application/gzip",
+          "application/x-tar"
+        ],
+        "extensions": [
+          ".zip",
+          ".tar.gz",
+          ".tgz",
+          ".tar"
+        ]
+      }
+    }
+  },
+  "emits": {
+    "mediaTypes": [
+      "application/zip",
+      "inode/directory"
+    ],
+    "extensions": [
+      ".zip"
+    ],
+    "byVerb": {
+      "make": {
+        "mediaTypes": [
+          "application/zip"
+        ],
+        "extensions": [
+          ".zip"
+        ]
+      },
+      "extract": {
+        "mediaTypes": [
+          "inode/directory"
+        ],
+        "extensions": []
+      },
+      "list": {
+        "mediaTypes": [],
+        "extensions": []
+      },
+      "check": {
+        "mediaTypes": [],
+        "extensions": []
+      }
+    }
+  },
+  "arguments": [
+    {
+      "name": "verb",
+      "type": "string",
+      "required": true,
+      "repeatable": false,
+      "values": [
+        "make",
+        "extract",
+        "list",
+        "check"
+      ],
+      "help": "what to do. It comes first, before the input."
+    },
+    {
+      "name": "input",
+      "type": "path",
+      "required": true,
+      "repeatable": true,
+      "help": "make: the files or folders to put in the archive, one or more. extract, list, check: one archive."
+    }
+  ],
+  "options": [
+    {
+      "flags": [
+        "-o",
+        "--output"
+      ],
+      "name": "output",
+      "metavar": "path",
+      "type": "path",
+      "default": null,
+      "verbs": [
+        "make",
+        "extract"
+      ],
+      "help": "where to write: the archive for make, the folder for extract. Defaults to a new name beside the input. Never a path that already exists. \"-\" is refused, because neither can stream to stdout.",
+      "byVerb": {
+        "make": "the archive to write. Defaults to a name taken from what is going in, beside it. Never a file that exists: it refuses rather than overwriting. \"-\" is refused: a zip is written by going back to fill in sizes, so it cannot stream.",
+        "extract": "the folder to unpack into. Defaults to a new folder beside the archive, named after it. It must not exist. \"-\" is refused: a folder cannot go to stdout."
+      }
+    },
+    {
+      "flags": [
+        "--level"
+      ],
+      "name": "level",
+      "metavar": "name",
+      "type": "string",
+      "default": "normal",
+      "values": [
+        "store",
+        "fast",
+        "normal",
+        "small"
+      ],
+      "verbs": [
+        "make"
+      ],
+      "help": "how hard to compress: store, fast, normal, small. Default normal."
+    },
+    {
+      "flags": [
+        "--store"
+      ],
+      "name": "store",
+      "type": "boolean",
+      "verbs": [
+        "make"
+      ],
+      "help": "the same as --level store. No compression, fastest."
+    },
+    {
+      "flags": [
+        "--smallest"
+      ],
+      "name": "smallest",
+      "type": "boolean",
+      "verbs": [
+        "make"
+      ],
+      "help": "the same as --level small. Slowest."
+    },
+    {
+      "flags": [
+        "--keep-junk"
+      ],
+      "name": "keep-junk",
+      "type": "boolean",
+      "verbs": [
+        "make",
+        "extract"
+      ],
+      "help": "keep .DS_Store, __MACOSX and the rest, which are left out by default in both directions because they are not your files.",
+      "byVerb": {
+        "extract": "keep the junk on the way out too."
+      }
+    },
+    {
+      "flags": [
+        "--portable-names"
+      ],
+      "name": "portable-names",
+      "type": "boolean",
+      "verbs": [
+        "make"
+      ],
+      "help": "rewrite names Windows cannot take, rather than warning about them. Off by default: a filename is data, and rewriting one without being asked is its own damage."
+    },
+    {
+      "flags": [
+        "--dry-run"
+      ],
+      "name": "dry-run",
+      "type": "boolean",
+      "verbs": [
+        "make",
+        "extract"
+      ],
+      "help": "work out what would be written, and write nothing. With --json the plan is the result line.",
+      "byVerb": {
+        "extract": "say where it would unpack and what it would refuse, and write nothing. With --json the plan is the result line."
+      }
+    },
+    {
+      "flags": [
+        "--json"
+      ],
+      "name": "json",
+      "type": "boolean",
+      "verbs": [
+        "make",
+        "extract",
+        "list",
+        "check"
+      ],
+      "help": "results as JSON lines on stdout, and nothing else there."
+    },
+    {
+      "flags": [
+        "--progress"
+      ],
+      "name": "progress",
+      "type": "boolean",
+      "verbs": [
+        "make",
+        "extract",
+        "list",
+        "check"
+      ],
+      "help": "with --json, progress as JSON lines on stderr."
+    },
+    {
+      "flags": [
+        "--quiet"
+      ],
+      "name": "quiet",
+      "type": "boolean",
+      "verbs": [
+        "make",
+        "extract",
+        "list",
+        "check"
+      ],
+      "help": "nothing on stderr but errors."
+    },
+    {
+      "flags": [
+        "-h",
+        "--help"
+      ],
+      "name": "help",
+      "type": "boolean",
+      "verbs": [
+        "make",
+        "extract",
+        "list",
+        "check"
+      ],
+      "help": "this, and nothing else."
+    },
+    {
+      "flags": [
+        "-V",
+        "--version"
+      ],
+      "name": "version",
+      "type": "boolean",
+      "verbs": [
+        "make",
+        "extract",
+        "list",
+        "check"
+      ],
+      "help": "the version number."
+    },
+    {
+      "flags": [
+        "--describe"
+      ],
+      "name": "describe",
+      "type": "boolean",
+      "verbs": [
+        "make",
+        "extract",
+        "list",
+        "check"
+      ],
+      "help": "what this command line accepts and promises, as JSON."
+    }
+  ],
+  "output": {
+    "make": "name.zip beside the first input, named after it (several inputs: after the folder they are in)",
+    "extract": "a new folder beside the archive, named after it",
+    "taken": "name 2.zip or folder \"name 2\", then 3, never over an existing file or folder; a path given with -o that exists is refused"
+  },
+  "result": {
+    "fields": {
+      "action": "string",
+      "input": "path",
+      "output": "path or null",
+      "bytes": "integer"
+    },
+    "byVerb": {
+      "make": {
+        "inputs": "array of paths",
+        "archive": "path",
+        "entries": "integer",
+        "originalBytes": "integer",
+        "zip64": "boolean",
+        "skipped": "array of {name, reason, detail}",
+        "warnings": "array of {name, kind, detail}",
+        "dryRun": "boolean, only with --dry-run"
+      },
+      "extract": {
+        "archive": "path",
+        "folder": "path, or null when every entry was left out and no folder was made",
+        "unpacked": "boolean",
+        "files": "integer",
+        "directories": "integer",
+        "skipped": "array of {name, reason, detail}",
+        "warnings": "array of {name, kind, detail}",
+        "dryRun": "boolean, only with --dry-run"
+      },
+      "list": {
+        "archive": "path",
+        "kind": "string",
+        "archiveBytes": "integer",
+        "zip64": "boolean",
+        "entries": "array of {name, size, compressedSize, method, isDir, isLink, encrypted, encoding, mtime, safe}",
+        "notes": "array"
+      },
+      "check": {
+        "archive": "path",
+        "kind": "string",
+        "checked": "integer",
+        "problems": "array of {name, detail}",
+        "unchecked": "array of {name, reason, detail}: entries that were not read, which make the exit 3",
+        "notes": "array"
+      }
+    },
+    "errors": {
+      "usage": "the command line was wrong",
+      "not-an-archive": "the input is not a zip, tar or tar.gz this tool reads, including text or a web page saved under one of those names",
+      "damaged": "the archive is empty (0 bytes), truncated, or does not match its own records; a .tar.gz that stops early is this too; from check, the line also carries checked and problems",
+      "nothing-to-archive": "nothing was left to put in an archive",
+      "cancelled": "stopped by a signal",
+      "unreadable": "make: one file or folder could not be read and was left out (exit 3); list, check, extract: the archive file could not be opened (exit 1)",
+      "unsafe": "make: a name that is not allowed in an archive was left out; extract: an entry that would land outside the folder was refused (exit 3 both)",
+      "link": "make: a link was not followed and left out; extract: a link entry was not created; check: a link was not read (exit 3)",
+      "encrypted": "extract: a password protected entry was not written; check: it was not read (exit 3)",
+      "special": "make: a device, socket or pipe was left out; extract: a special tar entry was not created; check: a special tar entry has nothing to read (exit 3)",
+      "method": "extract, check: an entry uses a compression method this tool does not carry (exit 3)",
+      "duplicate": "make, extract: a second entry for the same path (names equal ignoring case and accents spelled two ways) was not written (exit 3)",
+      "failed": "anything else"
+    }
+  },
+  "needs": [],
+  "io": {
+    "stdin": "never read",
+    "stdout": "make and extract: the path written; list: the listing; check: the verdict. With --json, JSON lines and nothing else.",
+    "stderr": "progress and messages for people; with --json and --progress, progress as JSON lines"
+  },
+  "exitCodes": [
+    {
+      "code": 0,
+      "meaning": "Done. make: everything asked for went in. extract: every entry that was not junk was written. check: every entry was read and matched."
+    },
+    {
+      "code": 1,
+      "meaning": "Failed, or check found the archive damaged. Nothing usable was written."
+    },
+    {
+      "code": 2,
+      "meaning": "Usage: a bad option, a missing value, no verb, a missing input, or an output path that already exists. Nothing was started."
+    },
+    {
+      "code": 3,
+      "meaning": "Partly done, the same for make, extract and check: the work was done, and some entries were refused, could not be read, or (check) could not be checked. Each one is named. Junk left out on purpose does not count. A check that read nothing at all is also 3, never 0."
+    },
+    {
+      "code": 129,
+      "meaning": "Stopped by a hang-up. Part files removed."
+    },
+    {
+      "code": 130,
+      "meaning": "Stopped with Ctrl-C. Part files removed."
+    },
+    {
+      "code": 143,
+      "meaning": "Stopped by a terminate signal. Part files removed."
+    }
+  ],
+  "guarantees": [
+    "never writes over an input or an existing file or folder",
+    "never writes outside the folder being extracted into",
+    "the archive is written to a temporary name and renamed into place, so a stopped run leaves no half archive",
+    "a failed or stopped extraction removes the folder it created",
+    "list and check write nothing",
+    "no network connection of any kind",
+    "never prompts"
+  ]
+}
