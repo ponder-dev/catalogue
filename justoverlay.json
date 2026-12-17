@@ -1,0 +1,506 @@
+{
+  "schema": "ponderdev.cli-describe/1",
+  "name": "justoverlay",
+  "product": "Just Overlay",
+  "version": "1.0.0",
+  "licence": "GPL-3.0-or-later",
+  "kit": "1.2.0",
+  "command": "justoverlay",
+  "job": "Put pictures, a second video or shapes on top of a video, placed, timed and faded or slid in and out.",
+  "network": false,
+  "accepts": {
+    "mediaTypes": [
+      "video/*"
+    ],
+    "extensions": [
+      ".mp4",
+      ".mov",
+      ".m4v",
+      ".mkv",
+      ".webm",
+      ".avi"
+    ]
+  },
+  "layerFiles": {
+    "image": {
+      "mediaTypes": [
+        "image/*"
+      ],
+      "extensions": [
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".webp",
+        ".gif",
+        ".avif",
+        ".bmp",
+        ".tif",
+        ".tiff"
+      ]
+    },
+    "video": {
+      "mediaTypes": [
+        "video/*"
+      ],
+      "extensions": [
+        ".mp4",
+        ".mov",
+        ".m4v",
+        ".mkv",
+        ".webm",
+        ".avi"
+      ]
+    }
+  },
+  "emits": {
+    "mediaTypes": [
+      "video/mp4",
+      "video/quicktime",
+      "video/x-matroska"
+    ],
+    "extensions": [
+      ".mp4",
+      ".mov",
+      ".mkv"
+    ]
+  },
+  "arguments": [
+    {
+      "name": "video",
+      "type": "path",
+      "required": false,
+      "repeatable": false,
+      "help": "the video underneath. May be left out when --job names one; named as well, it wins"
+    }
+  ],
+  "options": [
+    {
+      "flags": [
+        "--image"
+      ],
+      "name": "image",
+      "metavar": "file",
+      "type": "path",
+      "repeatable": true,
+      "help": "a picture: a logo, a signature, a photograph"
+    },
+    {
+      "flags": [
+        "--video"
+      ],
+      "name": "video",
+      "metavar": "file",
+      "type": "path",
+      "repeatable": true,
+      "help": "a clip, laid on top. Its own sound is not used"
+    },
+    {
+      "flags": [
+        "--shape"
+      ],
+      "name": "shape",
+      "type": "boolean",
+      "repeatable": true,
+      "help": "a solid block of color"
+    },
+    {
+      "flags": [
+        "--at"
+      ],
+      "name": "at",
+      "metavar": "x,y",
+      "type": "string",
+      "default": "0.1,0.1",
+      "help": "the top left corner. 0,0 is the top left of the frame, 1,1 the bottom right. Each number runs from -0.4 to 1: a layer may hang off the edge as far as -0.4, and 1 is the far edge."
+    },
+    {
+      "flags": [
+        "--size"
+      ],
+      "name": "size",
+      "metavar": "w[,h]",
+      "type": "string",
+      "default": "0.3",
+      "help": "width, as a fraction of the frame width. A picture or a clip keeps the proportions of the file inside it, so takes one number; a shape has a height of its own (0.12 unless given) and may take two."
+    },
+    {
+      "flags": [
+        "--from"
+      ],
+      "name": "from",
+      "metavar": "time",
+      "type": "string",
+      "default": "0",
+      "help": "when it appears. Seconds, mm:ss or hh:mm:ss."
+    },
+    {
+      "flags": [
+        "--until"
+      ],
+      "name": "until",
+      "metavar": "time",
+      "type": "string",
+      "default": null,
+      "help": "when it goes away. Left off, it stays to the end."
+    },
+    {
+      "flags": [
+        "--arrive"
+      ],
+      "name": "arrive",
+      "metavar": "name",
+      "type": "string",
+      "values": [
+        "none",
+        "fade",
+        "slide"
+      ],
+      "default": "none",
+      "help": "how it appears. One of: none, fade, slide"
+    },
+    {
+      "flags": [
+        "--depart"
+      ],
+      "name": "depart",
+      "metavar": "name",
+      "type": "string",
+      "values": [
+        "none",
+        "fade",
+        "slide"
+      ],
+      "default": "none",
+      "help": "how it goes away. Same list."
+    },
+    {
+      "flags": [
+        "--slide-from"
+      ],
+      "name": "slide-from",
+      "metavar": "side",
+      "type": "string",
+      "values": [
+        "below",
+        "above",
+        "left",
+        "right"
+      ],
+      "default": "below",
+      "help": "which side a slide comes from, and goes back to. One of: below, above, left, right"
+    },
+    {
+      "flags": [
+        "--opacity"
+      ],
+      "name": "opacity",
+      "metavar": "n",
+      "type": "number",
+      "default": 1,
+      "help": "0 to 1. A fade arrives at this rather than at full."
+    },
+    {
+      "flags": [
+        "--rotate"
+      ],
+      "name": "rotate",
+      "metavar": "deg",
+      "type": "number",
+      "default": 0,
+      "help": "a tilt, clockwise. Not for shapes, which are refused if they carry one."
+    },
+    {
+      "flags": [
+        "--color"
+      ],
+      "name": "color",
+      "metavar": "name",
+      "type": "string",
+      "default": "white",
+      "help": "shapes only. An ffmpeg color name, or a hex value."
+    },
+    {
+      "flags": [
+        "--outline"
+      ],
+      "name": "outline",
+      "metavar": "px",
+      "type": "number",
+      "default": null,
+      "help": "shapes only. Pixels of edge, for a hollow shape."
+    },
+    {
+      "flags": [
+        "--to"
+      ],
+      "name": "to",
+      "metavar": "x,y,w,h",
+      "type": "string",
+      "default": null,
+      "help": "shapes only. A rectangle to travel to while it is on screen. See \"What a moving shape costs\" below."
+    },
+    {
+      "flags": [
+        "--format"
+      ],
+      "name": "format",
+      "metavar": "name",
+      "type": "string",
+      "values": [
+        "mp4",
+        "mov",
+        "mkv"
+      ],
+      "default": "mp4",
+      "help": "what to write. One of: mp4, mov, mkv. A file name ending in .mp4, .mov or .mkv decides it instead; any other ending is refused."
+    },
+    {
+      "flags": [
+        "-o",
+        "--output",
+        "--out"
+      ],
+      "name": "output",
+      "metavar": "path",
+      "type": "path",
+      "default": null,
+      "help": "where to write. Defaults to name-overlay.mp4 beside the video, then name-overlay 2.mp4 and so on. Never one of the files being read, and never a file that is already there: it refuses instead. \"-\" is refused, because a finished video has to be written to a file before it can be read."
+    },
+    {
+      "flags": [
+        "--job"
+      ],
+      "name": "job",
+      "metavar": "file|-",
+      "type": "path",
+      "default": null,
+      "help": "read the whole composition from a JSON file, \"-\" for standard input. A video named as well wins, which is how one composition runs against a folder full of footage. --format and --output win too."
+    },
+    {
+      "flags": [
+        "--lossless"
+      ],
+      "name": "lossless",
+      "type": "boolean",
+      "help": "write a lossless intermediate (x264 at quantiser 0, sound copied) instead of a file to deliver, for something else to work on next. Much bigger, and not every player opens it."
+    },
+    {
+      "flags": [
+        "--dry-run"
+      ],
+      "name": "dry-run",
+      "type": "boolean",
+      "help": "measure the files, print the layers and a fair copy of the ffmpeg command it would run, and write nothing at all. The copy is quoted for a POSIX shell and names the output, where a real run writes a temporary file beside it first. With --json, that plan is the result."
+    },
+    {
+      "flags": [
+        "--json"
+      ],
+      "name": "json",
+      "type": "boolean",
+      "help": "results as JSON lines on stdout"
+    },
+    {
+      "flags": [
+        "--progress"
+      ],
+      "name": "progress",
+      "type": "boolean",
+      "help": "with --json, progress as JSON lines on stderr"
+    },
+    {
+      "flags": [
+        "--quiet"
+      ],
+      "name": "quiet",
+      "type": "boolean",
+      "help": "nothing on stderr but errors"
+    },
+    {
+      "flags": [
+        "-h",
+        "--help"
+      ],
+      "name": "help",
+      "type": "boolean",
+      "help": "this, and nothing else"
+    },
+    {
+      "flags": [
+        "-V",
+        "--version"
+      ],
+      "name": "version",
+      "type": "boolean",
+      "help": "the version number"
+    },
+    {
+      "flags": [
+        "--describe"
+      ],
+      "name": "describe",
+      "type": "boolean",
+      "help": "what this command line accepts, as JSON"
+    }
+  ],
+  "jobFile": {
+    "flag": "--job",
+    "help": "The same object the app uses. Layers bottom of the stack first, last one on top. Anything left out takes its default, so a layer can be three fields long. \"output\" may name a \"format\" and a \"path\", which --format and -o override. Relative paths are read from the folder this is run in, not the folder the JSON file is in.",
+    "example": {
+      "video": "clip.mp4",
+      "overlays": [
+        {
+          "kind": "image",
+          "path": "logo.png",
+          "x": 0.05,
+          "y": 0.05,
+          "w": 0.2,
+          "start": 0,
+          "end": 8,
+          "animIn": "fade",
+          "animOut": "fade",
+          "opacity": 0.9
+        },
+        {
+          "kind": "shape",
+          "color": "black",
+          "opacity": 0.55,
+          "x": 0,
+          "y": 0.82,
+          "w": 1,
+          "h": 0.18
+        }
+      ],
+      "output": {
+        "format": "mp4"
+      }
+    }
+  },
+  "output": {
+    "default": "name-overlay.mp4 beside the video, in the chosen format",
+    "taken": "name-overlay 2.mp4, then 3, never over an existing file or anything the job reads"
+  },
+  "result": {
+    "fields": {
+      "input": "path",
+      "output": "path",
+      "bytes": "integer",
+      "format": "string",
+      "lossless": "boolean",
+      "width": "integer",
+      "height": "integer",
+      "durationSec": "number",
+      "layers": "integer",
+      "notes": "array"
+    },
+    "dryRunFields": {
+      "dryRun": "boolean",
+      "input": "path",
+      "output": "path",
+      "format": "string",
+      "lossless": "boolean",
+      "width": "integer",
+      "height": "integer",
+      "durationSec": "number",
+      "layers": "array",
+      "command": "array",
+      "notes": "array"
+    }
+  },
+  "needs": [
+    {
+      "id": "ffmpeg",
+      "kind": "binary",
+      "bundled": "in the desktop app; the npm install uses ffmpeg from the PATH"
+    },
+    {
+      "id": "ffprobe",
+      "kind": "binary",
+      "bundled": "in the desktop app; the npm install uses ffprobe from the PATH"
+    }
+  ],
+  "io": {
+    "stdin": "read only with --job -",
+    "stdout": "JSON lines with --json; otherwise the path written, or the plan with --dry-run",
+    "stderr": "progress, notes and messages for people; progress as JSON lines with --json --progress"
+  },
+  "exitCodes": [
+    {
+      "code": 0,
+      "meaning": "Done. The finished video was written, or with --dry-run, the plan was worked out."
+    },
+    {
+      "code": 1,
+      "meaning": "Failed. Nothing was written."
+    },
+    {
+      "code": 2,
+      "meaning": "Usage: a bad option or value, a bad composition, a missing file, or an output it will not write to. Nothing was started."
+    },
+    {
+      "code": 129,
+      "meaning": "Stopped by a hang-up. Part files removed."
+    },
+    {
+      "code": 130,
+      "meaning": "Stopped with Ctrl-C. Part files removed."
+    },
+    {
+      "code": 143,
+      "meaning": "Stopped by a terminate signal. Part files removed."
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "usage",
+      "exit": 2,
+      "meaning": "a bad option or value; nothing was started"
+    },
+    {
+      "code": "no-such-file",
+      "exit": 2,
+      "meaning": "a file named does not exist"
+    },
+    {
+      "code": "bad-job",
+      "exit": 2,
+      "meaning": "the composition (flags or --job) is wrong: it names something that cannot be done"
+    },
+    {
+      "code": "output-refused",
+      "exit": 2,
+      "meaning": "the output would write over a file, is a folder, an unwritable place or not mp4, mov or mkv"
+    },
+    {
+      "code": "no-ffmpeg",
+      "exit": 1,
+      "meaning": "ffmpeg or ffprobe was not found"
+    },
+    {
+      "code": "unreadable",
+      "exit": 1,
+      "meaning": "a file could not be read as media"
+    },
+    {
+      "code": "not-a-video",
+      "exit": 1,
+      "meaning": "the file underneath is a picture or a sound file, not a video"
+    },
+    {
+      "code": "stopped",
+      "exit": "129, 130 or 143",
+      "meaning": "stopped by a signal; nothing was written"
+    },
+    {
+      "code": "failed",
+      "exit": 1,
+      "meaning": "ffmpeg failed or something else went wrong"
+    }
+  ],
+  "guarantees": [
+    "never writes over an input, any file laid on top included, or over an existing file",
+    "writes to a temporary name beside the result and renames it at the end, so a stopped run leaves nothing at the result; a run killed outright (power loss, kill -9) can leave a hidden .justoverlay-unfinished-*.part file there, which is safe to delete",
+    "the sound under the video is copied, never changed; a layer's own sound is never used",
+    "nothing is uploaded: no network connection of any kind"
+  ]
+}

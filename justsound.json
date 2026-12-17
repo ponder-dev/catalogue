@@ -1,0 +1,453 @@
+{
+  "schema": "ponderdev.cli-describe/1",
+  "name": "justsound",
+  "product": "Just Sound",
+  "version": "1.0.0",
+  "kit": "1.2.0",
+  "licence": "GPL-3.0-or-later",
+  "command": "justsound",
+  "job": "Make the audio in a video sound right: clean up the voice, repair a recording on one channel, set the loudness, and sit music under the speech.",
+  "network": false,
+  "accepts": {
+    "mediaTypes": [
+      "video/*",
+      "audio/*"
+    ],
+    "extensions": [
+      ".mp4",
+      ".mov",
+      ".m4v",
+      ".mkv",
+      ".webm",
+      ".avi",
+      ".mpg",
+      ".mpeg",
+      ".wmv",
+      ".flv",
+      ".mp3",
+      ".m4a",
+      ".aac",
+      ".wav",
+      ".flac",
+      ".ogg",
+      ".opus",
+      ".aiff",
+      ".aif",
+      ".wma"
+    ]
+  },
+  "emits": {
+    "mediaTypes": [
+      "video/mp4",
+      "video/quicktime",
+      "video/x-matroska",
+      "audio/mp4"
+    ],
+    "extensions": [
+      ".mp4",
+      ".mov",
+      ".mkv",
+      ".m4a"
+    ]
+  },
+  "arguments": [
+    {
+      "name": "file",
+      "type": "path",
+      "required": true,
+      "repeatable": true,
+      "help": "the video, or a sound file on its own, or several, or a folder of them (subfolders too). The first may come from the job file instead"
+    }
+  ],
+  "options": [
+    {
+      "flags": [
+        "--noise"
+      ],
+      "name": "noise",
+      "metavar": "0-100",
+      "type": "number",
+      "default": 80,
+      "help": "how much room noise to take out, and it turns room noise on: a run without --noise leaves the room as recorded. 0 is off. About 80 suits most rooms. Done by deep-filter when it is there (the desktop app carries it), otherwise by the noise filter built into ffmpeg, with its model carried with this program, so nothing else needs installing. See \"Room noise\" below."
+    },
+    {
+      "flags": [
+        "--clarity"
+      ],
+      "name": "clarity",
+      "metavar": "0-100",
+      "type": "number",
+      "default": 55,
+      "help": "boxy mids down, consonants up, with a deesser riding up alongside so it does not turn harsh. Default 55."
+    },
+    {
+      "flags": [
+        "--evenness"
+      ],
+      "name": "evenness",
+      "metavar": "0-100",
+      "type": "number",
+      "default": 55,
+      "help": "how hard the level is ridden. Default 55."
+    },
+    {
+      "flags": [
+        "--warmth"
+      ],
+      "name": "warmth",
+      "metavar": "0-100",
+      "type": "number",
+      "default": 20,
+      "help": "low body put back, because heavy cleanup thins a voice out. Default 20."
+    },
+    {
+      "flags": [
+        "--no-voice"
+      ],
+      "name": "no-voice",
+      "type": "boolean",
+      "help": "leave the voice exactly as recorded. Everything else below still happens."
+    },
+    {
+      "flags": [
+        "--no-enhance"
+      ],
+      "name": "no-enhance",
+      "type": "boolean",
+      "help": "leave the room noise in, even where a job file or --noise asks for it taken out."
+    },
+    {
+      "flags": [
+        "--no-repair"
+      ],
+      "name": "no-repair",
+      "type": "boolean",
+      "help": "do not fix a recording that landed on one channel. Left on, a side is only copied across when one channel is more than 12dB below the other, which is a camera fault rather than a mix."
+    },
+    {
+      "flags": [
+        "--no-normalise",
+        "--no-normalize"
+      ],
+      "name": "no-normalise",
+      "type": "boolean",
+      "help": "do not set the loudness. Left on it lands on I=-14:TP=-1.5:LRA=11, which is what the video and music services normalise to anyway."
+    },
+    {
+      "flags": [
+        "--music"
+      ],
+      "name": "music",
+      "metavar": "path",
+      "type": "path",
+      "default": null,
+      "help": "the bed. Read, never written."
+    },
+    {
+      "flags": [
+        "--music-volume"
+      ],
+      "name": "music-volume",
+      "metavar": "n",
+      "type": "number",
+      "default": 0.3,
+      "help": "0 to 1 as it is written (1 is full level, 0.25 a quarter), or a percentage: a number above 1 (25), or any number with a % sign (25%, and 1% is one hundredth). Default 0.3."
+    },
+    {
+      "flags": [
+        "--music-start"
+      ],
+      "name": "music-start",
+      "metavar": "t",
+      "type": "time",
+      "default": 0,
+      "help": "how far into the video the bed comes in. Seconds (90, 1.5), mm:ss or hh:mm:ss; not negative, and no \"s\" suffix."
+    },
+    {
+      "flags": [
+        "--music-offset"
+      ],
+      "name": "music-offset",
+      "metavar": "t",
+      "type": "time",
+      "default": 0,
+      "help": "how far into the music file to start reading, so a bed can begin at the chorus rather than the count-in. Not the same thing as --music-start. Same time spellings."
+    },
+    {
+      "flags": [
+        "--fade-in"
+      ],
+      "name": "fade-in",
+      "metavar": "t",
+      "type": "time",
+      "default": 0,
+      "help": "how long to fade in, timed from where the bed comes in. Seconds, mm:ss or hh:mm:ss."
+    },
+    {
+      "flags": [
+        "--fade-out"
+      ],
+      "name": "fade-out",
+      "metavar": "t",
+      "type": "time",
+      "default": 0,
+      "help": "how long to fade out, timed to the end of the bed: the end of the video, or the end of the music file if that comes first. Seconds, mm:ss or hh:mm:ss."
+    },
+    {
+      "flags": [
+        "--no-duck"
+      ],
+      "name": "no-duck",
+      "type": "boolean",
+      "help": "do not pull the music down when somebody speaks. A bed that does not get out of the way is the most common reason a video sounds amateurish, so think twice."
+    },
+    {
+      "flags": [
+        "-o",
+        "--output",
+        "--out"
+      ],
+      "name": "output",
+      "metavar": "path",
+      "type": "path",
+      "default": null,
+      "help": "where to write, for one file (several files, or a folder, are not given -o). Defaults to a new name beside the input (or in the job's \"output\".\"dir\"), name-sound.mp4, then \"name-sound 2.mp4\" if that is taken. Never the input, never the music, and never a file that is already there: it refuses instead of overwriting. Its extension picks the format, so it must be one of .mp4, .mov, .mkv, .m4a. Not \"-\": this writes a file, not a stream."
+    },
+    {
+      "flags": [
+        "--format"
+      ],
+      "name": "format",
+      "metavar": "name",
+      "type": "string",
+      "default": "mp4",
+      "values": [
+        "mp4",
+        "mov",
+        "mkv",
+        "m4a"
+      ],
+      "help": "one of mp4, mov, mkv, m4a. The three video ones copy the picture across untouched. m4a writes the sound on its own, which is what to reach for when the point was never the picture."
+    },
+    {
+      "flags": [
+        "--beside"
+      ],
+      "name": "beside",
+      "type": "boolean",
+      "help": "with a folder, save each result beside its original as name-sound instead of in a new \"folder (sound)\"."
+    },
+    {
+      "flags": [
+        "--lossless"
+      ],
+      "name": "lossless",
+      "type": "boolean",
+      "help": "write the sound as ALAC, which loses nothing, instead of aac, for a file another tool will work on next. The picture is copied either way. --lossless-codec flac writes FLAC instead."
+    },
+    {
+      "flags": [
+        "--lossless-codec"
+      ],
+      "name": "lossless-codec",
+      "metavar": "name",
+      "type": "string",
+      "default": "alac",
+      "values": [
+        "alac",
+        "flac"
+      ],
+      "help": "with --lossless, which lossless codec: alac, which every format takes, or flac, which only mkv and mp4 take (mov and m4a get alac, and a note says so)."
+    },
+    {
+      "flags": [
+        "--default-output"
+      ],
+      "name": "default-output",
+      "metavar": "name",
+      "type": "string",
+      "default": "follow",
+      "values": [
+        "follow",
+        "m4a",
+        "mp4"
+      ],
+      "help": "what to write when no --format or -o extension says. follow, the default, gives each file its own kind: the same container when it can be written (.mp4, .mov, .mkv, .m4a), otherwise m4a for another sound file and mp4 for another video. m4a (always sound only) or mp4 (always mp4) fix it for this run; nothing is saved. A file counts as sound by its extension."
+    },
+    {
+      "flags": [
+        "--job"
+      ],
+      "name": "job",
+      "metavar": "path|-",
+      "type": "path",
+      "default": null,
+      "help": "read the whole job from JSON instead of from flags, \"-\" for standard input, which is how this composes with other tools. Flags given as well win, so a saved job can be re-run against another video or to another format without editing the file."
+    },
+    {
+      "flags": [
+        "--json"
+      ],
+      "name": "json",
+      "type": "boolean",
+      "help": "results as JSON lines on stdout: a \"result\" line with \"path\", \"format\", \"enhanced\" and \"notes\", or an \"error\" line, then a \"done\" line. A --dry-run result has \"dryRun\", \"enhancer\" and \"command\" and no \"enhanced\" or \"bytes\". The notes are there even with --quiet."
+    },
+    {
+      "flags": [
+        "--progress"
+      ],
+      "name": "progress",
+      "type": "boolean",
+      "help": "with --json, progress as JSON lines on stderr."
+    },
+    {
+      "flags": [
+        "--dry-run"
+      ],
+      "name": "dry-run",
+      "type": "boolean",
+      "help": "print what it would do and the ffmpeg command it would run, and then run nothing at all."
+    },
+    {
+      "flags": [
+        "--quiet"
+      ],
+      "name": "quiet",
+      "type": "boolean",
+      "help": "nothing on stderr but errors."
+    },
+    {
+      "flags": [
+        "-h",
+        "--help"
+      ],
+      "name": "help",
+      "type": "boolean",
+      "help": "this, and nothing else."
+    },
+    {
+      "flags": [
+        "-V",
+        "--version"
+      ],
+      "name": "version",
+      "type": "boolean",
+      "help": "the version number."
+    },
+    {
+      "flags": [
+        "--describe"
+      ],
+      "name": "describe",
+      "type": "boolean",
+      "help": "what this command line accepts, as JSON."
+    }
+  ],
+  "output": {
+    "default": "name-sound.mp4 beside the input, or the extension of the chosen format",
+    "taken": "name-sound 2.mp4, then 3, never over an existing file",
+    "several": "each file worked on its own with the same settings; files named on their own beside their originals, a folder's into a new folder beside it, \"folder (sound)\" (then \"folder (sound) 2\"), subfolders mirrored, each named name-sound.mp4, the folder itself untouched; --beside puts every result beside its original instead; -o takes one file only",
+    "picture": "copied, never re-encoded; m4a, and an input with no picture, carry sound only"
+  },
+  "jobFile": {
+    "help": "The same object the window uses. Every field is optional; flags given as well win.",
+    "example": {
+      "video": "clip.mp4",
+      "voice": {
+        "enabled": true,
+        "enhance": false,
+        "noise": 80,
+        "clarity": 55,
+        "evenness": 55,
+        "warmth": 20
+      },
+      "repairChannels": true,
+      "normalise": true,
+      "music": {
+        "path": "bed.mp3",
+        "offset": 0,
+        "startAt": 0,
+        "volume": 0.3,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "duck": true
+      },
+      "output": {
+        "dir": null,
+        "format": "mp4",
+        "path": null
+      }
+    }
+  },
+  "result": {
+    "fields": {
+      "input": "path",
+      "output": "path",
+      "bytes": "integer",
+      "path": "path",
+      "format": "string",
+      "enhanced": "boolean",
+      "lossless": "boolean",
+      "notes": "string[]",
+      "dryRun": "boolean",
+      "enhancer": "path|null",
+      "command": "string[]"
+    }
+  },
+  "needs": [
+    {
+      "id": "ffmpeg",
+      "kind": "binary",
+      "bundled": "in the desktop app; from a checkout or an npm install, ffmpeg and ffprobe from the PATH"
+    },
+    {
+      "id": "deep-filter",
+      "kind": "binary",
+      "bundled": "in the desktop app; from a checkout or an npm install, from the ffmpeg folder or the PATH",
+      "optional": true,
+      "detected": "in the ffmpeg folder beside the app, or on the PATH",
+      "without": "room noise is taken out by the filter built into ffmpeg, with a model that ships with this program"
+    }
+  ],
+  "io": {
+    "stdin": "read only with --job -",
+    "stdout": "the path written, one line; JSON lines with --json; the plan with --dry-run",
+    "stderr": "progress, notes and messages for people; JSON progress lines with --json --progress"
+  },
+  "exitCodes": [
+    {
+      "code": 0,
+      "meaning": "Done."
+    },
+    {
+      "code": 1,
+      "meaning": "Failed. Nothing usable was written."
+    },
+    {
+      "code": 2,
+      "meaning": "Usage: a bad option, a bad job file, a missing input, or an output it will not write to. Nothing was started."
+    },
+    {
+      "code": 3,
+      "meaning": "Several files, and some were done and some failed. With one file this is not used."
+    },
+    {
+      "code": 129,
+      "meaning": "Stopped by a hang-up. Part files removed."
+    },
+    {
+      "code": 130,
+      "meaning": "Stopped with Ctrl-C. Part files removed."
+    },
+    {
+      "code": 143,
+      "meaning": "Stopped by a terminate signal. Part files removed."
+    }
+  ],
+  "guarantees": [
+    "never writes over an input or an existing file",
+    "writes to a temporary name and renames it into place, so a stopped run leaves nothing half made; the one exception is when something else takes the output name during the run, and then the finished file is kept beside it and its path is said",
+    "the picture is copied, never re-encoded",
+    "nothing is uploaded"
+  ]
+}
