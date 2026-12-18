@@ -2,9 +2,9 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justjpeg",
   "product": "Just JPEG",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "licence": "GPL-3.0-or-later",
-  "kit": "1.2.0",
+  "kit": "1.3.0",
   "command": "justjpeg",
   "job": "Convert HEIC, camera RAW and other photos to JPEG or PNG, keeping dates and cameras.",
   "network": false,
@@ -270,6 +270,7 @@
     }
   ],
   "skips": {
+    "not-a-photo": "a file named on its own that is not a kind of picture this converts (a video, a document, GIF, BMP and so on)",
     "earlier-output": "looks like this tool's own earlier result: the same name as another photo in the batch in another format, or that name with \" 2\", \" 3\" after it. Only beside the originals. An edited IMG_0001.JPG beside IMG_0001.HEIC is skipped too; name it on its own to convert it",
     "original": "the result would land on the original itself",
     "output-exists": "the name is taken"
