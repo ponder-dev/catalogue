@@ -1,0 +1,290 @@
+{
+  "schema": "ponderdev.cli-describe/1",
+  "name": "justmp3",
+  "product": "Just MP3",
+  "version": "1.0.0",
+  "licence": "GPL-3.0-or-later",
+  "kit": "1.3.0",
+  "command": "justmp3",
+  "job": "Convert audio files and folders, and the sound of video, to MP3 or another common format, keeping names, folders, dates and tags.",
+  "network": false,
+  "accepts": {
+    "mediaTypes": [
+      "audio/*",
+      "video/*"
+    ],
+    "extensions": [
+      ".3ga",
+      ".aac",
+      ".ac3",
+      ".aif",
+      ".aifc",
+      ".aiff",
+      ".amr",
+      ".ape",
+      ".au",
+      ".awb",
+      ".caf",
+      ".ds2",
+      ".dss",
+      ".flac",
+      ".gsm",
+      ".m4a",
+      ".m4b",
+      ".m4p",
+      ".mka",
+      ".mp2",
+      ".mp3",
+      ".mpc",
+      ".oga",
+      ".ogg",
+      ".opus",
+      ".qcp",
+      ".ra",
+      ".snd",
+      ".voc",
+      ".wav",
+      ".wave",
+      ".weba",
+      ".webm",
+      ".wma",
+      ".wv",
+      ".3g2",
+      ".3gp",
+      ".asf",
+      ".avi",
+      ".flv",
+      ".m2ts",
+      ".m4v",
+      ".mkv",
+      ".mov",
+      ".mp4",
+      ".mpeg",
+      ".mpg",
+      ".mts",
+      ".mxf",
+      ".ogv",
+      ".ts",
+      ".vob",
+      ".webm",
+      ".wmv"
+    ]
+  },
+  "emits": {
+    "mediaTypes": [
+      "audio/mpeg",
+      "audio/mp4",
+      "audio/flac",
+      "audio/wav",
+      "audio/ogg"
+    ],
+    "extensions": [
+      ".mp3",
+      ".m4a",
+      ".flac",
+      ".wav",
+      ".ogg"
+    ]
+  },
+  "arguments": [
+    {
+      "name": "input",
+      "type": "path",
+      "required": true,
+      "repeatable": true,
+      "help": "a file, or a folder read with its sub-folders."
+    }
+  ],
+  "options": [
+    {
+      "flags": [
+        "--to"
+      ],
+      "name": "to",
+      "type": "string",
+      "default": "mp3",
+      "values": [
+        "mp3",
+        "m4a",
+        "flac",
+        "wav",
+        "ogg"
+      ],
+      "help": "what to make: mp3, m4a, flac, wav, ogg. Default mp3."
+    },
+    {
+      "flags": [
+        "--quality"
+      ],
+      "name": "quality",
+      "type": "string",
+      "default": "music",
+      "values": [
+        "voice",
+        "music",
+        "best"
+      ],
+      "help": "voice (small and mono, 64 kbps), music (keeps stereo, about 160 to 192 kbps) or best (keeps stereo, 256 to 320 kbps). FLAC and WAV are lossless and ignore it. Default music."
+    },
+    {
+      "flags": [
+        "--beside"
+      ],
+      "name": "beside",
+      "type": "boolean",
+      "default": false,
+      "help": "put each result next to its original instead of in a new folder."
+    },
+    {
+      "flags": [
+        "--again"
+      ],
+      "name": "again",
+      "type": "boolean",
+      "default": false,
+      "help": "convert files that are already in the target format too. They are skipped otherwise."
+    },
+    {
+      "flags": [
+        "-o",
+        "--output"
+      ],
+      "name": "output",
+      "type": "path",
+      "default": null,
+      "help": "put everything in this folder, with the same sub-folders as the input. Default: a new folder beside the input, named like \"Recordings (mp3)\". A file already there is never replaced."
+    },
+    {
+      "flags": [
+        "--loose"
+      ],
+      "name": "loose",
+      "type": "string",
+      "default": "folder",
+      "values": [
+        "folder",
+        "beside"
+      ],
+      "help": "where the results of loose files go (not a folder you gave): folder, a \"<folder> (mp3)\" of their own beside them, or beside, next to each file. Default folder."
+    },
+    {
+      "flags": [
+        "--existing"
+      ],
+      "name": "existing",
+      "type": "string",
+      "default": "reuse",
+      "values": [
+        "reuse",
+        "new"
+      ],
+      "help": "when the new output folder is already there: reuse it and skip what is finished (so a stopped run resumes), or new, a \"name 2\" folder with everything converted again. Default reuse."
+    },
+    {
+      "flags": [
+        "--dry-run"
+      ],
+      "name": "dry-run",
+      "type": "boolean",
+      "default": false,
+      "help": "say what would be written and what would be left alone, and write nothing. With --json the plan is the result."
+    },
+    {
+      "flags": [
+        "--json"
+      ],
+      "name": "json",
+      "type": "boolean",
+      "default": false,
+      "help": "results as JSON lines on stdout, and nothing else there."
+    },
+    {
+      "flags": [
+        "--progress"
+      ],
+      "name": "progress",
+      "type": "boolean",
+      "default": false,
+      "help": "with --json, progress as JSON lines on stderr."
+    },
+    {
+      "flags": [
+        "--quiet"
+      ],
+      "name": "quiet",
+      "type": "boolean",
+      "default": false,
+      "help": "nothing on stderr but errors."
+    }
+  ],
+  "jobFile": null,
+  "result": {
+    "fields": {
+      "input": "path",
+      "output": "path",
+      "bytes": "integer",
+      "format": "string",
+      "quality": "string",
+      "codec": "string",
+      "bitrateKbps": "integer|null",
+      "channels": "integer",
+      "sampleRate": "integer",
+      "durationSec": "number",
+      "sourceCodec": "string",
+      "dates": "object {modified: boolean, created: kept|not-kept|unavailable}",
+      "tags": "kept|partly|none-in-source",
+      "dryRun": "boolean"
+    }
+  },
+  "needs": [
+    {
+      "id": "ffmpeg",
+      "kind": "binary",
+      "bundled": true
+    }
+  ],
+  "io": {
+    "stdin": "not read",
+    "stdout": "with --json, JSON lines only; otherwise the path of each file written",
+    "stderr": "what happened for a person; with --json --progress, progress as JSON lines"
+  },
+  "exitCodes": [
+    {
+      "code": 0,
+      "meaning": "Done. Includes files left alone on purpose, and a dry run."
+    },
+    {
+      "code": 1,
+      "meaning": "Failed: nothing usable was written and at least one file failed, or ffmpeg is missing."
+    },
+    {
+      "code": 2,
+      "meaning": "Usage: a bad option, no input, an input that does not exist, or an output folder that is a file. Nothing was started."
+    },
+    {
+      "code": 3,
+      "meaning": "Partly done: some files written, some could not be converted. Each one is named."
+    },
+    {
+      "code": 129,
+      "meaning": "Stopped by a hang-up. Part files removed."
+    },
+    {
+      "code": 130,
+      "meaning": "Stopped with Ctrl-C. Part files removed."
+    },
+    {
+      "code": 143,
+      "meaning": "Stopped by a terminate signal. Part files removed."
+    }
+  ],
+  "guarantees": [
+    "never writes over any file, input or output",
+    "writes under a temporary name and renames, so a stopped run leaves nothing half made",
+    "checks each result is the right length before keeping it",
+    "keeps the modified date, and the created date where the system allows",
+    "keeps tags and a cover picture where the target holds them",
+    "passes over files that are not sound and says so",
+    "does not follow symbolic links"
+  ]
+}

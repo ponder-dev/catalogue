@@ -63,6 +63,13 @@
       "job": "Install the Just tools, keep them current if you ask it to, and run them alone or as a workflow.",
       "repo": "ponder-dev/just-tool-belt",
       "page": "https://ponderdev.com/tools/belt"
+    },
+    {
+      "id": "justmp3",
+      "product": "Just MP3",
+      "job": "Turn old audio nothing will open into MP3 or another common format.",
+      "repo": "ponder-dev/just-mp3",
+      "page": "https://ponderdev.com/tools/just-mp3"
     }
   ]
 }
