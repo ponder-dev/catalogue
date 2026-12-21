@@ -1,0 +1,322 @@
+{
+  "schema": "ponderdev.cli-describe/1",
+  "name": "justpeek",
+  "product": "Just Peek",
+  "version": "1.0.0",
+  "licence": "GPL-3.0-or-later",
+  "kit": "1.4.3",
+  "command": "justpeek",
+  "job": "See how a link or a web page will look when shared on chat apps, social sites and search, and what to fix.",
+  "network": {
+    "fetches": true,
+    "scope": "the address you give, and the images and icons that page itself names; nothing else",
+    "local": "a local file makes no request; --no-fetch refuses any",
+    "file": "src/net.cjs"
+  },
+  "accepts": {
+    "mediaTypes": [
+      "text/html",
+      "text/uri-list",
+      "text/plain"
+    ],
+    "extensions": [
+      ".html",
+      ".htm",
+      ".xhtml",
+      ".txt"
+    ],
+    "urls": [
+      "http",
+      "https"
+    ]
+  },
+  "emits": {
+    "mediaTypes": [
+      "image/png",
+      "image/svg+xml"
+    ],
+    "extensions": [
+      ".png",
+      ".svg"
+    ]
+  },
+  "arguments": [
+    {
+      "name": "input",
+      "type": "url-or-path",
+      "required": true,
+      "repeatable": false,
+      "help": "a web address (http or https), a local HTML file, or a .txt list file: one address or page per line, # comments (the format Just Shots reads too)."
+    }
+  ],
+  "options": [
+    {
+      "flags": [
+        "-o",
+        "--out",
+        "--export"
+      ],
+      "name": "out",
+      "metavar": "folder",
+      "type": "path",
+      "default": null,
+      "help": "write the cards as pictures into this folder (made if it is missing); for a list file, one folder per page inside it. Nothing is written without it. A file already there is never overwritten: a new one is named \"name 2\". --export is the old name."
+    },
+    {
+      "flags": [
+        "--dry-run"
+      ],
+      "name": "dry-run",
+      "type": "boolean",
+      "help": "look at the page and say which pictures would be written and where (a new folder beside the page, \"name (share cards)\", unless -o names one), and write nothing. It still fetches the page, as any look does."
+    },
+    {
+      "flags": [
+        "--solid-only"
+      ],
+      "name": "solid-only",
+      "type": "boolean",
+      "help": "draw only the places whose cards come from published documentation (facebook, google)."
+    },
+    {
+      "flags": [
+        "--twitter-image"
+      ],
+      "name": "twitter-image",
+      "type": "boolean",
+      "help": "fetch twitter:image when it differs from og:image, so the X card is drawn from the picture X reads first. This is the default; one more request, still only what the page names."
+    },
+    {
+      "flags": [
+        "--no-twitter-image"
+      ],
+      "name": "no-twitter-image",
+      "type": "boolean",
+      "help": "do not fetch twitter:image: the X card is drawn from og:image, and a warning says X reads the other one first."
+    },
+    {
+      "flags": [
+        "--as"
+      ],
+      "name": "as",
+      "metavar": "who",
+      "type": "string",
+      "default": "each",
+      "values": [
+        "each",
+        "plain",
+        "imessage",
+        "whatsapp",
+        "discord",
+        "slack",
+        "x",
+        "facebook",
+        "linkedin",
+        "google"
+      ],
+      "help": "who the page is fetched as: each (default: every place's cards are made from the page as that place's own crawler is given it), one place (imessage, whatsapp, discord, slack, x, facebook, linkedin, google: everything from that crawler's view), or plain (as Just Peek itself). A page may answer a crawler differently from a visitor (a framework that streams its tags into the body, a site that checks who asks), and the warnings say when it does."
+    },
+    {
+      "flags": [
+        "--site"
+      ],
+      "name": "site",
+      "metavar": "address=folder",
+      "type": "string",
+      "repeatable": true,
+      "default": null,
+      "help": "pictures and icons a page names on this address are read from a folder (or a local server address) instead of online, for checking a picture that is not live yet: --site https://example.com=./site. A folder is read from, never written to. Repeat for more than one."
+    },
+    {
+      "flags": [
+        "--platform"
+      ],
+      "name": "platform",
+      "metavar": "a,b",
+      "type": "string",
+      "default": null,
+      "values": [
+        "imessage",
+        "whatsapp",
+        "discord",
+        "slack",
+        "x",
+        "facebook",
+        "linkedin",
+        "google"
+      ],
+      "help": "only these places, comma separated: imessage, whatsapp, discord, slack, x, facebook, linkedin, google. Default all."
+    },
+    {
+      "flags": [
+        "--dark"
+      ],
+      "name": "dark",
+      "type": "boolean",
+      "help": "dark cards only."
+    },
+    {
+      "flags": [
+        "--light"
+      ],
+      "name": "light",
+      "type": "boolean",
+      "help": "light cards only. Neither flag: both."
+    },
+    {
+      "flags": [
+        "--format"
+      ],
+      "name": "format",
+      "metavar": "name",
+      "type": "string",
+      "default": "png",
+      "values": [
+        "png",
+        "svg"
+      ],
+      "help": "with --export: png (default) or svg. PNG needs the app's own Electron to draw with; without it SVG is written and the run ends with code 3."
+    },
+    {
+      "flags": [
+        "--no-fetch"
+      ],
+      "name": "no-fetch",
+      "type": "boolean",
+      "help": "never touch the network: a web address is then refused (exit 2). A local file never uses it either way."
+    },
+    {
+      "flags": [
+        "--json"
+      ],
+      "name": "json",
+      "type": "boolean",
+      "help": "results as JSON lines on stdout, and nothing else there."
+    },
+    {
+      "flags": [
+        "--progress"
+      ],
+      "name": "progress",
+      "type": "boolean",
+      "help": "with --json, progress as JSON lines on stderr. A run over a list, or one that writes pictures, shows progress without it (--quiet turns that off); this asks for it on any run."
+    },
+    {
+      "flags": [
+        "--quiet"
+      ],
+      "name": "quiet",
+      "type": "boolean",
+      "help": "nothing on stderr but errors."
+    },
+    {
+      "flags": [
+        "-h",
+        "--help"
+      ],
+      "name": "help",
+      "type": "boolean",
+      "help": "this, and nothing else."
+    },
+    {
+      "flags": [
+        "-V",
+        "--version"
+      ],
+      "name": "version",
+      "type": "boolean",
+      "help": "the version number."
+    },
+    {
+      "flags": [
+        "--describe"
+      ],
+      "name": "describe",
+      "type": "boolean",
+      "help": "what this command line accepts and promises, as JSON."
+    }
+  ],
+  "output": {
+    "export": "one picture per card in the folder, named platform-theme.png (or .svg); a name that is taken becomes \"name 2\""
+  },
+  "result": {
+    "fields": {
+      "tool": "string",
+      "version": "string",
+      "action": "string",
+      "input": "string",
+      "title": "string or null",
+      "description": "string or null",
+      "image": "object or null",
+      "favicon": "object or null",
+      "fetched": "array of {url, role, status, bytes, redirects, error}",
+      "tags": "{found, missing}",
+      "cards": "array",
+      "warnings": "array of {code, id, severity, platform, message, where?, fix?}",
+      "problems": "integer",
+      "warns": "integer",
+      "outputs": "array of {path, kind, platform, theme, format, bytes}",
+      "dryRun": "boolean",
+      "export": "object or null"
+    },
+    "errors": {
+      "usage": "the command line was wrong",
+      "missing": "there is nothing at that path",
+      "not-html": "the input is not a web page",
+      "unreadable": "the file could not be read",
+      "offline": "a web address was given with --no-fetch",
+      "fetch-failed": "the page could not be fetched (not found, refused, too slow, a bad certificate)",
+      "blocked": "the address is not one this tool will go to (not http or https, has a password in it, or points inward from a public page)",
+      "too-big": "reserved",
+      "cancelled": "stopped by a signal",
+      "export-failed": "the export could not be made, or only as SVG (exit 3)",
+      "failed": "anything else"
+    }
+  },
+  "needs": [],
+  "io": {
+    "stdin": "never read",
+    "stdout": "a short report; with --json, JSON lines and nothing else",
+    "stderr": "messages for people; with --json and --progress, progress as JSON lines"
+  },
+  "exitCodes": [
+    {
+      "code": 0,
+      "meaning": "Done. Warnings about the page are the answer, not a failure."
+    },
+    {
+      "code": 1,
+      "meaning": "Failed: the page could not be read or fetched."
+    },
+    {
+      "code": 2,
+      "meaning": "Usage: a bad option, no input, an export path that is a file, or --no-fetch with a web address. Nothing was started."
+    },
+    {
+      "code": 3,
+      "meaning": "Partly done: the page was read and some of the export was not made (no PNG drawing available, so SVG was written). Each is named."
+    },
+    {
+      "code": 129,
+      "meaning": "Stopped by a hang-up."
+    },
+    {
+      "code": 130,
+      "meaning": "Stopped with Ctrl-C."
+    },
+    {
+      "code": 143,
+      "meaning": "Stopped by a terminate signal."
+    }
+  ],
+  "guarantees": [
+    "fetches only the address given and the images and icons that page names, over http or https, and lists each",
+    "never follows a public page to a private or local address",
+    "a local file makes no network request",
+    "nothing is written unless -o is given, and then only into that folder; --dry-run writes nothing at all",
+    "never writes over a file that exists",
+    "drawn cards carry no platform logo or brand art",
+    "no cookies, no telemetry, no update check",
+    "never prompts"
+  ]
+}

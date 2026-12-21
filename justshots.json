@@ -1,0 +1,510 @@
+{
+  "schema": "ponderdev.cli-describe/1",
+  "name": "justshots",
+  "product": "Just Shots",
+  "version": "1.0.0",
+  "licence": "GPL-3.0-or-later",
+  "kit": "1.4.2",
+  "command": "justshots",
+  "browsers": [
+    {
+      "id": "chromium",
+      "label": "Chromium",
+      "default": true
+    },
+    {
+      "id": "firefox",
+      "label": "Firefox",
+      "default": false
+    },
+    {
+      "id": "webkit",
+      "label": "WebKit",
+      "default": false
+    }
+  ],
+  "job": "Take pictures of a web page or a list of pages at phone, tablet and desktop sizes, light and dark, first screen or full page, and compare two versions.",
+  "network": {
+    "fetches": true,
+    "scope": "the address you give, and what that page itself loads; nothing else",
+    "local": "a local file loads offline; --offline refuses any public address",
+    "file": "src/shoot-electron.cjs"
+  },
+  "accepts": {
+    "mediaTypes": [
+      "text/html",
+      "text/plain"
+    ],
+    "extensions": [
+      ".html",
+      ".htm",
+      ".xhtml",
+      ".txt",
+      ".list",
+      ".urls"
+    ],
+    "urls": [
+      "http",
+      "https"
+    ]
+  },
+  "emits": {
+    "mediaTypes": [
+      "image/png",
+      "text/html"
+    ],
+    "extensions": [
+      ".png",
+      ".html"
+    ]
+  },
+  "arguments": [
+    {
+      "name": "input",
+      "type": "url-or-path",
+      "required": true,
+      "repeatable": true,
+      "help": "a web address, an HTML file, or a list file; - reads lines from stdin."
+    }
+  ],
+  "options": [
+    {
+      "flags": [
+        "--sizes"
+      ],
+      "name": "sizes",
+      "metavar": "a,b",
+      "type": "string",
+      "default": "desktop",
+      "help": "comma separated: phone (390x844 at 3x), tablet (820x1180 at 2x), desktop (1440x900 at 1x), wide (1920x1080), or your own like 1440x900 or 1440x900@2. Default desktop."
+    },
+    {
+      "flags": [
+        "--browser",
+        "--browsers"
+      ],
+      "name": "browser",
+      "metavar": "chromium,firefox,webkit",
+      "type": "string",
+      "default": "chromium",
+      "help": "which browsers take the pictures, comma separated: chromium, firefox, webkit. Default chromium. With more than one, every picture is taken in each and its file name ends with the browser, like home_phone_dark_firefox.png. Firefox and WebKit are fetched once, the first time they are asked for."
+    },
+    {
+      "flags": [
+        "--dark"
+      ],
+      "name": "dark",
+      "type": "boolean",
+      "help": "dark mode only (prefers-color-scheme: dark)."
+    },
+    {
+      "flags": [
+        "--both"
+      ],
+      "name": "both",
+      "type": "boolean",
+      "help": "light and dark. Neither flag: light only."
+    },
+    {
+      "flags": [
+        "--full"
+      ],
+      "name": "full",
+      "type": "boolean",
+      "help": "the whole page, not just the first screen (cut at 16000 pixels)."
+    },
+    {
+      "flags": [
+        "-o",
+        "--out"
+      ],
+      "name": "out",
+      "metavar": "folder",
+      "type": "path",
+      "default": "./shots",
+      "help": "where the pictures go (made if missing). A file already there is never overwritten: the new one is named \"name 2\"."
+    },
+    {
+      "flags": [
+        "--compare"
+      ],
+      "name": "compare",
+      "metavar": "page",
+      "type": "string",
+      "default": null,
+      "help": "a second address, file or list, matched one to one with the inputs. Each pair gives two shots and a side-by-side picture: the page you gave is Before (on the left), this one is After (on the right), and the picture says which address is which. Use --labels to call them something else."
+    },
+    {
+      "flags": [
+        "--labels"
+      ],
+      "name": "labels",
+      "metavar": "a,b",
+      "type": "string",
+      "default": null,
+      "help": "with --compare: the two labels, replacing Before and After, like \"7 out,14 out\" (40 characters each, no comma inside). They are written over each side of the picture and in the file names. The page you gave is always the first (left), the --compare page the second (right)."
+    },
+    {
+      "flags": [
+        "--slider"
+      ],
+      "name": "slider",
+      "type": "boolean",
+      "help": "with --compare: also a one-file page with a slider between the two."
+    },
+    {
+      "flags": [
+        "--no-sheet"
+      ],
+      "name": "no-sheet",
+      "type": "boolean",
+      "help": "no contact sheet (one is made when there is more than one shot)."
+    },
+    {
+      "flags": [
+        "--wait"
+      ],
+      "name": "wait",
+      "metavar": "seconds",
+      "type": "number",
+      "default": 15,
+      "help": "how long to wait for a page to settle, 1 to 120, and it also bounds an address that never answers (given up on at the wait, as a failed shot). Settled means loaded, quiet on the network and fonts ready: a change a script makes on a timer is not waited for, so add --delay for that. After the wait it shoots what is there and says so."
+    },
+    {
+      "flags": [
+        "--delay"
+      ],
+      "name": "delay",
+      "metavar": "ms",
+      "type": "number",
+      "default": 0,
+      "help": "extra milliseconds to wait before each shot, 0 to 30000."
+    },
+    {
+      "flags": [
+        "--selector"
+      ],
+      "name": "selector",
+      "metavar": "css",
+      "type": "string",
+      "default": null,
+      "help": "shoot one element: the picture is the box of the first thing on the page that matches this CSS selector. If nothing matches, that shot fails and says so."
+    },
+    {
+      "flags": [
+        "--scroll"
+      ],
+      "name": "scroll",
+      "metavar": "percent",
+      "type": "number",
+      "default": null,
+      "help": "shoot the screen part way down the page: 0 is the top, where it opens (the same as not asking), 50 half way, 100 as far down as the page scrolls. A number from 0 to 100, measured against how far the page can scroll. Not with --full (the whole page has no part way down) or --selector (one part is that part, wherever it is). A page that does not scroll is shot at its top and says so (no-scroll)."
+    },
+    {
+      "flags": [
+        "--wait-for"
+      ],
+      "name": "wait-for",
+      "metavar": "js",
+      "type": "string",
+      "default": null,
+      "help": "shoot once this JavaScript expression is true in the page (for example \"window.appReady\" or \"document.querySelector('.chart canvas')\"), checked every 100 ms and bounded by --wait; if it is never true the shot is taken anyway and says it stopped waiting."
+    },
+    {
+      "flags": [
+        "--storage"
+      ],
+      "name": "storage",
+      "metavar": "file.json",
+      "type": "path",
+      "default": null,
+      "help": "a JSON file of localStorage keys, {\"key\": \"value\"}, set before the page's own scripts run (a saved game, a chosen theme). The file is read here and its contents are never printed or written to the results. Set for every shot; see --storage-light and --storage-dark for a page that keeps its theme here."
+    },
+    {
+      "flags": [
+        "--storage-light"
+      ],
+      "name": "storage-light",
+      "metavar": "file.json",
+      "type": "path",
+      "default": null,
+      "help": "like --storage, but only for the light shots, set after --storage so it wins. For a site that keeps its own theme in localStorage: {\"theme\": \"light\"} here and {\"theme\": \"dark\"} in --storage-dark, with --both, gives one of each."
+    },
+    {
+      "flags": [
+        "--storage-dark"
+      ],
+      "name": "storage-dark",
+      "metavar": "file.json",
+      "type": "path",
+      "default": null,
+      "help": "like --storage, but only for the dark shots (--dark or --both). A file is named by the theme the page actually showed, not the one asked for: when --storage, --storage-light, --storage-dark or --session is given, the picture is judged light or dark by its background and named so, with a note when that is not what was asked."
+    },
+    {
+      "flags": [
+        "--session"
+      ],
+      "name": "session",
+      "metavar": "file.json",
+      "type": "path",
+      "default": null,
+      "help": "sign in from a saved session in a file, never on the command line: {\"cookies\": [{\"name\", \"value\", \"domain\", \"path\", \"secure\", \"httpOnly\", \"sameSite\", \"expires\"}], \"storage\": {\"key\": \"value\"}}. Playwright's storageState file works as it is. Cookies go only to the hosts they name (or the page's own host when they name none). The page given with --compare gets no session, and storage is set only on the page's own address, not after a redirect elsewhere. The file is secret: its contents are never printed, logged or written to the results. Keep it readable by you alone."
+    },
+    {
+      "flags": [
+        "--mark"
+      ],
+      "name": "mark",
+      "metavar": "text",
+      "type": "string",
+      "default": null,
+      "help": "put a short label (80 characters) in the top left corner of each picture, drawn on the page so it is in the picture."
+    },
+    {
+      "flags": [
+        "--mark-at"
+      ],
+      "name": "mark-at",
+      "metavar": "css",
+      "type": "string",
+      "default": null,
+      "help": "with --mark: put the label at the first match of this CSS selector instead, and outline that element. If nothing matches, the label goes in the corner and a note says so."
+    },
+    {
+      "flags": [
+        "--strict"
+      ],
+      "name": "strict",
+      "type": "boolean",
+      "help": "exit 4 when any shot has page errors (uncaught errors, console.error) or failed requests (answered 400 or more, or never loaded), so a script can rely on the exit code. The pictures are still written."
+    },
+    {
+      "flags": [
+        "--offline"
+      ],
+      "name": "offline",
+      "type": "boolean",
+      "help": "only local files and local servers load; any public address is refused."
+    },
+    {
+      "flags": [
+        "--allow"
+      ],
+      "name": "allow",
+      "metavar": "hosts",
+      "type": "string",
+      "default": null,
+      "help": "the narrowest network: only the page's own host and these (comma separated, repeat the flag for more, a host also takes its subdomains) are loaded from; every other public host is refused and listed. A local file has no host of its own, so it loads only the hosts named here."
+    },
+    {
+      "flags": [
+        "--folder-name"
+      ],
+      "name": "folder-name",
+      "metavar": "shots|family",
+      "type": "string",
+      "default": "shots",
+      "help": "what the folder is called when -o is not given: \"shots\" (the default), or \"family\": \"<page name> (shots)\" beside a local page or list file, \" 2\" if taken; an address still goes to shots."
+    },
+    {
+      "flags": [
+        "--allow-local"
+      ],
+      "name": "allow-local",
+      "type": "boolean",
+      "help": "let a local file's page reach localhost and the network around it."
+    },
+    {
+      "flags": [
+        "--root"
+      ],
+      "name": "root",
+      "metavar": "folder",
+      "type": "path",
+      "default": null,
+      "help": "the folder a local page may read files from (default: its own folder)."
+    },
+    {
+      "flags": [
+        "--dry-run"
+      ],
+      "name": "dry-run",
+      "type": "boolean",
+      "help": "list the files it would make, and load and write nothing."
+    },
+    {
+      "flags": [
+        "--json"
+      ],
+      "name": "json",
+      "type": "boolean",
+      "help": "results as JSON lines on stdout, and nothing else there."
+    },
+    {
+      "flags": [
+        "--progress"
+      ],
+      "name": "progress",
+      "type": "boolean",
+      "help": "with --json, progress as JSON lines on stderr."
+    },
+    {
+      "flags": [
+        "--quiet"
+      ],
+      "name": "quiet",
+      "type": "boolean",
+      "help": "nothing on stderr but errors."
+    },
+    {
+      "flags": [
+        "-h",
+        "--help"
+      ],
+      "name": "help",
+      "type": "boolean",
+      "help": "this, and nothing else."
+    },
+    {
+      "flags": [
+        "-V",
+        "--version"
+      ],
+      "name": "version",
+      "type": "boolean",
+      "help": "the version number."
+    },
+    {
+      "flags": [
+        "--describe"
+      ],
+      "name": "describe",
+      "type": "boolean",
+      "help": "what this command line accepts and promises, as JSON."
+    }
+  ],
+  "output": {
+    "files": "one PNG per page, size, scheme and browser in the folder, named page-name_size_scheme[_full].png (with more than one browser, page-name_size_scheme_browser[_full].png); with --compare the two sides are name_before_... and name_after_... (the label, and the second page's own name when it differs) and the picture name_size_scheme_compare.png; the scheme in a name is the theme the page showed when a storage or session file was given; contact-sheet.png; a name that is taken becomes \"name 2\""
+  },
+  "presets": [
+    {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "ratio": 3,
+      "mobile": true
+    },
+    {
+      "id": "tablet",
+      "width": 820,
+      "height": 1180,
+      "ratio": 2,
+      "mobile": true
+    },
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "ratio": 1,
+      "mobile": false
+    },
+    {
+      "id": "wide",
+      "width": 1920,
+      "height": 1080,
+      "ratio": 1,
+      "mobile": false
+    }
+  ],
+  "result": {
+    "done": "the last line, always: type, ok, results, skipped, failed, exit, folder, and the keys the family shares: tool, version, input (a string, or an array for several), fetched ([{url, bytes, status, requests, hosts}], empty for a local page), outputs ([{path, kind, ...}]), warnings ([{code, message}])",
+    "fields": {
+      "action": "shot | compare | slider | sheet | plan",
+      "file": "string",
+      "input": "string",
+      "size": "{id, width, height, ratio}",
+      "scheme": "light | dark (what the page showed when a storage or session file was given, else what was asked)",
+      "asked": "light | dark: what was asked for",
+      "settled": "{state, reason, waitedMs}",
+      "requests": "{total, hosts, blocked, failed: [{url, status | reason}]}",
+      "pageErrors": "[{message}]: uncaught errors and console.error lines",
+      "crop": "{x, y, width, height} of the element shot with --selector, else null",
+      "scroll": "the percent given with --scroll, else null",
+      "warnings": "array of {id, message}"
+    },
+    "errors": {
+      "usage": "the command line was wrong",
+      "missing": "there is nothing at that path",
+      "unreadable": "a file or list could not be read",
+      "no-electron": "there is no browser to shoot with",
+      "no-browser": "a browser asked for with --browser could not be made ready (not fetched, or not available here)",
+      "load-failed": "the page could not be loaded (not found, refused, too slow, a bad certificate)",
+      "http-status": "the page answered 400 or more",
+      "no-match": "nothing on the page matches --selector, or what does has no size",
+      "bad-selector": "the --selector is not valid CSS",
+      "session-failed": "a cookie in the --session file could not be set for that page",
+      "blocked": "the address is not one this tool will load",
+      "capture-failed": "the picture could not be taken",
+      "cancelled": "stopped by a signal",
+      "export-failed": "the folder could not be written",
+      "failed": "anything else"
+    }
+  },
+  "needs": [],
+  "related": [
+    {
+      "name": "justpeek",
+      "why": "how the link looks when it is shared"
+    }
+  ],
+  "io": {
+    "stdin": "read only when an input is -",
+    "stdout": "a short report; with --json, JSON lines and nothing else",
+    "stderr": "messages for people; with --json and --progress, progress as JSON lines"
+  },
+  "exitCodes": [
+    {
+      "code": 0,
+      "meaning": "Done. A shot that gave up waiting for its page is still done, and says so."
+    },
+    {
+      "code": 1,
+      "meaning": "Nothing could be shot, or there is no browser to shoot with."
+    },
+    {
+      "code": 2,
+      "meaning": "Usage: a bad option or size, no input, -o that is a file, unequal --compare. Nothing was started."
+    },
+    {
+      "code": 3,
+      "meaning": "Partly done: some shots failed, the rest are written. Each failure is named."
+    },
+    {
+      "code": 4,
+      "meaning": "With --strict only: every shot was taken, but at least one has page errors or failed requests. Each is named in its result."
+    },
+    {
+      "code": 129,
+      "meaning": "Stopped by a hang-up."
+    },
+    {
+      "code": 130,
+      "meaning": "Stopped with Ctrl-C."
+    },
+    {
+      "code": 143,
+      "meaning": "Stopped by a terminate signal."
+    }
+  ],
+  "guarantees": [
+    "loads only the address given and what that page itself loads, and reports every host and every refused request",
+    "never lets a public page reach a private or local address",
+    "a local file loads offline and reads only its own folder",
+    "pages run sandboxed with no node access, no kept cookies, and every permission refused",
+    "writes only into the output folder, and never over a file that exists",
+    "no telemetry, no update check, never prompts",
+    "tells you when it stopped waiting for a page to settle",
+    "reports each page error and each failed request per shot, and with --strict exits 4 when there is one",
+    "reads --storage, --storage-light, --storage-dark and --session files in memory only: their contents are never printed, logged, or written into a result"
+  ]
+}

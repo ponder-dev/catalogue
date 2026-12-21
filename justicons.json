@@ -1,0 +1,338 @@
+{
+  "schema": "ponderdev.cli-describe/1",
+  "name": "justicons",
+  "product": "Just Icons",
+  "version": "1.0.0",
+  "licence": "GPL-3.0-or-later",
+  "kit": "1.4.3",
+  "command": "justicons",
+  "job": "Turn one logo (SVG or PNG), or each of several logos in a folder, into favicon, PNG, Apple touch, maskable, PWA and app icons, with a manifest and the HTML head lines, from a preset you can edit.",
+  "network": false,
+  "accepts": {
+    "mediaTypes": [
+      "image/svg+xml",
+      "image/png"
+    ],
+    "extensions": [
+      ".svg",
+      ".png"
+    ]
+  },
+  "emits": {
+    "mediaTypes": [
+      "image/png",
+      "image/x-icon",
+      "image/icns",
+      "image/svg+xml",
+      "application/manifest+json",
+      "text/html"
+    ],
+    "extensions": [
+      ".png",
+      ".ico",
+      ".icns",
+      ".svg",
+      ".webmanifest",
+      ".html"
+    ]
+  },
+  "arguments": [
+    {
+      "name": "logo",
+      "type": "path",
+      "required": true,
+      "repeatable": false,
+      "help": "an SVG, or a PNG, or a folder of them (see --pick). Not needed with --list-targets or --write-preset."
+    }
+  ],
+  "options": [
+    {
+      "flags": [
+        "-o",
+        "--output"
+      ],
+      "name": "output",
+      "metavar": "folder",
+      "type": "path",
+      "default": null,
+      "help": "the folder for the icons. Defaults to a new folder beside the logo, named after it with (icons) on the end (\"name (icons)\", then \"name (icons) 2\"). A folder that already exists is fine: any file this would write that is already in it stops the run, unless --replace. With a folder of logos, -o is the folder that holds one \"name (icons)\" folder for each logo, not the icons folder itself. \"-\" is refused."
+    },
+    {
+      "flags": [
+        "--preset"
+      ],
+      "name": "preset",
+      "metavar": "file.json",
+      "type": "path",
+      "default": null,
+      "help": "a preset file of targets and site facts, in place of the built-in one. Write the built-in one out to edit with --write-preset."
+    },
+    {
+      "flags": [
+        "--only"
+      ],
+      "name": "only",
+      "metavar": "a,b",
+      "type": "string",
+      "default": null,
+      "help": "make only these targets, by id or by group (web, apple, pwa, android, app). Naming a target that is switched off in the preset makes it anyway: --only app makes the optional app icon group."
+    },
+    {
+      "flags": [
+        "--background"
+      ],
+      "name": "background",
+      "metavar": "#hex",
+      "type": "string",
+      "default": null,
+      "help": "the colour behind the icons whose background is \"auto\" (the Apple touch icon and the maskable icon). Left out, it is the logo's own edge colour when the logo is a tile that has one (so a rounded tile gets no white corners), else the preset's site background colour."
+    },
+    {
+      "flags": [
+        "--padding"
+      ],
+      "name": "padding",
+      "metavar": "0-0.3",
+      "type": "number",
+      "default": null,
+      "help": "the space round the logo on every icon, as a fraction of its size (0.1 is ten per cent), whatever each target says. 0 means the logo is already a finished icon: no space, no shape cut out of it and no background added, on every target (an icon that has to be solid keeps its background). Left out, each target uses its own."
+    },
+    {
+      "flags": [
+        "--name"
+      ],
+      "name": "name",
+      "metavar": "text",
+      "type": "string",
+      "default": null,
+      "help": "the name of the site or app, for site.webmanifest and the page title of the sheet. Also the short name, cut to 12 characters (whole ones, never half an emoji) at a space when it is longer. Defaults to the preset's. Said so when no file written holds it."
+    },
+    {
+      "flags": [
+        "--theme-color"
+      ],
+      "name": "themeColor",
+      "metavar": "#hex",
+      "type": "string",
+      "default": null,
+      "help": "the colour of the browser bar, for the theme-color line in head.html and site.webmanifest. Defaults to the preset's. Said so when no file written holds it."
+    },
+    {
+      "flags": [
+        "--small-logo"
+      ],
+      "name": "smallLogo",
+      "metavar": "file.svg",
+      "type": "path",
+      "default": null,
+      "help": "a simpler mark for the 16 pixel sizes, for a logo with fine detail. Drawn instead of the logo wherever a target says \"small\" (16 pixel targets by default)."
+    },
+    {
+      "flags": [
+        "--pick"
+      ],
+      "name": "pick",
+      "metavar": "a.svg,b.png | all",
+      "type": "string",
+      "default": null,
+      "help": "with a folder in place of a logo: which of the logos in it to use, by file name, or all for every one that can be used. Each makes its own folder of icons, named after it. Without --pick a folder with exactly one usable logo uses it, and one with several is a usage error that lists them."
+    },
+    {
+      "flags": [
+        "--sheet"
+      ],
+      "name": "sheet",
+      "type": "boolean",
+      "default": false,
+      "help": "also write preview.html: every icon on a light and a dark page, and the maskable icon under three crops."
+    },
+    {
+      "flags": [
+        "--replace"
+      ],
+      "name": "replace",
+      "type": "boolean",
+      "default": false,
+      "help": "replace files of the same name that are already in the folder. Only the files this run writes, and never the logo."
+    },
+    {
+      "flags": [
+        "--list-targets"
+      ],
+      "name": "listTargets",
+      "type": "boolean",
+      "default": false,
+      "help": "print the targets in the preset (the built-in one unless --preset) and stop. Writes nothing."
+    },
+    {
+      "flags": [
+        "--write-preset"
+      ],
+      "name": "writePreset",
+      "metavar": "file.json",
+      "type": "path",
+      "default": null,
+      "help": "write the built-in preset to a new file, to edit and share. Never over a file that exists."
+    },
+    {
+      "flags": [
+        "--dry-run"
+      ],
+      "name": "dryRun",
+      "type": "boolean",
+      "default": false,
+      "help": "say which files would be written and stop. Writes nothing."
+    },
+    {
+      "flags": [
+        "--json"
+      ],
+      "name": "json",
+      "type": "boolean",
+      "default": false,
+      "help": "JSON lines on stdout: a result (or an error), then a done line. Nothing else goes to stdout."
+    },
+    {
+      "flags": [
+        "--progress"
+      ],
+      "name": "progress",
+      "type": "boolean",
+      "default": false,
+      "help": "with --json, progress as JSON lines on stderr."
+    },
+    {
+      "flags": [
+        "--quiet"
+      ],
+      "name": "quiet",
+      "type": "boolean",
+      "default": false,
+      "help": "say nothing but errors."
+    },
+    {
+      "flags": [
+        "-h",
+        "--help"
+      ],
+      "name": "help",
+      "type": "boolean",
+      "default": false,
+      "help": "print this and stop."
+    },
+    {
+      "flags": [
+        "-V",
+        "--version"
+      ],
+      "name": "version",
+      "type": "boolean",
+      "default": false,
+      "help": "print the version and stop."
+    },
+    {
+      "flags": [
+        "--describe"
+      ],
+      "name": "describe",
+      "type": "boolean",
+      "default": false,
+      "help": "print what this tool accepts, makes and promises, as JSON, and stop."
+    }
+  ],
+  "output": {
+    "default": "a new folder beside the logo, \"name (icons)\", then \"name (icons) 2\", never over an existing one; one for each logo when a folder of logos is given",
+    "given": "a folder with -o (with a folder of logos: the folder that holds each logo's own folder); it may exist, and then a file already in it that would be written stops the run unless --replace",
+    "files": "flat: images, site.webmanifest, head.html, and preview.html with --sheet"
+  },
+  "result": {
+    "fields": {
+      "action": "string",
+      "input": "path or null",
+      "output": "path or null",
+      "bytes": "integer or null"
+    },
+    "byAction": {
+      "generate": {
+        "tool": "justicons",
+        "version": "string",
+        "logo": "the logo's file name; a folder of logos gives one result for each",
+        "fetched": "array, always empty: nothing is fetched",
+        "folder": "path",
+        "files": "integer",
+        "outputs": "array of {id, file, path, kind, format, width, height, bytes}",
+        "skipped": "array of {id, reason, detail}",
+        "warnings": "array of {code, message, id}",
+        "dryRun": "boolean, only with --dry-run"
+      },
+      "list-targets": {
+        "preset": "string",
+        "site": "object",
+        "targets": "array of target objects with every default filled"
+      },
+      "write-preset": {
+        "output": "path",
+        "bytes": "integer"
+      }
+    },
+    "errors": {
+      "usage": "the command line was wrong, or a folder holds several logos and --pick was not given (the message lists them)",
+      "exists": "a file that would be written is already there (exit 2); carries clashes",
+      "not-a-logo": "the input is not an SVG or PNG this reads",
+      "svg-unsafe": "the SVG carries a script or a reference to something outside the file",
+      "too-big": "the logo is over 64 MB",
+      "unreadable": "the logo could not be read",
+      "write-failed": "the folder or a file could not be written (permission, disk full, read only, name too long, in use, gone); the message names it, without its path",
+      "bad-preset": "the preset file is not valid; carries problems",
+      "no-targets": "every target is off or left out by --only",
+      "render-failed": "one target could not be drawn (exit 3)",
+      "cancelled": "stopped by a signal",
+      "failed": "anything else, such as an SVG the drawer could not draw: the logo fails whole and nothing is written for it (exit 1)"
+    }
+  },
+  "needs": [],
+  "io": {
+    "stdin": "never read",
+    "stdout": "the folder written; --list-targets: the table; with --json, JSON lines and nothing else",
+    "stderr": "messages for people; with --json and --progress, progress as JSON lines"
+  },
+  "exitCodes": [
+    {
+      "code": 0,
+      "meaning": "Done: every target that was asked for was written."
+    },
+    {
+      "code": 1,
+      "meaning": "Failed: not a logo this reads, an unsafe SVG, a preset that does not hold up, an SVG that could not be drawn, or no icon could be made. Nothing usable was written."
+    },
+    {
+      "code": 2,
+      "meaning": "Usage: a bad option, a missing logo, a file that is already there without --replace, or -o -. Nothing was started."
+    },
+    {
+      "code": 3,
+      "meaning": "Partly done: some files were written and some targets could not be drawn. Each one is named."
+    },
+    {
+      "code": 129,
+      "meaning": "Stopped by a hang-up. Part files and files this run made are removed."
+    },
+    {
+      "code": 130,
+      "meaning": "Stopped with Ctrl-C. Part files and files this run made are removed."
+    },
+    {
+      "code": 143,
+      "meaning": "Stopped by a terminate signal. Part files and files this run made are removed."
+    }
+  ],
+  "guarantees": [
+    "never writes over an existing file without --replace, and never over the logo",
+    "every file is written to a part name and renamed into place; a stopped run leaves no part file and removes what it made",
+    "file names in a preset are plain names, so a preset cannot write outside the output folder",
+    "an SVG with a script or an outside reference is refused before it is drawn",
+    "sizes are bounded: 8 to 2048, ICO entries up to 256; an .icns always holds the ten macOS iconset sizes, 16 to 1024",
+    "no network connection of any kind",
+    "never prompts"
+  ]
+}

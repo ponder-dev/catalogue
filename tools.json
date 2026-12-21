@@ -70,6 +70,27 @@
       "job": "Turn old audio nothing will open into MP3 or another common format.",
       "repo": "ponder-dev/just-mp3",
       "page": "https://ponderdev.com/tools/just-mp3"
+    },
+    {
+      "id": "justpeek",
+      "product": "Just Peek",
+      "job": "See how a link or a web page will look when it is shared, and fix what is missing.",
+      "repo": "ponder-dev/just-peek",
+      "page": "https://ponderdev.com/tools/just-peek"
+    },
+    {
+      "id": "justicons",
+      "product": "Just Icons",
+      "job": "Turn one logo into every icon a site or app needs.",
+      "repo": "ponder-dev/just-icons",
+      "page": "https://ponderdev.com/tools/just-icons"
+    },
+    {
+      "id": "justshots",
+      "product": "Just Shots",
+      "job": "Take pictures of any web page, at any size.",
+      "repo": "ponder-dev/just-shots",
+      "page": "https://ponderdev.com/tools/just-shots"
     }
   ]
 }
