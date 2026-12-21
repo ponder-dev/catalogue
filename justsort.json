@@ -1,0 +1,583 @@
+{
+  "schema": "ponderdev.cli-describe/1",
+  "name": "justsort",
+  "product": "Just Sort",
+  "version": "1.0.0",
+  "licence": "GPL-3.0-or-later",
+  "kit": "1.4.3",
+  "command": "justsort",
+  "job": "Sort any pile of files (photos, videos, music, documents) into folders the person makes, by hand in the window. From the command line: the optional by-date passes, unattended (year folders over the whole pile, or dated folders inside the folders), and undo.",
+  "network": false,
+  "accepts": {
+    "mediaTypes": [
+      "*/*",
+      "inode/directory"
+    ],
+    "extensions": [
+      "*"
+    ],
+    "byVerb": {
+      "sort": {
+        "mediaTypes": [
+          "*/*",
+          "inode/directory"
+        ],
+        "extensions": [
+          "*"
+        ]
+      },
+      "inside": {
+        "mediaTypes": [
+          "inode/directory"
+        ],
+        "extensions": []
+      },
+      "scan": {
+        "mediaTypes": [
+          "*/*",
+          "inode/directory"
+        ],
+        "extensions": [
+          "*"
+        ]
+      },
+      "plan": {
+        "mediaTypes": [
+          "*/*",
+          "inode/directory"
+        ],
+        "extensions": [
+          "*"
+        ]
+      },
+      "apply": {
+        "mediaTypes": [
+          "application/json"
+        ],
+        "extensions": [
+          ".json"
+        ]
+      },
+      "undo": {
+        "mediaTypes": [],
+        "extensions": [
+          ".jsonl"
+        ]
+      }
+    }
+  },
+  "emits": {
+    "mediaTypes": [
+      "application/json",
+      "inode/directory"
+    ],
+    "extensions": [
+      ".json"
+    ],
+    "byVerb": {
+      "plan": {
+        "mediaTypes": [
+          "application/json"
+        ],
+        "extensions": [
+          ".json"
+        ]
+      },
+      "apply": {
+        "mediaTypes": [
+          "inode/directory"
+        ],
+        "extensions": []
+      }
+    }
+  },
+  "arguments": [
+    {
+      "name": "verb",
+      "type": "string",
+      "required": true,
+      "repeatable": false,
+      "values": [
+        "scan",
+        "plan",
+        "apply",
+        "undo",
+        "logs",
+        "keep",
+        "buckets",
+        "sort",
+        "inside"
+      ],
+      "help": "what to do. It comes first."
+    },
+    {
+      "name": "input",
+      "type": "path",
+      "required": false,
+      "repeatable": true,
+      "help": "scan, plan, sort: folders or files. inside: folders. apply: a plan file. undo: a log. buckets: list, show, save or delete, then a name."
+    }
+  ],
+  "options": [
+    {
+      "flags": [
+        "--into"
+      ],
+      "name": "into",
+      "metavar": "folder",
+      "type": "path",
+      "verbs": [
+        "plan",
+        "sort"
+      ],
+      "help": "the folder the sorted year folders go into. It is made if it is not there."
+    },
+    {
+      "flags": [
+        "--by"
+      ],
+      "name": "by",
+      "metavar": "year|month",
+      "type": "string",
+      "default": "year",
+      "values": [
+        "year",
+        "month"
+      ],
+      "verbs": [
+        "plan",
+        "sort",
+        "inside"
+      ],
+      "help": "year folders (2019) or year and month (2019/04). Default year. With inside the folders are 2019 or 2019-06, and the default is month."
+    },
+    {
+      "flags": [
+        "--file-date"
+      ],
+      "name": "file-date",
+      "metavar": "ask|place",
+      "type": "string",
+      "default": "ask",
+      "values": [
+        "ask",
+        "place"
+      ],
+      "verbs": [
+        "plan",
+        "sort",
+        "inside"
+      ],
+      "help": "what to do with a file dated only by its own date, which is the weakest evidence: ask leaves it where it is (default; for plan, for pass 2), place files it by that date. With inside the default is place."
+    },
+    {
+      "flags": [
+        "--duplicates"
+      ],
+      "name": "duplicates",
+      "metavar": "follow|trash",
+      "type": "string",
+      "default": "follow",
+      "values": [
+        "follow",
+        "trash"
+      ],
+      "verbs": [
+        "plan",
+        "sort"
+      ],
+      "help": "identical copies: follow goes wherever the first goes (default), trash sends the extra copies to the trash."
+    },
+    {
+      "flags": [
+        "--near"
+      ],
+      "name": "near",
+      "metavar": "bits",
+      "type": "integer",
+      "default": null,
+      "verbs": [
+        "plan"
+      ],
+      "help": "also find look-alikes (burst shots, resized or re-saved copies) within this many bits of a 256 bit picture hash. 10 is a good start. Needs ffmpeg. Finding them trashes nothing."
+    },
+    {
+      "flags": [
+        "--keep-best"
+      ],
+      "name": "keep-best",
+      "type": "boolean",
+      "verbs": [
+        "plan"
+      ],
+      "help": "with --near, mark all but the sharpest of each look-alike group for the trash. Nothing is trashed until apply."
+    },
+    {
+      "flags": [
+        "--group"
+      ],
+      "name": "group",
+      "metavar": "n",
+      "type": "integer",
+      "verbs": [
+        "keep"
+      ],
+      "help": "the look-alike group number from the plan."
+    },
+    {
+      "flags": [
+        "--file"
+      ],
+      "name": "file",
+      "metavar": "path",
+      "type": "path",
+      "verbs": [
+        "keep"
+      ],
+      "help": "the file of the group to keep. Default: the sharpest."
+    },
+    {
+      "flags": [
+        "--clear"
+      ],
+      "name": "clear",
+      "type": "boolean",
+      "verbs": [
+        "keep"
+      ],
+      "help": "keep all of the group again (clears the marks)."
+    },
+    {
+      "flags": [
+        "-o",
+        "--output"
+      ],
+      "name": "output",
+      "metavar": "file",
+      "type": "path",
+      "verbs": [
+        "plan",
+        "keep"
+      ],
+      "help": "where to write the plan (plan: a new file in the data folder by default; keep: the same plan file by default)."
+    },
+    {
+      "flags": [
+        "--bucket"
+      ],
+      "name": "bucket",
+      "metavar": "n=folder",
+      "type": "string",
+      "repeatable": true,
+      "verbs": [
+        "buckets"
+      ],
+      "help": "with buckets save: bucket 1 to 9 and its folder, e.g. --bucket 1=/photos/2019. Repeat."
+    },
+    {
+      "flags": [
+        "--auto-only"
+      ],
+      "name": "auto-only",
+      "type": "boolean",
+      "verbs": [
+        "sort"
+      ],
+      "help": "run only the automatic pass by date, for a scheduled or triggered run with nobody there: what the dates settle is moved and logged, everything else stays where it is and is counted. The hand pass is in the window only. sort needs this flag."
+    },
+    {
+      "flags": [
+        "--dry-run"
+      ],
+      "name": "dry-run",
+      "type": "boolean",
+      "verbs": [
+        "apply",
+        "sort",
+        "inside"
+      ],
+      "help": "say exactly what would move where, and move nothing and write no log."
+    },
+    {
+      "flags": [
+        "--json"
+      ],
+      "name": "json",
+      "type": "boolean",
+      "verbs": [
+        "scan",
+        "plan",
+        "apply",
+        "undo",
+        "logs",
+        "keep",
+        "buckets",
+        "sort",
+        "inside"
+      ],
+      "help": "results as JSON lines on stdout, and nothing else there."
+    },
+    {
+      "flags": [
+        "--progress"
+      ],
+      "name": "progress",
+      "type": "boolean",
+      "verbs": [
+        "scan",
+        "plan",
+        "apply",
+        "undo",
+        "logs",
+        "keep",
+        "buckets",
+        "sort",
+        "inside"
+      ],
+      "help": "with --json, progress as JSON lines on stderr."
+    },
+    {
+      "flags": [
+        "--quiet"
+      ],
+      "name": "quiet",
+      "type": "boolean",
+      "verbs": [
+        "scan",
+        "plan",
+        "apply",
+        "undo",
+        "logs",
+        "keep",
+        "buckets",
+        "sort",
+        "inside"
+      ],
+      "help": "nothing on stderr but errors."
+    },
+    {
+      "flags": [
+        "-h",
+        "--help"
+      ],
+      "name": "help",
+      "type": "boolean",
+      "verbs": [
+        "scan",
+        "plan",
+        "apply",
+        "undo",
+        "logs",
+        "keep",
+        "buckets",
+        "sort",
+        "inside"
+      ],
+      "help": "this, and nothing else."
+    },
+    {
+      "flags": [
+        "-V",
+        "--version"
+      ],
+      "name": "version",
+      "type": "boolean",
+      "verbs": [
+        "scan",
+        "plan",
+        "apply",
+        "undo",
+        "logs",
+        "keep",
+        "buckets",
+        "sort",
+        "inside"
+      ],
+      "help": "the version number."
+    },
+    {
+      "flags": [
+        "--describe"
+      ],
+      "name": "describe",
+      "type": "boolean",
+      "verbs": [
+        "scan",
+        "plan",
+        "apply",
+        "undo",
+        "logs",
+        "keep",
+        "buckets",
+        "sort",
+        "inside"
+      ],
+      "help": "what this command line accepts and promises, as JSON."
+    }
+  ],
+  "output": {
+    "plan": "a plan JSON file in the data folder (or -o), schema justsort.plan/1",
+    "apply": "files moved into <into>/YYYY[/MM]/ and the folders you chose; a log in the data folder",
+    "inside": "files moved into <folder>/YYYY-MM/ (or <folder>/YYYY/ with --by year); a log in the data folder",
+    "taken": "a taken name becomes \"name 2.ext\"; nothing is written over"
+  },
+  "result": {
+    "fields": {
+      "action": "string"
+    },
+    "byVerb": {
+      "scan": {
+        "inputs": "array",
+        "files": "integer",
+        "bytes": "integer",
+        "byKind": "object",
+        "bySource": "{camera,name,file,none}",
+        "excluded": "integer",
+        "excludedByReason": "object",
+        "excludedList": "array of {path, reason, detail}",
+        "years": "object"
+      },
+      "plan": {
+        "plan": "path",
+        "dest": "path",
+        "by": "string",
+        "files": "integer",
+        "pass1": "integer",
+        "pass2": "integer",
+        "camera": "integer",
+        "name": "integer",
+        "file": "integer",
+        "copies": "integer",
+        "excluded": "integer",
+        "excludedByReason": "object",
+        "lookAlikeGroups": "integer",
+        "markedForTrash": "integer",
+        "excludedList": "array"
+      },
+      "apply": {
+        "dryRun": "boolean",
+        "log": "path or null",
+        "moved": "integer",
+        "trashed": "integer",
+        "copiesMoved": "integer",
+        "left": "integer",
+        "skipped": "integer",
+        "failed": "integer",
+        "bytes": "integer",
+        "summary": "string",
+        "moves": "array of {from,to,action}, only with --dry-run"
+      },
+      "undo": {
+        "log": "path",
+        "restored": "integer",
+        "missing": "integer",
+        "conflicts": "integer",
+        "trashLeft": "integer",
+        "foldersRemoved": "integer"
+      },
+      "keep": {
+        "plan": "path",
+        "group": "integer",
+        "markedForTrash": "integer"
+      },
+      "inside": {
+        "dryRun": "boolean",
+        "by": "string",
+        "folders": "integer",
+        "log": "path or null",
+        "files": "integer",
+        "moved": "integer",
+        "left": "integer (no usable date, or only the file's own date with --file-date ask)",
+        "failed": "integer",
+        "bytes": "integer",
+        "summary": "string",
+        "moves": "array of {from,to,action}, only with --dry-run"
+      },
+      "sort": {
+        "autoOnly": "true",
+        "dryRun": "boolean",
+        "dest": "path",
+        "by": "string",
+        "log": "path or null",
+        "files": "integer",
+        "moved": "integer",
+        "trashed": "integer",
+        "copiesMoved": "integer",
+        "left": "integer (files the dates could not settle, still where they were)",
+        "failed": "integer",
+        "bytes": "integer",
+        "summary": "string",
+        "excluded": "integer",
+        "excludedByReason": "object",
+        "moves": "array of {from,to,action}, only with --dry-run"
+      }
+    },
+    "errors": {
+      "usage": "the command line was wrong",
+      "bad-plan": "a plan or log that is not one, or has been edited into nonsense",
+      "nothing-to-sort": "no ordinary files were found",
+      "exists": "the destination is a file",
+      "nothing-to-undo": "no sort to undo, or already undone",
+      "needs-ffmpeg": "--near was asked for and ffmpeg was not found",
+      "cancelled": "stopped by a signal",
+      "missing": "a file was gone by the time it was to move (exit 3)",
+      "read-only": "a file or folder is locked (exit 3)",
+      "no-space": "the destination disk is full (exit 3)",
+      "verify-failed": "a copy did not match, the original was kept (exit 3)",
+      "conflict": "undo: something is in the way or a file changed, left alone (exit 3)",
+      "in-trash": "undo: a trashed file must be put back by hand (exit 3)",
+      "failed": "anything else"
+    }
+  },
+  "needs": [
+    "ffmpeg (only for --near, and for video dates in formats other than MP4 and MOV)"
+  ],
+  "io": {
+    "stdin": "never read",
+    "stdout": "the path written; with --json, JSON lines and nothing else.",
+    "stderr": "progress and messages for people; with --json and --progress, progress as JSON lines"
+  },
+  "exitCodes": [
+    {
+      "code": 0,
+      "meaning": "Done."
+    },
+    {
+      "code": 1,
+      "meaning": "Failed. Nothing usable was done."
+    },
+    {
+      "code": 2,
+      "meaning": "Usage: a bad option, a missing value, no verb, or a missing input. Nothing was started."
+    },
+    {
+      "code": 3,
+      "meaning": "Partly done: some files could not be moved or put back, or were left because something was in the way. Each is named."
+    },
+    {
+      "code": 129,
+      "meaning": "Stopped by a hang-up. The log stays valid."
+    },
+    {
+      "code": 130,
+      "meaning": "Stopped with Ctrl-C. The log stays valid."
+    },
+    {
+      "code": 143,
+      "meaning": "Stopped by a terminate signal. The log stays valid."
+    }
+  ],
+  "guarantees": [
+    "nothing moves until apply, and apply --dry-run moves nothing and writes no log",
+    "every move is logged as it happens, so a stopped run is undoable",
+    "never writes over a file: a taken name gets a number",
+    "across drives: copy, verify, then remove the original",
+    "trash is the system trash, never a delete",
+    "undo restores byte for byte and never overwrites a file that has appeared in the way",
+    "files left alone (hidden, system, links, unreadable) are listed with the reason, never skipped silently",
+    "no network connection of any kind",
+    "never prompts",
+    "inside moves only the ordinary files directly inside the folders named, into dated folders inside them; folders inside them and every other file are never touched",
+    "sort --auto-only moves only what the dates settle; everything else stays where it was, is counted as left, and no choice is ever made for it"
+  ]
+}

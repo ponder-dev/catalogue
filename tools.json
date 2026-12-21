@@ -91,6 +91,13 @@
       "job": "Take pictures of any web page, at any size.",
       "repo": "ponder-dev/just-shots",
       "page": "https://ponderdev.com/tools/just-shots"
+    },
+    {
+      "id": "justsort",
+      "product": "Just Sort",
+      "job": "Sort any pile of files into folders you make, a few at a time.",
+      "repo": "ponder-dev/just-sort",
+      "page": "https://ponderdev.com/tools/just-sort"
     }
   ]
 }
