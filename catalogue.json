@@ -1,7 +1,7 @@
 {
   "schema": "ponderdev.catalogue/1",
-  "serial": 11,
-  "generated": "2026-12-19T02:00:22.309Z",
+  "serial": 12,
+  "generated": "2026-12-21T00:39:45.131Z",
   "tools": [
     {
       "id": "justfits",
@@ -11,56 +11,56 @@
       "page": "https://ponderdev.com/tools/just-fits",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.1/JustFits-mac.zip",
-          "sha256": "7f9aee0efc02de05e99b629cfc841dd1e632fda698cb0f893868ec354440e03e",
-          "bytes": 316812128
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.2/JustFits-mac.zip",
+          "sha256": "c014774969a533475ce0a688a8aee8d444a45123bb83b2efa51183deaa0cd3bd",
+          "bytes": 316814711
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.1/JustFits-windows.zip",
-          "sha256": "894cd734692118e5075aa6f2af762d8828b1e152972a2a77f3f9d71c5e390ba0",
-          "bytes": 269748742
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.2/JustFits-windows.zip",
+          "sha256": "d6d992cf151272382133a0990becd26bdaaeb5af9588057bb3287a771b8d4c0a",
+          "bytes": 269751085
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.1/JustFits-linux-x86_64.tar.gz",
-          "sha256": "573cfba2e52e1522d5fb45e1a5807ca95bac13d568036a59453099c7c1ab9df0",
-          "bytes": 201703394
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.2/JustFits-linux-x86_64.tar.gz",
+          "sha256": "af8bbbcee59b70b8b517523b4f759583ad5473e7ce870d090a1eb76f28ca8a4a",
+          "bytes": 201705327
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-fits",
-      "version": "1.5.1",
-      "released": "2026-12-18",
+      "version": "1.5.2",
+      "released": "2026-12-20",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.1/JustFits-mac.dmg",
-          "sha256": "bb7b55b6c76a78650f330ce95eb325cc9acddad10214d9043c92f2d4cba53e93",
-          "bytes": 317502642
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.2/JustFits-mac.dmg",
+          "sha256": "b7058162ca1aa8f93fb2a4a0322f1ceadacc4aaf3fee33ed824dd0482b42d323",
+          "bytes": 317486262
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.1/JustFits-windows-setup.exe",
-          "sha256": "ba2eae5b632e1c9fa2a634cc407b585122a9f777f5812000e2079033c6b26319",
-          "bytes": 196727031
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.2/JustFits-windows-setup.exe",
+          "sha256": "0ca8fc5bcac2b29f7b7a8768981b609ea53694720eb61fc488808ee2b2cb07a7",
+          "bytes": 196729219
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.1/JustFits-windows-portable.exe",
-          "sha256": "a1aeb870b8fd0f6f2cf79a7c4156bbab5a117a7b2c782e998fb6ecf6d758fd10",
-          "bytes": 196468774
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.2/JustFits-windows-portable.exe",
+          "sha256": "92d8b97c1745555540b626499f748b751b4fbc126a45797bf180196857adb76a",
+          "bytes": 196470958
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.1/JustFits-linux-x86_64.AppImage",
-          "sha256": "a0264fb46a820fed7a545ff2ac60dc22c08d102d964cdea031fe7e704a0f8b2c",
-          "bytes": 198305531
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.2/JustFits-linux-x86_64.AppImage",
+          "sha256": "6412b3d05c456d2541e8e68401c674910bc13507b5b94ec8c84a70ce9ea17293",
+          "bytes": 198309630
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.1/JustFits-linux-x86_64.tar.gz",
-          "sha256": "573cfba2e52e1522d5fb45e1a5807ca95bac13d568036a59453099c7c1ab9df0",
-          "bytes": 201703394
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.2/JustFits-linux-x86_64.tar.gz",
+          "sha256": "af8bbbcee59b70b8b517523b4f759583ad5473e7ce870d090a1eb76f28ca8a4a",
+          "bytes": 201705327
         }
       },
-      "kit": "1.3.0",
+      "kit": "1.4.1",
       "describe": {
         "url": "https://ponderdev.com/tools/justfits.json",
-        "sha256": "ed1329b70a27835b7e53764d5e982d9af7b03cac483ee9337947df46a737e7dd"
+        "sha256": "7c3f052918667f9cd6474e85a52d26e886122efe986370875f786042c1276571"
       }
     },
     {
@@ -71,56 +71,56 @@
       "page": "https://ponderdev.com/tools/just-jpeg",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.1/JustJPEG-mac.zip",
-          "sha256": "bdbf7d5d2771dab4bd809087a84c417ad8977f3b8e9e5148ac869255e8639759",
-          "bytes": 221880749
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.2/JustJPEG-mac.zip",
+          "sha256": "7045571645d271049878439c38e19794211c8ccefebd3da38a4733be7a1ccd97",
+          "bytes": 221885892
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.1/JustJPEG-windows.zip",
-          "sha256": "520d29e8b4af6715fecb0c3c405827b4e8d828cfcca6e115ccdd83ea65761ace",
-          "bytes": 144391284
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.2/JustJPEG-windows.zip",
+          "sha256": "3aa1cb13923f0ff0a0b908f3110ad5819af98510a5674666ffea1df3a535791d",
+          "bytes": 144396189
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.1/JustJPEG-linux-x86_64.tar.gz",
-          "sha256": "548ed5cda3f1ebde0ab8784fda9a4b6aed62bb07c9c8b702f4839fb5198b4226",
-          "bytes": 125753502
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.2/JustJPEG-linux-x86_64.tar.gz",
+          "sha256": "01a86e83f939b017739a4d107817b7f17c7e12c8632bba3eaf4c057d77d53194",
+          "bytes": 125759009
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-jpeg",
-      "version": "1.5.1",
-      "released": "2026-12-18",
+      "version": "1.5.2",
+      "released": "2026-12-20",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.1/JustJPEG-mac.dmg",
-          "sha256": "a5c1269bce38dd4fee63bfee38c35762a63b2605dadbcc76dd8542d392e13f87",
-          "bytes": 222285772
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.2/JustJPEG-mac.dmg",
+          "sha256": "349b8d5c81514bfd05fbf144a9e27decfd7e3d56e10da387faf50dafd6086a33",
+          "bytes": 222299601
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.1/JustJPEG-windows-setup.exe",
-          "sha256": "d59400a3d07bfa39a3dab36f4d41af8836e4802244bbb166c4ac36fad4c421a6",
-          "bytes": 103600327
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.2/JustJPEG-windows-setup.exe",
+          "sha256": "475b81435702a465fe5157999b1f2293f6b60b005fdf12fb03bdf1807d49b738",
+          "bytes": 103604817
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.1/JustJPEG-windows-portable.exe",
-          "sha256": "c8c42db44bd0fcb8a4694183fa1401ee861d25900334dafc2ea147271b9a8f6d",
-          "bytes": 103352967
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.2/JustJPEG-windows-portable.exe",
+          "sha256": "e4794ec6ca2243936d4210da222fc63a5d43b58ef9d9e5702fd13fa3cd33ac23",
+          "bytes": 103357539
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.1/JustJPEG-linux-x86_64.AppImage",
-          "sha256": "e4c73fabdc31b673ac70ea18ac1d69b1da0842618b8428d606322034f927ac5a",
-          "bytes": 123496037
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.2/JustJPEG-linux-x86_64.AppImage",
+          "sha256": "519141318a9ed645cbd9d4ad14ff86bec242044e501256da626d80f0dfb264e3",
+          "bytes": 123500158
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.1/JustJPEG-linux-x86_64.tar.gz",
-          "sha256": "548ed5cda3f1ebde0ab8784fda9a4b6aed62bb07c9c8b702f4839fb5198b4226",
-          "bytes": 125753502
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.2/JustJPEG-linux-x86_64.tar.gz",
+          "sha256": "01a86e83f939b017739a4d107817b7f17c7e12c8632bba3eaf4c057d77d53194",
+          "bytes": 125759009
         }
       },
-      "kit": "1.3.0",
+      "kit": "1.4.1",
       "describe": {
         "url": "https://ponderdev.com/tools/justjpeg.json",
-        "sha256": "fc735292bd9311dc816bca3d52fa96c8dbadbcd7ef690b1d54d4381c6b1ed334"
+        "sha256": "d52cdd9bf2d17c951c1e114e1fcd347a43e3a7c4da381c4dc4dda319c3ec6c9c"
       }
     },
     {
@@ -131,56 +131,56 @@
       "page": "https://ponderdev.com/tools/just-cut",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.1/JustCut-mac.zip",
-          "sha256": "d9617ce13dfd1c2e49e4d6a500df953e627924e353a609cf464c78596ea9538a",
-          "bytes": 316893989
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-mac.zip",
+          "sha256": "45fb4abebfdfd76554c38333b09078613198dbe31754285b019cb618f8ad7b12",
+          "bytes": 316896401
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.1/JustCut-windows.zip",
-          "sha256": "567b4b37ac3e222d432da601cacc98f0db2245f532a1fc2db625ab32bf380734",
-          "bytes": 269809118
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-windows.zip",
+          "sha256": "062836d0d84518d126bf8dad2f8bfd3d0ca292d8932ae8cbf76b5af5ba1ba83e",
+          "bytes": 269811692
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.1/JustCut-linux-x86_64.tar.gz",
-          "sha256": "559eaad4ba3e1320ca9ac165931a8f88dffd515fe1647b51f30b3f31498f72f3",
-          "bytes": 177683611
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-linux-x86_64.tar.gz",
+          "sha256": "2607b6a9e590caa7aa5686c9d738aa6393dfab60cd5da8f473297d3a67fecc15",
+          "bytes": 177683916
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-cut",
-      "version": "1.2.1",
-      "released": "2026-12-18",
+      "version": "1.2.2",
+      "released": "2026-12-20",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.1/JustCut-mac.dmg",
-          "sha256": "f046ccad6a6e23470e5e5962d90c4dcdbf4d1cec1c07ec66206781f57ecd3096",
-          "bytes": 317615625
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-mac.dmg",
+          "sha256": "50a510f9da5fbdef6d7dc0cb880b0b43bbfb5746fac0cd9940a393f6a0baf2d2",
+          "bytes": 317603038
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.1/JustCut-windows-setup.exe",
-          "sha256": "1cfbe7caf7d39177ea0b0a0f574b2ae981db9a9ab2705acea5a160f59b0ed955",
-          "bytes": 196822975
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-windows-setup.exe",
+          "sha256": "6a64f8ddb71c151c502a2aa067a48d7cf3aeb687f807acea9ab83382342fe65e",
+          "bytes": 196825084
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.1/JustCut-windows-portable.exe",
-          "sha256": "cc45d1870f1f372233f495f923796aba5e52c46de670557b20b0319812e9dbac",
-          "bytes": 196544954
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-windows-portable.exe",
+          "sha256": "2550bd8980588a8265874fe1c2e0464efb42f107b1f76990034fdc92397bf9af",
+          "bytes": 196547003
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.1/JustCut-linux-x86_64.AppImage",
-          "sha256": "862ff9845c803d6c0a60f0f70413d14e2171cf26636a7fe1504b096c303f0518",
-          "bytes": 174723974
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-linux-x86_64.AppImage",
+          "sha256": "021072abefe0e817bd46090890d6d83fc441af527097e0b884c86dabf95c390e",
+          "bytes": 174732204
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.1/JustCut-linux-x86_64.tar.gz",
-          "sha256": "559eaad4ba3e1320ca9ac165931a8f88dffd515fe1647b51f30b3f31498f72f3",
-          "bytes": 177683611
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-linux-x86_64.tar.gz",
+          "sha256": "2607b6a9e590caa7aa5686c9d738aa6393dfab60cd5da8f473297d3a67fecc15",
+          "bytes": 177683916
         }
       },
-      "kit": "1.3.0",
+      "kit": "1.4.1",
       "describe": {
         "url": "https://ponderdev.com/tools/justcut.json",
-        "sha256": "a2931060813eaf5761d187178b431d22485a9343317b7c3529cd86d51eea929b"
+        "sha256": "bdaefed5388f3032c3bf42a2e083ae62f117dae2e7ed6705510d75e204c042bb"
       }
     },
     {
@@ -191,56 +191,56 @@
       "page": "https://ponderdev.com/tools/just-color",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.1/JustColor-mac.zip",
-          "sha256": "75dbf91096c26b18d813c7050c0887eb32d039baeb0f73d015fc11df33d0587b",
-          "bytes": 317314111
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.3/JustColor-mac.zip",
+          "sha256": "07c3dff179aca1b284ed827e7af59a61af85f056b92f19f12c13830e9210a421",
+          "bytes": 317314433
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.1/JustColor-windows.zip",
-          "sha256": "1085416d4d3148092c8fbb2d2225569c9a4548b3ae8fd802a03f489ba544fbef",
-          "bytes": 275627780
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.3/JustColor-windows.zip",
+          "sha256": "214578652a5b7318f662f1bb943a4d18c4e4b48eaab9d03392913c8505664719",
+          "bytes": 275628050
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.1/JustColor-linux-x86_64.tar.gz",
-          "sha256": "b89c2a9658762448a72f4b697c472c2740fd59320ebfad3764217d1974084c57",
-          "bytes": 177819675
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.3/JustColor-linux-x86_64.tar.gz",
+          "sha256": "76c1fa5bfaea0a3639409ba6cc46c80c3d5d2b8214b8fb334ac55b34e21dd1d1",
+          "bytes": 177819869
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-color",
-      "version": "1.0.1",
-      "released": "2026-12-18",
+      "version": "1.0.3",
+      "released": "2026-12-21",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.1/JustColor-mac.dmg",
-          "sha256": "0022da6064c21d7675eee2e6941fb35a0ee88d66781e06b214a1cd7fc5319fdc",
-          "bytes": 318031610
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.3/JustColor-mac.dmg",
+          "sha256": "fc88409c4123b12dffd971bbeb93bc8444a4d7e8f9498726b2f0a9e2ccfa0e46",
+          "bytes": 318031697
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.1/JustColor-windows-setup.exe",
-          "sha256": "2ace5afa63b375f052a58c1a7cf7cc8a658aab6b0520a0aa33906efa74d88dca",
-          "bytes": 201000237
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.3/JustColor-windows-setup.exe",
+          "sha256": "412be24d9539bdbb199e23fcbbaf3d8daa8ddce06882418706d859afef37a780",
+          "bytes": 201000464
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.1/JustColor-windows-portable.exe",
-          "sha256": "1a4af6e5e328c706ef23c0330ddcb0b0636567d595ce39d1e1ee59cbe1a8b742",
-          "bytes": 200703637
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.3/JustColor-windows-portable.exe",
+          "sha256": "c63973ec6f2c34215c98cd457473186ddf4b502fdb51ab0e6a14aa79c4ac38db",
+          "bytes": 200703909
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.1/JustColor-linux-x86_64.AppImage",
-          "sha256": "110cbc9558c7f3cc7f73619e78a5c93f001e1d45a646e4c38fc3f90816f224ef",
-          "bytes": 174809913
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.3/JustColor-linux-x86_64.AppImage",
+          "sha256": "ef5df2633b0a87da80c27aaab78c2047241f7ed7883e51d5eea89e8dd40278ab",
+          "bytes": 174809926
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.1/JustColor-linux-x86_64.tar.gz",
-          "sha256": "b89c2a9658762448a72f4b697c472c2740fd59320ebfad3764217d1974084c57",
-          "bytes": 177819675
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.3/JustColor-linux-x86_64.tar.gz",
+          "sha256": "76c1fa5bfaea0a3639409ba6cc46c80c3d5d2b8214b8fb334ac55b34e21dd1d1",
+          "bytes": 177819869
         }
       },
-      "kit": "1.4.0",
+      "kit": "1.4.2",
       "describe": {
         "url": "https://ponderdev.com/tools/justcolor.json",
-        "sha256": "158feaa7c9e090a36e2b51459f27b10ec9e3700968617b35c369157b74b0c395"
+        "sha256": "eff5a9fbfd7cde0672d1f0fa95142cea7fe32d09bdc3ac07444a04d6b31290be"
       }
     },
     {
@@ -251,56 +251,56 @@
       "page": "https://ponderdev.com/tools/just-sound",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.1/JustSound-mac.zip",
-          "sha256": "0eb1b70841a0e405b3446306a2ece58670423e37560cece57632bd0b2742ca07",
-          "bytes": 345976921
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-mac.zip",
+          "sha256": "6c8fc51d5b43e379e06b281025cb16019a1ae937676984f1030936930be9423b",
+          "bytes": 345977250
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.1/JustSound-windows.zip",
-          "sha256": "a661e83d4be1e49c06ed56e4a0af5004d8d2c5cddc378a7a2e00e832462e76cc",
-          "bytes": 289236498
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-windows.zip",
+          "sha256": "7517799be3a0fcbf83c09f54c2d6b583584691b40127944c40df0de0196bafcd",
+          "bytes": 289236739
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.1/JustSound-linux-x86_64.tar.gz",
-          "sha256": "8177a6e8aeee2ad1e9c59e1ce31cb5885f899dbdc4ae4aee5916fce3a5fe77b8",
-          "bytes": 193706186
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-linux-x86_64.tar.gz",
+          "sha256": "88a54147e7402ee9d48f54af13efa9f5b2e59b9abe4ba9af3aeacf69f4d1c225",
+          "bytes": 193706509
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-sound",
-      "version": "1.0.1",
-      "released": "2026-12-18",
+      "version": "1.0.2",
+      "released": "2026-12-20",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.1/JustSound-mac.dmg",
-          "sha256": "da80cf1ac9567f0b1cb2c71ec0697d06cb19d3c1c5553d04250a02e3d800b67c",
-          "bytes": 346692798
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-mac.dmg",
+          "sha256": "e86eea165687a5a63562eabde4ef523461603ab7f00162caae337d812f8d3d40",
+          "bytes": 346693207
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.1/JustSound-windows-setup.exe",
-          "sha256": "48dffca071c080242c1733a1f29e2413bc844c91334e3d56230bfa526e12edce",
-          "bytes": 212691381
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-windows-setup.exe",
+          "sha256": "8845ec04563c6b2fa6eb2374c42881ea12721719b6ac238da74ee96127f15d19",
+          "bytes": 212691654
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.1/JustSound-windows-portable.exe",
-          "sha256": "217c13391462503da72369efb38a573bb0a7a4ab052baf36769d21ec7597e352",
-          "bytes": 212414990
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-windows-portable.exe",
+          "sha256": "0126e03e274d5d1a348df673344d0473b3f284a72b4e9549f2f460207d49df71",
+          "bytes": 212415261
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.1/JustSound-linux-x86_64.AppImage",
-          "sha256": "e80213ebd631d6826933efbacaf728b661a26c8f2fe2d367758a5e00438a68fc",
-          "bytes": 190276073
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-linux-x86_64.AppImage",
+          "sha256": "8dba06e1097fdcc2e0983ccdab43958f002e577a11f3dbdbdeeb94cb7e58f2b6",
+          "bytes": 190276096
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.1/JustSound-linux-x86_64.tar.gz",
-          "sha256": "8177a6e8aeee2ad1e9c59e1ce31cb5885f899dbdc4ae4aee5916fce3a5fe77b8",
-          "bytes": 193706186
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-linux-x86_64.tar.gz",
+          "sha256": "88a54147e7402ee9d48f54af13efa9f5b2e59b9abe4ba9af3aeacf69f4d1c225",
+          "bytes": 193706509
         }
       },
-      "kit": "1.4.0",
+      "kit": "1.4.2",
       "describe": {
         "url": "https://ponderdev.com/tools/justsound.json",
-        "sha256": "af3736387f8b6ea5ae0709ed489b9b7ea3a125236cd13302cc28328af5f09c5e"
+        "sha256": "3fbda4f59169239e0ee5b1789f529127164684b342c30e0519972e5e74fd82b2"
       }
     },
     {
@@ -321,56 +321,56 @@
       "page": "https://ponderdev.com/tools/just-overlay",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.1/JustOverlay-mac.zip",
-          "sha256": "f2665ee34b77eaa87b16db59402848557aea001dcfc32ce58aadec46158a4699",
-          "bytes": 313673098
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.2/JustOverlay-mac.zip",
+          "sha256": "e8425d2e47c2ac7f10d076d8e4e5b460790c64ae897945cc2bd33408c843bfcc",
+          "bytes": 313673334
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.1/JustOverlay-windows.zip",
-          "sha256": "ea25978dbf4a4272a585d5238d76ddf6708041f56a999b378574d362777840c6",
-          "bytes": 276374589
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.2/JustOverlay-windows.zip",
+          "sha256": "9191052f1a346bbe2c8714ab551db2388cd43e0c4588b1f57563d33c37d0b593",
+          "bytes": 276374856
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.1/JustOverlay-linux-x86_64.tar.gz",
-          "sha256": "29983f453c29362c9ef8b522760897af33ddad56b9434c28148eda1cbeccea5d",
-          "bytes": 179179925
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.2/JustOverlay-linux-x86_64.tar.gz",
+          "sha256": "b489527976336cf61d316f1709584cf4647cd6a8c4aaf29285f56e29fb018c40",
+          "bytes": 179180295
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-overlay",
-      "version": "1.0.1",
-      "released": "2026-12-18",
+      "version": "1.0.2",
+      "released": "2026-12-20",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.1/JustOverlay-mac.dmg",
-          "sha256": "b735037397d38ab02ec56085a1c07205cffd7daa7cfc47487c072f3cf467b473",
-          "bytes": 324794255
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.2/JustOverlay-mac.dmg",
+          "sha256": "96b5a0002a8578b014eb1e30e30e8cd86f2f93dc4acc161c359f8c59111d3cd5",
+          "bytes": 324794566
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.1/JustOverlay-windows-setup.exe",
-          "sha256": "f793ad1cf061e35e4a65a1cd67211b89f8811d56497086490b23c17fb632b3bc",
-          "bytes": 214296469
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.2/JustOverlay-windows-setup.exe",
+          "sha256": "6842439f3f2a8eb1b648556e99d132b6a39c23acc58a3bbd9eb0d474fad6a036",
+          "bytes": 214296632
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.1/JustOverlay-windows-portable.exe",
-          "sha256": "31937e8411c46b71af98efb90b6a6b858621a7899a01e5852201fcdaa6cd0a6c",
-          "bytes": 196805514
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.2/JustOverlay-windows-portable.exe",
+          "sha256": "0c9cde0e1e5df9866699ac60101c8475a8a909f93f5868e1fceb0a84cc765d9c",
+          "bytes": 196804121
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.1/JustOverlay-linux-x86_64.AppImage",
-          "sha256": "09afc644afde7e159e6e0c772e975345c93b96d3a9260dd647eaf64eb93be494",
-          "bytes": 176117182
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.2/JustOverlay-linux-x86_64.AppImage",
+          "sha256": "e02dbf4e81dd3a44ac170b9125f92e5d4f85357d002f5ab4a65ce65ead15fc2d",
+          "bytes": 176117183
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.1/JustOverlay-linux-x86_64.tar.gz",
-          "sha256": "29983f453c29362c9ef8b522760897af33ddad56b9434c28148eda1cbeccea5d",
-          "bytes": 179179925
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.2/JustOverlay-linux-x86_64.tar.gz",
+          "sha256": "b489527976336cf61d316f1709584cf4647cd6a8c4aaf29285f56e29fb018c40",
+          "bytes": 179180295
         }
       },
-      "kit": "1.4.0",
+      "kit": "1.4.2",
       "describe": {
         "url": "https://ponderdev.com/tools/justoverlay.json",
-        "sha256": "ad7e82f7fb749cedfcb90b48fddebed8b02459db016a47decb474cd0a8cb00b5"
+        "sha256": "61d682709249a909f98c00e39f4983969f412fa18ca70ea3371e3ee065b48d70"
       }
     },
     {
@@ -381,56 +381,56 @@
       "page": "https://ponderdev.com/tools/just-zip",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.1/JustZip-mac.zip",
-          "sha256": "73697b20f9d781b1090c7bf0e92788920bbc7bcb924f6cf09b6ff5b2150b0187",
-          "bytes": 217357041
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-mac.zip",
+          "sha256": "1eae0843b0ec9f436bdc6c587eec1b223f4e63f80a1d00f3c78babdb060612d7",
+          "bytes": 217359679
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.1/JustZip-windows.zip",
-          "sha256": "b61663708be134567786a6c6c756f6b990a9543b8b3f016aa67081fa11d627e5",
-          "bytes": 145299774
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-windows.zip",
+          "sha256": "bbab1b449b321013f3ae807f97c82de74137e452e9b6783c0112ca6eebbee049",
+          "bytes": 145302293
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.1/JustZip-linux-x86_64.tar.gz",
-          "sha256": "b3b3d279849ecf76627e104b5d50404fd83eec0478f2f1bb9d5d0634461505ea",
-          "bytes": 121128665
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-linux-x86_64.tar.gz",
+          "sha256": "5b920d4bf6abf7225d20c8dd05c22c82fc393bf958c92d1c86bdffdd2d3fda9e",
+          "bytes": 121129863
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-zip",
-      "version": "1.1.1",
-      "released": "2026-12-18",
+      "version": "1.1.2",
+      "released": "2026-12-20",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.1/JustZip-mac.dmg",
-          "sha256": "c503facfa9b4b2b8bbe8f641942d422df6ac2e7481b9f1c1999e7941f3740ebf",
-          "bytes": 218052162
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-mac.dmg",
+          "sha256": "dc33ea71fafe71a18df22ae2715c366bf249ffd2b64ff6517778726735f48cfd",
+          "bytes": 218061891
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.1/JustZip-windows-setup.exe",
-          "sha256": "ebf420415e810edb84fb31d0bd30ba44f97afaf62007464a334cb30eb085b1e2",
-          "bytes": 103865346
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-windows-setup.exe",
+          "sha256": "89fe2070aa49e76d1c7a5b10991d1dcc1e44b0cf842638fd1bfb8d88150dc44e",
+          "bytes": 103867442
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.1/JustZip-windows-portable.exe",
-          "sha256": "65244654cecb97a56d1676ceee31d08b280d63e6b9800ad4ef446d7ffcbc6630",
-          "bytes": 103604733
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-windows-portable.exe",
+          "sha256": "40271352e6f0053dc0544f2fc97348438295f665ebe49e8664e855e4c614ca15",
+          "bytes": 103606940
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.1/JustZip-linux-x86_64.AppImage",
-          "sha256": "17af0267b6cbec5a9265a8fe9f2f320ca2c3530046da127a2ecb1b6e3d2a9b43",
-          "bytes": 119579689
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-linux-x86_64.AppImage",
+          "sha256": "534e93ba5bda75749320c3e133790461d8da7b7b228809c1f130a6b7c1558e52",
+          "bytes": 119583782
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.1/JustZip-linux-x86_64.tar.gz",
-          "sha256": "b3b3d279849ecf76627e104b5d50404fd83eec0478f2f1bb9d5d0634461505ea",
-          "bytes": 121128665
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-linux-x86_64.tar.gz",
+          "sha256": "5b920d4bf6abf7225d20c8dd05c22c82fc393bf958c92d1c86bdffdd2d3fda9e",
+          "bytes": 121129863
         }
       },
-      "kit": "1.3.0",
+      "kit": "1.4.2",
       "describe": {
         "url": "https://ponderdev.com/tools/justzip.json",
-        "sha256": "72f104aeb57ab1b4ae0f1b8a5072892c78f4d152bb7713a1292480fa79f35116"
+        "sha256": "41100f34f89e23285976e74d36c288249c3a5bbbf5dc02d5dee4295031f041ff"
       }
     },
     {
@@ -451,56 +451,56 @@
       "page": "https://ponderdev.com/tools/just-mp3",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.0/JustMP3-mac.zip",
-          "sha256": "b8eaf8813759181f634f9dc5ed1692edbf0b360cb68037f99dc03c4f19863a3c",
-          "bytes": 313620202
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.1/JustMP3-mac.zip",
+          "sha256": "0c2e148f6d4cfff68eddbc2d9d3d1eea4d63e9d4b3c3803cda6552013d900de7",
+          "bytes": 313622735
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.0/JustMP3-windows.zip",
-          "sha256": "05c210f35570071cffb5504032719d9db8d1d8daa55b57cab5515cdc1b5b7b3b",
-          "bytes": 276312555
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.1/JustMP3-windows.zip",
+          "sha256": "997bfa088bae13104ce48c5899eb942fe4e1b09c46d43fd856a4a8e2722ff8cb",
+          "bytes": 276315005
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.0/JustMP3-linux-x86_64.tar.gz",
-          "sha256": "2ce8adc4ed2e99e5ce7a26bffbd3f0ae7f4743a2afd83a88b2e2505b011607bd",
-          "bytes": 179199861
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.1/JustMP3-linux-x86_64.tar.gz",
+          "sha256": "5d6650c1b0f0638ce600a7c7fc9c463ed7e03b4086bae21a6432ce32073db2ff",
+          "bytes": 179202462
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-mp3",
-      "version": "1.0.0",
-      "released": "2026-12-19",
+      "version": "1.0.1",
+      "released": "2026-12-20",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.0/JustMP3-mac.dmg",
-          "sha256": "b67ca21935b09ff75bda4a7df7bc8836832094f2f02d87f50c80d39f30f275f2",
-          "bytes": 324788119
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.1/JustMP3-mac.dmg",
+          "sha256": "bf8c097aa5ced47f89630a37bca9f554942c51daa4fa17baefed720b847a0fdf",
+          "bytes": 324758264
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.0/JustMP3-windows-setup.exe",
-          "sha256": "3f4ba2161be6d606a629f9e5468cc4b5d2c422b26f4a87fc2c75b4d4d9e51f09",
-          "bytes": 214278528
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.1/JustMP3-windows-setup.exe",
+          "sha256": "ca8380e76ee18adbfa48d6e72638e6af96b44c29e46e43836d6f6f85cd8e1823",
+          "bytes": 214280946
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.0/JustMP3-windows-portable.exe",
-          "sha256": "56807f7eaa696683bfacd34c6d2a5a06baeeff63abbc321677af21126f8c9659",
-          "bytes": 196768081
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.1/JustMP3-windows-portable.exe",
+          "sha256": "5ba009240d581845bd36b5f7691046097c711a05b62d2c1637f1a5c4837c15dd",
+          "bytes": 196749014
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.0/JustMP3-linux-x86_64.AppImage",
-          "sha256": "7ddb5f11d6c2dafa622939f51dc7f076cf6b0badde819bc69d1385a47c83aacf",
-          "bytes": 176154102
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.1/JustMP3-linux-x86_64.AppImage",
+          "sha256": "ca391312e43f6e1e587b75fb3823ccf7c647a7c4f66c4c6620848c02b55a1be3",
+          "bytes": 176158139
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.0/JustMP3-linux-x86_64.tar.gz",
-          "sha256": "2ce8adc4ed2e99e5ce7a26bffbd3f0ae7f4743a2afd83a88b2e2505b011607bd",
-          "bytes": 179199861
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.0.1/JustMP3-linux-x86_64.tar.gz",
+          "sha256": "5d6650c1b0f0638ce600a7c7fc9c463ed7e03b4086bae21a6432ce32073db2ff",
+          "bytes": 179202462
         }
       },
-      "kit": "1.3.0",
+      "kit": "1.4.2",
       "describe": {
         "url": "https://ponderdev.com/tools/justmp3.json",
-        "sha256": "b5d8016043a7f043227f21379d92f70d0504334db56d5adf3401735912a1ae4d"
+        "sha256": "1690517e3e44819152d7e1b658a74d4b157b8ef18c6520b4b4ba3387d246e4a6"
       }
     }
   ]
