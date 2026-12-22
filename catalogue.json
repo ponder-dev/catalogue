@@ -1,7 +1,7 @@
 {
   "schema": "ponderdev.catalogue/1",
-  "serial": 16,
-  "generated": "2026-12-21T08:13:35.522Z",
+  "serial": 17,
+  "generated": "2026-12-22T19:53:43.244Z",
   "tools": [
     {
       "id": "justfits",
@@ -381,56 +381,56 @@
       "page": "https://ponderdev.com/tools/just-zip",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-mac.zip",
-          "sha256": "1eae0843b0ec9f436bdc6c587eec1b223f4e63f80a1d00f3c78babdb060612d7",
-          "bytes": 217359679
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.3/JustZip-mac.zip",
+          "sha256": "f81cc968b1f0613b7a862b78d30656a4733d8377c14387703798a36c8bd4fdb4",
+          "bytes": 222365779
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-windows.zip",
-          "sha256": "bbab1b449b321013f3ae807f97c82de74137e452e9b6783c0112ca6eebbee049",
-          "bytes": 145302293
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.3/JustZip-windows.zip",
+          "sha256": "56ac3d0c786c429be1fc4971021be21c5677e33f4baa7dcdcb0cde22e2555573",
+          "bytes": 146259143
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-linux-x86_64.tar.gz",
-          "sha256": "5b920d4bf6abf7225d20c8dd05c22c82fc393bf958c92d1c86bdffdd2d3fda9e",
-          "bytes": 121129863
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.3/JustZip-linux-x86_64.tar.gz",
+          "sha256": "59f25983cd7ca2b98be0f6e42c0990b95fbb88d0d7af6e4c024f333dfc546557",
+          "bytes": 122649089
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-zip",
-      "version": "1.1.2",
-      "released": "2026-12-20",
+      "version": "1.1.3",
+      "released": "2026-12-22",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-mac.dmg",
-          "sha256": "dc33ea71fafe71a18df22ae2715c366bf249ffd2b64ff6517778726735f48cfd",
-          "bytes": 218061891
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.3/JustZip-mac.dmg",
+          "sha256": "c77cd9cf9c25b1b6e7276c609e9ea947f4c37f5f7f2556a0bbe35ea625e813df",
+          "bytes": 223052806
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-windows-setup.exe",
-          "sha256": "89fe2070aa49e76d1c7a5b10991d1dcc1e44b0cf842638fd1bfb8d88150dc44e",
-          "bytes": 103867442
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.3/JustZip-windows-setup.exe",
+          "sha256": "90629cf525acd20cbaa46434a28854341c554c6cea4d3e194448b94ddb624eaf",
+          "bytes": 104251046
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-windows-portable.exe",
-          "sha256": "40271352e6f0053dc0544f2fc97348438295f665ebe49e8664e855e4c614ca15",
-          "bytes": 103606940
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.3/JustZip-windows-portable.exe",
+          "sha256": "7a8834fe5fb6f70d13327029eddde3dcc3f559d5c3e0ba01e2daade43412fd80",
+          "bytes": 103990533
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-linux-x86_64.AppImage",
-          "sha256": "534e93ba5bda75749320c3e133790461d8da7b7b228809c1f130a6b7c1558e52",
-          "bytes": 119583782
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.3/JustZip-linux-x86_64.AppImage",
+          "sha256": "f7f8c8c75ad8a70afd743621122b36009a41d17831ccb16308b7b5b00d0f07d4",
+          "bytes": 121096475
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.2/JustZip-linux-x86_64.tar.gz",
-          "sha256": "5b920d4bf6abf7225d20c8dd05c22c82fc393bf958c92d1c86bdffdd2d3fda9e",
-          "bytes": 121129863
+          "url": "https://github.com/ponder-dev/just-zip/releases/download/v1.1.3/JustZip-linux-x86_64.tar.gz",
+          "sha256": "59f25983cd7ca2b98be0f6e42c0990b95fbb88d0d7af6e4c024f333dfc546557",
+          "bytes": 122649089
         }
       },
-      "kit": "1.4.2",
+      "kit": "1.5.0",
       "describe": {
         "url": "https://ponderdev.com/tools/justzip.json",
-        "sha256": "41100f34f89e23285976e74d36c288249c3a5bbbf5dc02d5dee4295031f041ff"
+        "sha256": "accf11ac2827e6842340eb8d5a0d7de86a6adad18c5e72c9afc00ba16c8b75dc"
       }
     },
     {
