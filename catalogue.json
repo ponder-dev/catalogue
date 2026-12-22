@@ -1,7 +1,7 @@
 {
   "schema": "ponderdev.catalogue/1",
-  "serial": 17,
-  "generated": "2026-12-22T19:53:43.244Z",
+  "serial": 18,
+  "generated": "2026-12-22T21:12:02.317Z",
   "tools": [
     {
       "id": "justfits",
@@ -131,56 +131,56 @@
       "page": "https://ponderdev.com/tools/just-cut",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-mac.zip",
-          "sha256": "45fb4abebfdfd76554c38333b09078613198dbe31754285b019cb618f8ad7b12",
-          "bytes": 316896401
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.3/JustCut-mac.zip",
+          "sha256": "b7c56ccf5ecf8fdbf8eb123e79f68d8f324437d5e4f098b8c6c40be4c55fc087",
+          "bytes": 322060565
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-windows.zip",
-          "sha256": "062836d0d84518d126bf8dad2f8bfd3d0ca292d8932ae8cbf76b5af5ba1ba83e",
-          "bytes": 269811692
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.3/JustCut-windows.zip",
+          "sha256": "1d6749e2a8357f8fa67a5c4e81368c0e0ec3f81a2406d42fa2f091cccb0441b5",
+          "bytes": 276369013
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-linux-x86_64.tar.gz",
-          "sha256": "2607b6a9e590caa7aa5686c9d738aa6393dfab60cd5da8f473297d3a67fecc15",
-          "bytes": 177683916
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.3/JustCut-linux-x86_64.tar.gz",
+          "sha256": "c89e75d30b20b73f6703316592e1a4f74cba737d8e6fac12ecf2a3adf850e7dc",
+          "bytes": 179244552
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-cut",
-      "version": "1.2.2",
-      "released": "2026-12-20",
+      "version": "1.2.3",
+      "released": "2026-12-22",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-mac.dmg",
-          "sha256": "50a510f9da5fbdef6d7dc0cb880b0b43bbfb5746fac0cd9940a393f6a0baf2d2",
-          "bytes": 317603038
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.3/JustCut-mac.dmg",
+          "sha256": "9b637881b692609329a384d4e6d202a0f39a9d8a4772dd2a7be0cce72d8fd61c",
+          "bytes": 322757001
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-windows-setup.exe",
-          "sha256": "6a64f8ddb71c151c502a2aa067a48d7cf3aeb687f807acea9ab83382342fe65e",
-          "bytes": 196825084
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.3/JustCut-windows-setup.exe",
+          "sha256": "6df239a39d961bb91a446a3930016c5a48e4ce1195fda4f6989cba335b92abc0",
+          "bytes": 201189194
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-windows-portable.exe",
-          "sha256": "2550bd8980588a8265874fe1c2e0464efb42f107b1f76990034fdc92397bf9af",
-          "bytes": 196547003
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.3/JustCut-windows-portable.exe",
+          "sha256": "4ff55ef0c1fd162d8e7bf2b0dbe6ab7ab3e8eb6b6f20e846f4bee1356b32f9d1",
+          "bytes": 200911174
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-linux-x86_64.AppImage",
-          "sha256": "021072abefe0e817bd46090890d6d83fc441af527097e0b884c86dabf95c390e",
-          "bytes": 174732204
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.3/JustCut-linux-x86_64.AppImage",
+          "sha256": "04262f2ae0f6c6c66c8c73befc76dec04cedb05d01b6da2f55721e448a38a087",
+          "bytes": 176227996
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.2/JustCut-linux-x86_64.tar.gz",
-          "sha256": "2607b6a9e590caa7aa5686c9d738aa6393dfab60cd5da8f473297d3a67fecc15",
-          "bytes": 177683916
+          "url": "https://github.com/ponder-dev/just-cut/releases/download/v1.2.3/JustCut-linux-x86_64.tar.gz",
+          "sha256": "c89e75d30b20b73f6703316592e1a4f74cba737d8e6fac12ecf2a3adf850e7dc",
+          "bytes": 179244552
         }
       },
-      "kit": "1.4.1",
+      "kit": "1.5.0",
       "describe": {
         "url": "https://ponderdev.com/tools/justcut.json",
-        "sha256": "bdaefed5388f3032c3bf42a2e083ae62f117dae2e7ed6705510d75e204c042bb"
+        "sha256": "2a3e9332e5c9d1c77f6c20a555230ebf0ab82a9254600765f3c1a9eb79cbd085"
       }
     },
     {
