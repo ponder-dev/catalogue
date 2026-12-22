@@ -2,8 +2,8 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justsound",
   "product": "Just Sound",
-  "version": "1.0.2",
-  "kit": "1.4.2",
+  "version": "1.1.0",
+  "kit": "1.5.0",
   "licence": "GPL-3.0-or-later",
   "command": "justsound",
   "job": "Make the audio in a video sound right: clean up the voice, repair a recording on one channel, set the loudness, and sit music under the speech.",
@@ -123,6 +123,22 @@
       "name": "no-repair",
       "type": "boolean",
       "help": "do not fix a recording that landed on one channel. Left on, a side is only copied across when one channel is more than 12dB below the other, which is a camera fault rather than a mix."
+    },
+    {
+      "flags": [
+        "--hum"
+      ],
+      "name": "hum",
+      "metavar": "auto|50|60|off",
+      "type": "string",
+      "default": "auto",
+      "values": [
+        "auto",
+        "50",
+        "60",
+        "off"
+      ],
+      "help": "mains hum, the low buzz from a power supply or a cable. auto, the default, looks for it at 50 and 60 Hz and takes it and its harmonics out when it is there, and leaves a clean recording alone. It asks for the tone and at least one harmonic, steady all through, so a kick or bass loop is not mistaken for it; a faint hum under loud sound, or one with no harmonics, can be missed. 50 or 60 takes that one out whatever was found. off leaves it."
     },
     {
       "flags": [
@@ -362,6 +378,7 @@
         "warmth": 20
       },
       "repairChannels": true,
+      "hum": "auto",
       "normalise": true,
       "music": {
         "path": "bed.mp3",

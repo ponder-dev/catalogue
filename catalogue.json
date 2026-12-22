@@ -1,7 +1,7 @@
 {
   "schema": "ponderdev.catalogue/1",
-  "serial": 21,
-  "generated": "2026-12-22T23:33:21.794Z",
+  "serial": 22,
+  "generated": "2026-12-22T23:36:08.968Z",
   "tools": [
     {
       "id": "justfits",
@@ -251,56 +251,56 @@
       "page": "https://ponderdev.com/tools/just-sound",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-mac.zip",
-          "sha256": "6c8fc51d5b43e379e06b281025cb16019a1ae937676984f1030936930be9423b",
-          "bytes": 345977250
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.1.0/JustSound-mac.zip",
+          "sha256": "61b8f0bda70098f27821b7b453d47a8ac85227a8becf836205fb7b01cc4fe36f",
+          "bytes": 350988556
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-windows.zip",
-          "sha256": "7517799be3a0fcbf83c09f54c2d6b583584691b40127944c40df0de0196bafcd",
-          "bytes": 289236739
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.1.0/JustSound-windows.zip",
+          "sha256": "5fb4d8e6486acf1a820ec52c7d861853b0911b7e961b86663a3d69f61d9bad7d",
+          "bytes": 290198646
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-linux-x86_64.tar.gz",
-          "sha256": "88a54147e7402ee9d48f54af13efa9f5b2e59b9abe4ba9af3aeacf69f4d1c225",
-          "bytes": 193706509
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.1.0/JustSound-linux-x86_64.tar.gz",
+          "sha256": "474d1ecfa57170caf3f2da73db25e4567eb7fca57954769d3a85283138c184b1",
+          "bytes": 195227484
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-sound",
-      "version": "1.0.2",
-      "released": "2026-12-20",
+      "version": "1.1.0",
+      "released": "2026-12-22",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-mac.dmg",
-          "sha256": "e86eea165687a5a63562eabde4ef523461603ab7f00162caae337d812f8d3d40",
-          "bytes": 346693207
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.1.0/JustSound-mac.dmg",
+          "sha256": "fdfddd8d67b74fe02b03c4c9aba5d32c4c99e24f8ea2aff59f96aa369a92ddb4",
+          "bytes": 351644707
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-windows-setup.exe",
-          "sha256": "8845ec04563c6b2fa6eb2374c42881ea12721719b6ac238da74ee96127f15d19",
-          "bytes": 212691654
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.1.0/JustSound-windows-setup.exe",
+          "sha256": "3e04d9d8681090ff21aac86dbc9483550e6f2628911cfc2aea8ee955a6b9368f",
+          "bytes": 213081650
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-windows-portable.exe",
-          "sha256": "0126e03e274d5d1a348df673344d0473b3f284a72b4e9549f2f460207d49df71",
-          "bytes": 212415261
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.1.0/JustSound-windows-portable.exe",
+          "sha256": "178808bf9f926a4349665fc20e730c4e06ad5d3989200a53d42cadfe647e402e",
+          "bytes": 212805265
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-linux-x86_64.AppImage",
-          "sha256": "8dba06e1097fdcc2e0983ccdab43958f002e577a11f3dbdbdeeb94cb7e58f2b6",
-          "bytes": 190276096
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.1.0/JustSound-linux-x86_64.AppImage",
+          "sha256": "0d3a7e685f0b5ba4ab28946cc4404e8eb4bffff89392f93da1f76e63986dd3c4",
+          "bytes": 191797023
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.0.2/JustSound-linux-x86_64.tar.gz",
-          "sha256": "88a54147e7402ee9d48f54af13efa9f5b2e59b9abe4ba9af3aeacf69f4d1c225",
-          "bytes": 193706509
+          "url": "https://github.com/ponder-dev/just-sound/releases/download/v1.1.0/JustSound-linux-x86_64.tar.gz",
+          "sha256": "474d1ecfa57170caf3f2da73db25e4567eb7fca57954769d3a85283138c184b1",
+          "bytes": 195227484
         }
       },
-      "kit": "1.4.2",
+      "kit": "1.5.0",
       "describe": {
         "url": "https://ponderdev.com/tools/justsound.json",
-        "sha256": "3fbda4f59169239e0ee5b1789f529127164684b342c30e0519972e5e74fd82b2"
+        "sha256": "37edebbee1fe8bb3c42edf8e0729b99236ccd05aa5ada1d46fce56fad5ca153b"
       }
     },
     {

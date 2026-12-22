@@ -1,1 +1,1 @@
-{"keyId":"ponderdev-catalogue-2026","sig":"7fIJRXX4O/dV52dvaRlABNRATqwo6pfKGzETU2HEcIB3rnhvO+b670S4LmV44ypIceSr14RJzf3AD2L++kHQDg=="}
+{"keyId":"ponderdev-catalogue-2026","sig":"NZryPZmDy1XEafnNSfp+hwK4GfFgzypMvokekYVDdWKbOQAQ8mZTjcL5Oo5Y2ayOhBaGb7pXxVBlGjxRbesTCA=="}
