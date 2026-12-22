@@ -2,9 +2,9 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justicons",
   "product": "Just Icons",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "licence": "GPL-3.0-or-later",
-  "kit": "1.4.3",
+  "kit": "1.5.0",
   "command": "justicons",
   "job": "Turn one logo (SVG or PNG), or each of several logos in a folder, into favicon, PNG, Apple touch, maskable, PWA and app icons, with a manifest and the HTML head lines, from a preset you can edit.",
   "network": false,
@@ -85,7 +85,7 @@
       "metavar": "#hex",
       "type": "string",
       "default": null,
-      "help": "the colour behind the icons whose background is \"auto\" (the Apple touch icon and the maskable icon). Left out, it is the logo's own edge colour when the logo is a tile that has one (so a rounded tile gets no white corners), else the preset's site background colour."
+      "help": "the colour behind the icons whose background is \"auto\" (the Apple touch icon and the maskable icon). Left out, it is the logo's own edge colour when the logo is a tile that has one (so a rounded tile gets no white corners), for a tile with no single edge colour (a gradient) its own edge stretched outward, and for a bare mark the preset's site background colour. A rounded tile fills the Apple touch icon edge to edge."
     },
     {
       "flags": [
