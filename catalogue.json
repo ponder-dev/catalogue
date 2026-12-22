@@ -1,7 +1,7 @@
 {
   "schema": "ponderdev.catalogue/1",
-  "serial": 19,
-  "generated": "2026-12-22T21:57:30.333Z",
+  "serial": 20,
+  "generated": "2026-12-22T22:14:30.426Z",
   "tools": [
     {
       "id": "justfits",
@@ -511,56 +511,56 @@
       "page": "https://ponderdev.com/tools/just-peek",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.0/JustPeek-mac.zip",
-          "sha256": "b843ed06bf06b7ac9a7476920aa774402deb6ca0826e4a9311787b50556ea27a",
-          "bytes": 217461183
+          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.1/JustPeek-mac.zip",
+          "sha256": "dc5aab451fb10eb45dda74f467d104c09a88ea6812075d0bf5179c19c4c35fba",
+          "bytes": 217463239
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.0/JustPeek-windows.zip",
-          "sha256": "59aed2e536f0f32799893f645179c7ff30b69af2ea5dc4c020bd9c45be2d4470",
-          "bytes": 146295667
+          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.1/JustPeek-windows.zip",
+          "sha256": "bc389bc4029d331167dbdaa60c68217f8874ae02c046235d2e679c8a180c0329",
+          "bytes": 146297831
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.0/JustPeek-linux-x86_64.tar.gz",
-          "sha256": "f0bf76b7529b027b66c2d7324b8db8a20a2d2d47c5155632ea79d383fd3b7371",
-          "bytes": 122768663
+          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.1/JustPeek-linux-x86_64.tar.gz",
+          "sha256": "e2d9ea8fa55c68093da0588e12234e2ed8835e4c090aef0ca94fb261b199c9ee",
+          "bytes": 122771360
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-peek",
-      "version": "1.0.0",
-      "released": "2026-12-21",
+      "version": "1.0.1",
+      "released": "2026-12-22",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.0/JustPeek-mac.dmg",
-          "sha256": "036f15c4a71af49ffc6f5eae05eca668bd0717b9bcb5f021ed092bf118218010",
-          "bytes": 225144862
+          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.1/JustPeek-mac.dmg",
+          "sha256": "9559e595af04aa9956da40caef3cd5faf541552cec031477cc5db9a7d4bc7b09",
+          "bytes": 225149197
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.0/JustPeek-windows-setup.exe",
-          "sha256": "9988211e46b490fa387c5d5ccaf1fd834a38755579c4cb1f7ee24df4d84abc57",
-          "bytes": 113028234
+          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.1/JustPeek-windows-setup.exe",
+          "sha256": "2885e53a7b24541ba005f8796dfd1daccecc1ff9ea2d397dc9182eafbbc1591d",
+          "bytes": 113029778
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.0/JustPeek-windows-portable.exe",
-          "sha256": "05372713e75900eddeef4a4405461d0bdae5fa351910922aeef50bc7965df3a0",
-          "bytes": 102697879
+          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.1/JustPeek-windows-portable.exe",
+          "sha256": "510a5caaea1826d9ba824097662b2f37bd596e5b2d20ca6e5905aed328a1d5f8",
+          "bytes": 102699864
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.0/JustPeek-linux-x86_64.AppImage",
-          "sha256": "0669c9c6fad05b8238a55866c2e8000e8a85ee7f24dfa33a78331617fba04d43",
-          "bytes": 121211328
+          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.1/JustPeek-linux-x86_64.AppImage",
+          "sha256": "4ac20855c5afa811a636cac3c22e0e68dc4911155bd1eeafb3702b4239d09e85",
+          "bytes": 121215412
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.0/JustPeek-linux-x86_64.tar.gz",
-          "sha256": "f0bf76b7529b027b66c2d7324b8db8a20a2d2d47c5155632ea79d383fd3b7371",
-          "bytes": 122768663
+          "url": "https://github.com/ponder-dev/just-peek/releases/download/v1.0.1/JustPeek-linux-x86_64.tar.gz",
+          "sha256": "e2d9ea8fa55c68093da0588e12234e2ed8835e4c090aef0ca94fb261b199c9ee",
+          "bytes": 122771360
         }
       },
-      "kit": "1.4.3",
+      "kit": "1.5.0",
       "describe": {
         "url": "https://ponderdev.com/tools/justpeek.json",
-        "sha256": "8e56a0460513084114ae75b3154d374ffb4ec8c3598618a32941dfe99ecda99a"
+        "sha256": "d908a9e695999f115735f9e4082b67e308860209fe8b8a867aea164031d17f09"
       }
     },
     {
