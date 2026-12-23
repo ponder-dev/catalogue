@@ -2,9 +2,9 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justmp3",
   "product": "Just MP3",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "licence": "GPL-3.0-or-later",
-  "kit": "1.4.2",
+  "kit": "1.5.1",
   "command": "justmp3",
   "job": "Convert audio files and folders, and the sound of video, to MP3 or another common format, keeping names, folders, dates and tags.",
   "network": false,
@@ -125,6 +125,15 @@
         "best"
       ],
       "help": "voice (small and mono, 64 kbps), music (keeps stereo, about 160 to 192 kbps) or best (keeps stereo, 256 to 320 kbps). FLAC and WAV are lossless and ignore it. Default music."
+    },
+    {
+      "flags": [
+        "--bitrate"
+      ],
+      "name": "bitrate",
+      "type": "string",
+      "default": null,
+      "help": "an exact bitrate for MP3, M4A and OGG, from 32k to 320k, for example 128k, in place of the one --quality names (voice still makes mono). Held to what the format can do at the file's sample rate: an MP3 of 24 kHz or less stops at 160k. Not for FLAC or WAV."
     },
     {
       "flags": [
