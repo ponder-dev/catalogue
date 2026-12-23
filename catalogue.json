@@ -1,7 +1,7 @@
 {
   "schema": "ponderdev.catalogue/1",
-  "serial": 28,
-  "generated": "2026-12-23T19:58:30.048Z",
+  "serial": 29,
+  "generated": "2026-12-23T23:32:42.878Z",
   "tools": [
     {
       "id": "justfits",
@@ -191,56 +191,56 @@
       "page": "https://ponderdev.com/tools/just-color",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.4/JustColor-mac.zip",
-          "sha256": "2521393cacfb390994639e2ec32714d4a1087ffb8dbbc484e5ef3895b443ff01",
-          "bytes": 322319789
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.5/JustColor-mac.zip",
+          "sha256": "e3ce17203a575e6610e5589b3d9f8a4362b3874f604c5192b264ecf2d880a4b4",
+          "bytes": 322331434
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.4/JustColor-windows.zip",
-          "sha256": "60f2b72214603c0e687ab87450ab2e8c476b2fecb13f4bf3ca6ee75a8e058037",
-          "bytes": 276583796
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.5/JustColor-windows.zip",
+          "sha256": "0a1b884394e2414643535da5fb65b71978bc258757ace2cc5961e5b7abf3f5fe",
+          "bytes": 276595475
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.4/JustColor-linux-x86_64.tar.gz",
-          "sha256": "ebe390cdd660d9bf2c61c405bd3085770cc90ff0eb0deb784fe37cef1b506a0c",
-          "bytes": 179338334
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.5/JustColor-linux-x86_64.tar.gz",
+          "sha256": "a4044ad5ed2fff6081c6ec8ca75732d6eab46d182e2ef6345ad7f7801b70f42e",
+          "bytes": 179355271
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-color",
-      "version": "1.0.4",
-      "released": "2026-12-22",
+      "version": "1.0.5",
+      "released": "2026-12-23",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.4/JustColor-mac.dmg",
-          "sha256": "2bdc511aab0b42e3dea1bcfc5d33ed0baea5e132222d0b832dc803407d7b635c",
-          "bytes": 323014238
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.5/JustColor-mac.dmg",
+          "sha256": "50ac2b8224545f6a69cb7f433c9b54e1068d357f217500b3e26c58d074c6da95",
+          "bytes": 323057474
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.4/JustColor-windows-setup.exe",
-          "sha256": "e9b814be6c057f11574cbdb3bfd1749f3575bdb6568bb2f37726ae0c62f7a87c",
-          "bytes": 201383446
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.5/JustColor-windows-setup.exe",
+          "sha256": "07473242e78fb1d097e138f2a0860c7361e915bcadfd159109eda34744800c64",
+          "bytes": 201393219
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.4/JustColor-windows-portable.exe",
-          "sha256": "6c6116b443d94a0445e34b440300213a600c329af28981e0c1d4f4db06e27d30",
-          "bytes": 201086887
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.5/JustColor-windows-portable.exe",
+          "sha256": "d843756e308ecb3568df6edc84f575ced5e6b3df5e8e9eb905115ed2aad507b4",
+          "bytes": 201096684
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.4/JustColor-linux-x86_64.AppImage",
-          "sha256": "ba183bc6330b17be9c03ac37ec456a2dc96441b042e2aa1976cfe8b323a37d4f",
-          "bytes": 176322218
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.5/JustColor-linux-x86_64.AppImage",
+          "sha256": "48e37985054cc5ca8cfec855681077229f2466f9d468c07c9ae8303f69d9853f",
+          "bytes": 176334498
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.4/JustColor-linux-x86_64.tar.gz",
-          "sha256": "ebe390cdd660d9bf2c61c405bd3085770cc90ff0eb0deb784fe37cef1b506a0c",
-          "bytes": 179338334
+          "url": "https://github.com/ponder-dev/just-color/releases/download/v1.0.5/JustColor-linux-x86_64.tar.gz",
+          "sha256": "a4044ad5ed2fff6081c6ec8ca75732d6eab46d182e2ef6345ad7f7801b70f42e",
+          "bytes": 179355271
         }
       },
-      "kit": "1.5.0",
+      "kit": "1.5.2",
       "describe": {
         "url": "https://ponderdev.com/tools/justcolor.json",
-        "sha256": "be50f4dbbf10b408a62b2bfdd7e0117357b043c27eebf85e618e28451c0b2f59"
+        "sha256": "840b6e6d9adba17bdbb35dff67855f54c99e94b8ff6990e84a97aede948f6f0e"
       }
     },
     {

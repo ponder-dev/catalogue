@@ -2,8 +2,8 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justcolor",
   "product": "Just Color",
-  "version": "1.0.4",
-  "kit": "1.5.0",
+  "version": "1.0.5",
+  "kit": "1.5.2",
   "licence": "GPL-3.0-or-later",
   "command": "justcolor",
   "job": "Grade a video: apply a conversion LUT, adjust seven sliders or fit them automatically, and add a film look.",
@@ -163,14 +163,14 @@
         "--cast"
       ],
       "name": "cast",
-      "metavar": "fully|gently",
+      "metavar": "gently|fully",
       "type": "string",
-      "default": "fully",
+      "default": "gently",
       "values": [
         "fully",
         "gently"
       ],
-      "help": "with --auto, how strongly a colour cast is corrected. fully neutralises a clear cast and leaves a mild warmth (a golden hour, a lamp lit room) alone; gently is how --auto used to work, which moves a cast about a quarter of the way it needs to go."
+      "help": "with --auto, how strongly a colour cast is corrected. The light is estimated from the whole picture with three published methods, less is corrected when they disagree, and a balanced picture is left alone. gently, the default, applies about half of that; fully all of it, though a very strong cast is corrected only as far as the sliders reach."
     },
     {
       "flags": [
@@ -317,6 +317,8 @@
       "width": "integer",
       "height": "integer",
       "duration": "number",
+      "soundReencoded": "boolean",
+      "soundNote": "string|null",
       "dryRun": "boolean",
       "job": "object",
       "measurements": "object",
