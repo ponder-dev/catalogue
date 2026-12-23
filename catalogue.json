@@ -1,7 +1,7 @@
 {
   "schema": "ponderdev.catalogue/1",
-  "serial": 27,
-  "generated": "2026-12-23T19:50:33.189Z",
+  "serial": 28,
+  "generated": "2026-12-23T19:58:30.048Z",
   "tools": [
     {
       "id": "justfits",
@@ -571,56 +571,56 @@
       "page": "https://ponderdev.com/tools/just-icons",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.1/JustIcons-mac.zip",
-          "sha256": "209fb8c2fa7e6fdf78a2f7fe241a7f7d02a1afa6284c656794e2d26bbf054b52",
-          "bytes": 221048015
+          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.2/JustIcons-mac.zip",
+          "sha256": "1652f8649c75508e7e1224d9494652a64bbf03843058acf71049ec6df75c81ef",
+          "bytes": 221048038
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.1/JustIcons-windows.zip",
-          "sha256": "9fef481bcd78d8d6eff545acf646edc4429d7487316f762b7490e71087715148",
-          "bytes": 148178046
+          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.2/JustIcons-windows.zip",
+          "sha256": "3b53abf8e78d359b85d252b95911ca1cf665bf913ef01605942b575c49966e90",
+          "bytes": 148178082
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.1/JustIcons-linux-x86_64.tar.gz",
-          "sha256": "9d901e432afeab87d94a300a68a7f7d16d4e349e75330ad5682abb582afdef24",
-          "bytes": 126585907
+          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.2/JustIcons-linux-x86_64.tar.gz",
+          "sha256": "4eb958e754a1cf70865dd898ff922b2d40169624fdcd33fe7e1d2cc69e7d4cd7",
+          "bytes": 126585910
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-icons",
-      "version": "1.0.1",
-      "released": "2026-12-22",
+      "version": "1.0.2",
+      "released": "2026-12-23",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.1/JustIcons-mac.dmg",
-          "sha256": "07cbe5096f74b219d581201439541090bc0aced295429bb8f8ca1289a0ee497e",
-          "bytes": 229023628
+          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.2/JustIcons-mac.dmg",
+          "sha256": "a58ba258791af40423612d53b128d24ed417259575226e987bf51e5088473679",
+          "bytes": 229023496
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.1/JustIcons-windows-setup.exe",
-          "sha256": "8c0789dd3e3be9f2cda3390fa1c9336a4afc7891c74b7fcc753e69fab885a433",
-          "bytes": 114478715
+          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.2/JustIcons-windows-setup.exe",
+          "sha256": "0bf111e0d82a42dc4cc5a81d2d43e4340120464c3bc253cbf785fd461189b9d8",
+          "bytes": 114478813
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.1/JustIcons-windows-portable.exe",
-          "sha256": "922cc42e790b7c77bf4180790481ae7a215a0a0fa02f9e8092d92f86b6eb3c1f",
-          "bytes": 104073220
+          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.2/JustIcons-windows-portable.exe",
+          "sha256": "1777b4ff75e0651946b56440873fe4cc678df267542fbfde62a8376f6577ddba",
+          "bytes": 104069441
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.1/JustIcons-linux-x86_64.AppImage",
-          "sha256": "6868951a6e0da9275c9046561d0b39a0fbeb77a4b14c435a106a9d5d1492b5ea",
-          "bytes": 124971615
+          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.2/JustIcons-linux-x86_64.AppImage",
+          "sha256": "d41cbcab662b80cf78033c0f26239eafaea72c0bb51833aa50fda8870bf6c09f",
+          "bytes": 124971675
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.1/JustIcons-linux-x86_64.tar.gz",
-          "sha256": "9d901e432afeab87d94a300a68a7f7d16d4e349e75330ad5682abb582afdef24",
-          "bytes": 126585907
+          "url": "https://github.com/ponder-dev/just-icons/releases/download/v1.0.2/JustIcons-linux-x86_64.tar.gz",
+          "sha256": "4eb958e754a1cf70865dd898ff922b2d40169624fdcd33fe7e1d2cc69e7d4cd7",
+          "bytes": 126585910
         }
       },
-      "kit": "1.5.0",
+      "kit": "1.5.2",
       "describe": {
         "url": "https://ponderdev.com/tools/justicons.json",
-        "sha256": "2fa78d0d563c80887c40d01161b60955197068d558480d4dbd7718b73d200432"
+        "sha256": "e3a82ee24509b93b00fa4bfd6e88d2a699253d3b601da2c0a1c817da0240653d"
       }
     },
     {
