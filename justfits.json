@@ -2,9 +2,9 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justfits",
   "product": "Just Fits",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "licence": "GPL-3.0-or-later",
-  "kit": "1.4.1",
+  "kit": "1.5.1",
   "command": "justfits",
   "job": "Make a video, image or sound file small enough to send, under an exact size limit.",
   "network": false,
@@ -244,7 +244,7 @@
       "over": "true only when the result is still over the target after every try (exit 4); absent otherwise",
       "kbps": "integer, sound only: the bitrate it was encoded at",
       "channels": "integer, sound only: 1 or 2",
-      "notes": "array of strings, present when the video is long for the target (a small, blurry or softer picture), or a sound file is too long for it"
+      "notes": "array of strings, present when the video is long for the target (a small, blurry or softer picture), a sound file is too long for it, or sound made mono had to stay quieter than the original"
     }
   },
   "needs": [
