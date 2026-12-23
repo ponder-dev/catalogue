@@ -1,7 +1,7 @@
 {
   "schema": "ponderdev.catalogue/1",
-  "serial": 25,
-  "generated": "2026-12-23T07:14:17.476Z",
+  "serial": 26,
+  "generated": "2026-12-23T19:21:50.651Z",
   "tools": [
     {
       "id": "justfits",
@@ -691,56 +691,56 @@
       "page": "https://ponderdev.com/tools/just-sort",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.1/JustSort-mac.zip",
-          "sha256": "32da25081317577c60a0bb9806d4bb8d67ec5bb33d8f5caf1fb075bd48958836",
-          "bytes": 313698488
+          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.2/JustSort-mac.zip",
+          "sha256": "6cbe0c98803ce0382b2326d87b64bcbf8e217ba8437975c40ee0cf32cf94bc3f",
+          "bytes": 313698492
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.1/JustSort-windows.zip",
-          "sha256": "de38b7894876ed729d7b69a453cd887ea9f00494ddfe837f3afac5918ab4e533",
-          "bytes": 276398575
+          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.2/JustSort-windows.zip",
+          "sha256": "4df51d94e661e0fe2020e40d027914f45bb427dafd4f6e95a5952bf62b63178c",
+          "bytes": 276398576
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.1/JustSort-linux-x86_64.tar.gz",
-          "sha256": "89b6794aa788482b0e29bc3a2f182965dfd1ff851e9db535adf4853463953f61",
-          "bytes": 179204698
+          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.2/JustSort-linux-x86_64.tar.gz",
+          "sha256": "83582f08ff4ee8ed794867305f9401a9374b00b30a29c229fdfee9b00cd93c11",
+          "bytes": 179204708
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-sort",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "released": "2026-12-23",
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.1/JustSort-mac.dmg",
-          "sha256": "91d32a47cc564da38609bcd32ef71fcb7b85a78859245cc14236d4b19fd51abf",
-          "bytes": 324817307
+          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.2/JustSort-mac.dmg",
+          "sha256": "0ee82a14500be4d4f74121815603c3745f5dc6025890c2a8bfe6b03394dd25e3",
+          "bytes": 324817453
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.1/JustSort-windows-setup.exe",
-          "sha256": "1cc0ec3d2aca46b5cdc8c1d5d99e7b1122cf25d0884834f663cbe9373f74e25b",
-          "bytes": 214321799
+          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.2/JustSort-windows-setup.exe",
+          "sha256": "78340341ca3045acfab8ef41ea5f313f461babb25305dd48f0519f8070e1a2ac",
+          "bytes": 214321755
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.1/JustSort-windows-portable.exe",
-          "sha256": "e3b71ed13da7d43e076f089a1d4da8faa73cb2c60ebada2c334341f169aa4104",
-          "bytes": 196806211
+          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.2/JustSort-windows-portable.exe",
+          "sha256": "140178dd75767d36b7ada51fb537abc46c34ca7354dfa7c69587688ea72606a2",
+          "bytes": 196811436
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.1/JustSort-linux-x86_64.AppImage",
-          "sha256": "93c612fef39c43fda93f5cb82a9d22fd267a9c193d06d77d185a421e517b4c9b",
-          "bytes": 176145908
+          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.2/JustSort-linux-x86_64.AppImage",
+          "sha256": "5b4271041fb222174b0ccd03239163711df89a05ff3cb90d754e3869304bac24",
+          "bytes": 176145927
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.1/JustSort-linux-x86_64.tar.gz",
-          "sha256": "89b6794aa788482b0e29bc3a2f182965dfd1ff851e9db535adf4853463953f61",
-          "bytes": 179204698
+          "url": "https://github.com/ponder-dev/just-sort/releases/download/v1.0.2/JustSort-linux-x86_64.tar.gz",
+          "sha256": "83582f08ff4ee8ed794867305f9401a9374b00b30a29c229fdfee9b00cd93c11",
+          "bytes": 179204708
         }
       },
-      "kit": "1.5.1",
+      "kit": "1.5.2",
       "describe": {
         "url": "https://ponderdev.com/tools/justsort.json",
-        "sha256": "da156b6a1b7a7f912195a8d5ef14494e93214e274be6577a441f6c187f66f915"
+        "sha256": "ed9cbc6c344c21f787054b069bd471b67db430d9091cc5df63fde09ef2cd3af0"
       }
     }
   ]
