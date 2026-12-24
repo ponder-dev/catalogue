@@ -2,9 +2,9 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justshots",
   "product": "Just Shots",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "licence": "GPL-3.0-or-later",
-  "kit": "1.5.0",
+  "kit": "1.5.2",
   "command": "justshots",
   "browsers": [
     {
@@ -33,12 +33,14 @@
   "accepts": {
     "mediaTypes": [
       "text/html",
+      "image/svg+xml",
       "text/plain"
     ],
     "extensions": [
       ".html",
       ".htm",
       ".xhtml",
+      ".svg",
       ".txt",
       ".list",
       ".urls"
@@ -64,7 +66,7 @@
       "type": "url-or-path",
       "required": true,
       "repeatable": true,
-      "help": "a web address, an HTML file, or a list file; - reads lines from stdin."
+      "help": "a web address, an HTML or SVG file, or a list file; - reads lines from stdin. An SVG is shot at its own size unless --sizes asks for others."
     }
   ],
   "options": [
@@ -272,6 +274,90 @@
     },
     {
       "flags": [
+        "--hide"
+      ],
+      "name": "hide",
+      "metavar": "css",
+      "type": "string",
+      "default": null,
+      "help": "hide everything that matches this CSS selector before the shot (a dev badge, a feedback button, a cookie bar), also what appears later. Repeat the flag for more."
+    },
+    {
+      "flags": [
+        "--click"
+      ],
+      "name": "click",
+      "metavar": "css",
+      "type": "string",
+      "default": null,
+      "help": "before the shot, click the first thing to see that matches this CSS selector. --click, --fill, --press and --steps may be repeated and happen in the order written, after the page has loaded. A selector that never appears within --wait fails that shot. Afterwards focus is cleared and the page is back at its top."
+    },
+    {
+      "flags": [
+        "--fill"
+      ],
+      "name": "fill",
+      "metavar": "css=text",
+      "type": "string",
+      "default": null,
+      "help": "before the shot, type text into a field (replacing what is there), like --fill \"#search=socks\". For a password use --login: the command line is no place for a secret."
+    },
+    {
+      "flags": [
+        "--press"
+      ],
+      "name": "press",
+      "metavar": "key",
+      "type": "string",
+      "default": null,
+      "help": "before the shot, press a key where the cursor is: Enter, Escape, Tab, ArrowDown, a letter, Shift+Tab."
+    },
+    {
+      "flags": [
+        "--steps"
+      ],
+      "name": "steps",
+      "metavar": "file.json",
+      "type": "path",
+      "default": null,
+      "help": "the same steps from a file: [{\"click\": css}, {\"tap\": css}, {\"fill\": css, \"text\": \"...\"}, {\"press\": key}]."
+    },
+    {
+      "flags": [
+        "--login"
+      ],
+      "name": "login",
+      "metavar": "file.json",
+      "type": "path",
+      "default": null,
+      "help": "sign in first, then shoot: {\"url\": \"https://example.com/login\", \"fields\": {\"email\": \"...\", \"password\": \"...\"}, \"submit\": \"button[type=submit]\", \"waitFor\": \"#account\"}. A field is named by its name or id, or by a CSS selector; \"waitFor\" (optional) is something that shows the sign-in worked. The values are read from the file only and are never printed, logged or written to the results. Each shot signs in on its own. Keep the file readable by you alone."
+    },
+    {
+      "flags": [
+        "--touch"
+      ],
+      "name": "touch",
+      "type": "boolean",
+      "help": "a touch screen at any size (phone and tablet sizes already are): the page sees touch input and a coarse pointer."
+    },
+    {
+      "flags": [
+        "--reduced-motion"
+      ],
+      "name": "reduced-motion",
+      "type": "boolean",
+      "help": "ask the page for reduced motion (prefers-reduced-motion: reduce). Every shot already does; the flag lets a script say so."
+    },
+    {
+      "flags": [
+        "--phone-frame"
+      ],
+      "name": "phone-frame",
+      "type": "boolean",
+      "help": "at phone sizes (500 wide or less), a plain status bar above the page, which is shot that much shorter (47 pixels), so the picture has the size of the whole screen. Not with --selector."
+    },
+    {
+      "flags": [
         "--strict"
       ],
       "name": "strict",
@@ -430,6 +516,12 @@
       "pageErrors": "[{message}]: uncaught errors and console.error lines",
       "crop": "{x, y, width, height} of the element shot with --selector, else null",
       "scroll": "the percent given with --scroll, else null",
+      "hide": "the --hide selectors",
+      "steps": "[{do: click | tap | fill | press, selector | key}]: what was done, never the text typed",
+      "signedIn": "true when --login signed in first",
+      "touch": "true when the page was shown a touch screen",
+      "reducedMotion": "always true",
+      "phoneFrame": "true when the picture has the status bar",
       "warnings": "array of {id, message}"
     },
     "errors": {
@@ -441,7 +533,9 @@
       "load-failed": "the page could not be loaded (not found, refused, too slow, a bad certificate)",
       "http-status": "the page answered 400 or more",
       "no-match": "nothing on the page matches --selector, or what does has no size",
-      "bad-selector": "the --selector is not valid CSS",
+      "bad-selector": "a selector (--selector, --hide, a step, the login file) is not valid CSS",
+      "step-failed": "a step could not be done: covered, disabled, or not something to type into (no-match: nothing matched it in time)",
+      "login-failed": "signing in with --login did not work",
       "session-failed": "a cookie in the --session file could not be set for that page",
       "blocked": "the address is not one this tool will load",
       "capture-failed": "the picture could not be taken",
@@ -505,6 +599,7 @@
     "no telemetry, no update check, never prompts",
     "tells you when it stopped waiting for a page to settle",
     "reports each page error and each failed request per shot, and with --strict exits 4 when there is one",
+    "the values in a --login file are typed only into the page at its url, and are never printed, logged, or written into a result",
     "reads --storage, --storage-light, --storage-dark and --session files in memory only: their contents are never printed, logged, or written into a result"
   ]
 }
