@@ -1,7 +1,7 @@
 {
   "schema": "ponderdev.catalogue/1",
-  "serial": 37,
-  "generated": "2026-12-27T08:54:01.801Z",
+  "serial": 38,
+  "generated": "2026-12-27T09:13:25.825Z",
   "tools": [
     {
       "id": "justfits",
@@ -12,73 +12,73 @@
       "page": "https://ponderdev.com/tools/just-fits",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.3/JustFits-mac.zip",
-          "sha256": "ccd16dc6b40e9f080b1ba99e36c61cc8892dcfe8cbc4537216957ef7c10bb401",
-          "bytes": 321980338
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.4/JustFits-mac.zip",
+          "sha256": "eb9a4877902840c6bb31463399b224f041329eb9826728a3e25a67e8a34b6d32",
+          "bytes": 321977329
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.3/JustFits-windows.zip",
-          "sha256": "a056581670d82d23cfea84c03f10b89fb9c6cd6715f6982c865557ec7174c08d",
-          "bytes": 276310242
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.4/JustFits-windows.zip",
+          "sha256": "5e498cbece9d42b881e6c261d767ee02fd377683356ebe28dec1299f15b8b400",
+          "bytes": 276307493
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.3/JustFits-linux-x86_64.tar.gz",
-          "sha256": "b7dc6a8facb7d1e23a77a8c8f58dd15c41e4a3380f3da5310998aaca3149f445",
-          "bytes": 203262999
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.4/JustFits-linux-x86_64.tar.gz",
+          "sha256": "4113da19e8cc4c3a9c61c42e2ace05a1a3137982ea71c6de6cf2afdf99e63351",
+          "bytes": 203261552
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-fits",
-      "version": "1.5.3",
-      "released": "2026-12-23",
+      "version": "1.5.4",
+      "released": "2026-12-27",
       "parts": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.3/JustFits-part-mac.tar.gz",
-          "sha256": "e3824fddb3e17f896aa8ff7698640efdcfcfa54582c09b084eff7aa9d7d75695",
-          "bytes": 162326
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.4/JustFits-part-mac.tar.gz",
+          "sha256": "56c683ee2289b27a105740e9b3d652be999672c528b550c28a5b03e034e4a319",
+          "bytes": 159243
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.3/JustFits-part-windows.tar.gz",
-          "sha256": "f960a89b7e872ecb5bff3487e7f6e9b723249a6ce25ce77699b1488129b4838b",
-          "bytes": 161513
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.4/JustFits-part-windows.tar.gz",
+          "sha256": "eb7db78cf4254dbb54a2bc76169bcaa26bf538beeae9c3aa0750471ff3d8411e",
+          "bytes": 158388
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.3/JustFits-part-linux-x86_64.tar.gz",
-          "sha256": "9a6e612d7d5b30b9c8d320f311f290b213e49c4c82a7b49a57defcdada1d8735",
-          "bytes": 84259479
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.4/JustFits-part-linux-x86_64.tar.gz",
+          "sha256": "5994269fb136ac6d3f5df581d60e8536e8ad4d24619d72748d1079a96df9c6ef",
+          "bytes": 158378
         }
       },
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.3/JustFits-mac.dmg",
-          "sha256": "b3c0fc0f8a04b11d6ec56ac492f7dd13c75d4a18399c6949a0f2a0d4061eaf6e",
-          "bytes": 322609825
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.4/JustFits-mac.dmg",
+          "sha256": "83158935a0dfc8a9219287356044d5f1b56db357aabad315405490c941b66e6c",
+          "bytes": 322615632
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.3/JustFits-windows-setup.exe",
-          "sha256": "78808fbb69fc0725717f8b51db1bdcb78abb7ca2891134e69f1eb097e00a73d6",
-          "bytes": 201103766
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.4/JustFits-windows-setup.exe",
+          "sha256": "c4378f909376295ec0201d5acbcf7d2a6517c4a2d2858c237b040ebfeb34ad56",
+          "bytes": 201101459
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.3/JustFits-windows-portable.exe",
-          "sha256": "cb0af3271367ac0055acea268cb0fa8c38ccbcc8566b0042791b340b40411c99",
-          "bytes": 200845493
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.4/JustFits-windows-portable.exe",
+          "sha256": "c4bcaa68de2d41a29adb66357118ac48803b6629c049b8847cacd9e6c6b7b987",
+          "bytes": 200843186
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.3/JustFits-linux-x86_64.AppImage",
-          "sha256": "525ae5a2410fefbf5a10cd5dec1b43f95391487f006589fee06282c21daeb7fc",
-          "bytes": 199809633
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.4/JustFits-linux-x86_64.AppImage",
+          "sha256": "194a3c05fb5f0b5e6bd79a13474b44c4d98d1d81306075fef0c4d0067a8f78be",
+          "bytes": 199805583
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.3/JustFits-linux-x86_64.tar.gz",
-          "sha256": "b7dc6a8facb7d1e23a77a8c8f58dd15c41e4a3380f3da5310998aaca3149f445",
-          "bytes": 203262999
+          "url": "https://github.com/ponder-dev/just-fits/releases/download/v1.5.4/JustFits-linux-x86_64.tar.gz",
+          "sha256": "4113da19e8cc4c3a9c61c42e2ace05a1a3137982ea71c6de6cf2afdf99e63351",
+          "bytes": 203261552
         }
       },
-      "kit": "1.5.1",
+      "kit": "1.9.0",
       "describe": {
         "url": "https://ponderdev.com/tools/justfits.json",
-        "sha256": "ef326900db3066275fd175b334296f2b8fcfbde39be39bab49a9b6f3ce58d6c7"
+        "sha256": "285a506056e487cb29beee402aa8f5cf6ac4212b0002d8358e288296dc52f65e"
       }
     },
     {
