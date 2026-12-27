@@ -2,9 +2,9 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justshots",
   "product": "Just Shots",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "licence": "GPL-3.0-or-later",
-  "kit": "1.5.2",
+  "kit": "1.9.0",
   "command": "justshots",
   "browsers": [
     {
@@ -250,7 +250,7 @@
       "metavar": "file.json",
       "type": "path",
       "default": null,
-      "help": "sign in from a saved session in a file, never on the command line: {\"cookies\": [{\"name\", \"value\", \"domain\", \"path\", \"secure\", \"httpOnly\", \"sameSite\", \"expires\"}], \"storage\": {\"key\": \"value\"}}. Playwright's storageState file works as it is. Cookies go only to the hosts they name (or the page's own host when they name none). The page given with --compare gets no session, and storage is set only on the page's own address, not after a redirect elsewhere. The file is secret: its contents are never printed, logged or written to the results. Keep it readable by you alone."
+      "help": "sign in from a saved session in a file, never on the command line: {\"cookies\": [{\"name\", \"value\", \"domain\", \"path\", \"secure\", \"httpOnly\", \"sameSite\", \"expires\"}], \"storage\": {\"key\": \"value\"}}. Playwright's storageState file works as it is. Cookies go only to the hosts they name (or the first page's site when they name none). The page given with --compare gets no session, and storage is set only on the first page's site, not after a redirect elsewhere. The file is secret: its contents are never printed, logged or written to the results. Keep it readable by you alone."
     },
     {
       "flags": [
