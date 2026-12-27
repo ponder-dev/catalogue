@@ -2,9 +2,9 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justicons",
   "product": "Just Icons",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "licence": "GPL-3.0-or-later",
-  "kit": "1.5.2",
+  "kit": "1.9.0",
   "command": "justicons",
   "job": "Turn one logo (SVG or PNG), or each of several logos in a folder, into favicon, PNG, Apple touch, maskable, PWA and app icons, with a manifest and the HTML head lines, from a preset you can edit.",
   "network": false,
@@ -315,20 +315,20 @@
     },
     {
       "code": 129,
-      "meaning": "Stopped by a hang-up. Part files and files this run made are removed."
+      "meaning": "Stopped by a hang-up. Finished logo folders are kept; the unfinished one's files are removed."
     },
     {
       "code": 130,
-      "meaning": "Stopped with Ctrl-C. Part files and files this run made are removed."
+      "meaning": "Stopped with Ctrl-C. Finished logo folders are kept; the unfinished one's files are removed."
     },
     {
       "code": 143,
-      "meaning": "Stopped by a terminate signal. Part files and files this run made are removed."
+      "meaning": "Stopped by a terminate signal. Finished logo folders are kept; the unfinished one's files are removed."
     }
   ],
   "guarantees": [
     "never writes over an existing file without --replace, and never over the logo",
-    "every file is written to a part name and renamed into place; a stopped run leaves no part file and removes what it made",
+    "every file is written to a part name and renamed into place; a stopped run leaves no part file, keeps the logo folders it finished and removes what else it made",
     "file names in a preset are plain names, so a preset cannot write outside the output folder",
     "an SVG with a script or an outside reference is refused before it is drawn",
     "sizes are bounded: 8 to 2048, ICO entries up to 256; an .icns always holds the ten macOS iconset sizes, 16 to 1024",
