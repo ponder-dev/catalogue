@@ -2,9 +2,9 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justzip",
   "product": "Just Zip",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "licence": "GPL-3.0-or-later",
-  "kit": "1.5.0",
+  "kit": "1.9.0",
   "command": "justzip",
   "job": "Make a zip archive that opens cleanly on any machine, and list, check or unpack zip and tar archives safely.",
   "network": false,
@@ -342,6 +342,7 @@
         "directories": "integer",
         "skipped": "array of {name, reason, detail}",
         "warnings": "array of {name, kind, detail}",
+        "endMarker": "false, only for a tar with no end marker",
         "dryRun": "boolean, only with --dry-run"
       },
       "list": {
@@ -349,8 +350,9 @@
         "kind": "string",
         "archiveBytes": "integer",
         "zip64": "boolean",
-        "entries": "array of {name, size, compressedSize, method, isDir, isLink, encrypted, encoding, mtime, safe}",
-        "notes": "array"
+        "entries": "array of {name, size, compressedSize, method, isDir, isLink, encrypted, encoding, mtime, safe, and leftOut {reason, detail} on an entry extract would not write}",
+        "notes": "array",
+        "endMarker": "false, only for a tar with no end marker"
       },
       "check": {
         "archive": "path",
@@ -358,7 +360,8 @@
         "checked": "integer",
         "problems": "array of {name, detail}",
         "unchecked": "array of {name, reason, detail}: entries that were not read, which make the exit 3",
-        "notes": "array"
+        "notes": "array",
+        "endMarker": "false, only for a tar with no end marker"
       }
     },
     "errors": {
@@ -374,6 +377,8 @@
       "special": "make: a device, socket or pipe was left out; extract: a special tar entry was not created; check: a special tar entry has nothing to read (exit 3)",
       "method": "extract, check: an entry uses a compression method this tool does not carry (exit 3)",
       "duplicate": "make, extract: a second entry for the same path (names equal ignoring case and accents spelled two ways) was not written (exit 3)",
+      "no-end-marker": "extract, list, check: a tar with no end marker (exit 3)",
+      "sparse": "extract, list, check: a tar that stores files with their empty stretches left out (GNU tar -S); nothing is written (exit 1)",
       "failed": "anything else"
     }
   },
@@ -398,7 +403,7 @@
     },
     {
       "code": 3,
-      "meaning": "Partly done, the same for make, extract and check: the work was done, and some entries were refused, could not be read, or (check) could not be checked. Each one is named. Junk left out on purpose does not count. A check that read nothing at all is also 3, never 0."
+      "meaning": "Partly done, the same for make, extract and check: the work was done, and some entries were refused, could not be read, or (check) could not be checked. Each one is named. Junk left out on purpose does not count. A check that read nothing at all is also 3, never 0. 3 is also a tar with no end marker (extract, list, check)."
     },
     {
       "code": 129,
@@ -417,7 +422,7 @@
     "never writes over an input or an existing file or folder",
     "never writes outside the folder being extracted into",
     "the archive is written to a temporary name and renamed into place, so a stopped run leaves no half archive",
-    "a failed or stopped extraction removes the folder it created",
+    "a failed extraction removes what it made; a stopped one keeps the finished files; neither removes a file it did not make",
     "list and check write nothing",
     "no network connection of any kind",
     "never prompts"
