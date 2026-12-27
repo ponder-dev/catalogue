@@ -2,9 +2,9 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justsort",
   "product": "Just Sort",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "licence": "GPL-3.0-or-later",
-  "kit": "1.5.2",
+  "kit": "1.9.0",
   "command": "justsort",
   "job": "Sort any pile of files (photos, videos, music, documents) into folders the person makes, by hand in the window. From the command line: the optional by-date passes, unattended (year folders over the whole pile, or dated folders inside the folders), and undo.",
   "network": false,
@@ -452,6 +452,7 @@
         "excludedByReason": "object",
         "lookAlikeGroups": "integer",
         "markedForTrash": "integer",
+        "trashedFiles": "array of path",
         "excludedList": "array"
       },
       "apply": {
@@ -465,10 +466,12 @@
         "failed": "integer",
         "bytes": "integer",
         "summary": "string",
+        "trashedFiles": "array of path",
         "moves": "array of {from,to,action}, only with --dry-run"
       },
       "undo": {
         "log": "path",
+        "at": "string",
         "restored": "integer",
         "missing": "integer",
         "conflicts": "integer",
@@ -478,7 +481,8 @@
       "keep": {
         "plan": "path",
         "group": "integer",
-        "markedForTrash": "integer"
+        "markedForTrash": "integer",
+        "trashedFiles": "array of path"
       },
       "inside": {
         "dryRun": "boolean",
@@ -507,6 +511,7 @@
         "failed": "integer",
         "bytes": "integer",
         "summary": "string",
+        "trashedFiles": "array of path",
         "excluded": "integer",
         "excludedByReason": "object",
         "moves": "array of {from,to,action}, only with --dry-run"
@@ -521,6 +526,7 @@
       "needs-ffmpeg": "--near was asked for and ffmpeg was not found",
       "cancelled": "stopped by a signal",
       "missing": "a file was gone by the time it was to move (exit 3)",
+      "changed": "a file marked for the trash, or the one kept in its place, is not as the plan saw it, so it was left (exit 3)",
       "read-only": "a file or folder is locked (exit 3)",
       "no-space": "the destination disk is full (exit 3)",
       "verify-failed": "a copy did not match, the original was kept (exit 3)",
