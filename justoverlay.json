@@ -2,9 +2,9 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justoverlay",
   "product": "Just Overlay",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "licence": "GPL-3.0-or-later",
-  "kit": "1.5.0",
+  "kit": "1.9.0",
   "command": "justoverlay",
   "job": "Put pictures, a second video or shapes on top of a video, placed, timed and faded or slid in and out.",
   "network": false,
@@ -18,7 +18,16 @@
       ".m4v",
       ".mkv",
       ".webm",
-      ".avi"
+      ".avi",
+      ".mpg",
+      ".mpeg",
+      ".wmv",
+      ".flv",
+      ".mts",
+      ".m2ts",
+      ".ts",
+      ".3gp",
+      ".3g2"
     ]
   },
   "layerFiles": {
@@ -35,7 +44,11 @@
         ".avif",
         ".bmp",
         ".tif",
-        ".tiff"
+        ".tiff",
+        ".heic",
+        ".heif",
+        ".apng",
+        ".svg"
       ]
     },
     "video": {
@@ -48,7 +61,16 @@
         ".m4v",
         ".mkv",
         ".webm",
-        ".avi"
+        ".avi",
+        ".mpg",
+        ".mpeg",
+        ".wmv",
+        ".flv",
+        ".mts",
+        ".m2ts",
+        ".ts",
+        ".3gp",
+        ".3g2"
       ]
     }
   },

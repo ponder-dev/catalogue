@@ -1,7 +1,7 @@
 {
   "schema": "ponderdev.catalogue/1",
-  "serial": 38,
-  "generated": "2026-12-27T09:13:25.825Z",
+  "serial": 39,
+  "generated": "2026-12-27T09:37:58.675Z",
   "tools": [
     {
       "id": "justfits",
@@ -413,73 +413,73 @@
       "page": "https://ponderdev.com/tools/just-overlay",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.3/JustOverlay-mac.zip",
-          "sha256": "7db30d23dac3762923d56af0fc7ef9a2f0a99995632d5fe1811ddafc7cf28a26",
-          "bytes": 313675231
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.1.0/JustOverlay-mac.zip",
+          "sha256": "e25d5ac98e8414bd28dc37ba5c6153f14bd40c3e3d9e532ef445d6eecc9a31e2",
+          "bytes": 317110716
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.3/JustOverlay-windows.zip",
-          "sha256": "dc4f6489e3dc2adbbf614f824bc24a708dd50deb34b00f746bdcb5371f4449d1",
-          "bytes": 276377076
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.1.0/JustOverlay-windows.zip",
+          "sha256": "c3528be384eee40bdbca25019090f43b47efbff9bed689969c937f31730376b2",
+          "bytes": 278284225
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.3/JustOverlay-linux-x86_64.tar.gz",
-          "sha256": "b79fe9aa12692bdf70f31f067dcd3f39ace8c7235bc2bd9c6379686cb8ce1d1a",
-          "bytes": 179183100
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.1.0/JustOverlay-linux-x86_64.tar.gz",
+          "sha256": "087501299d6f4ebf7add8feab74fcd4c29ef870148dbedfa3437fac7ae262963",
+          "bytes": 183002131
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-overlay",
-      "version": "1.0.3",
-      "released": "2026-12-22",
+      "version": "1.1.0",
+      "released": "2026-12-27",
       "parts": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.3/JustOverlay-part-mac.tar.gz",
-          "sha256": "c2b2375bc494ad3df39da20110ec5569f4d9f8b6a67f5d9959174e914f252ebe",
-          "bytes": 244279
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.1.0/JustOverlay-part-mac.tar.gz",
+          "sha256": "c64bb926d32dd45f2c42f75769bcc61bf9aa966e2a1a3a62aa189a96e9374c7e",
+          "bytes": 3803983
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.3/JustOverlay-part-windows.tar.gz",
-          "sha256": "d08c5758d67ebf5e023839e190720c4d24f702b14b0ee180ce40cb07daf3ac27",
-          "bytes": 245112
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.1.0/JustOverlay-part-windows.tar.gz",
+          "sha256": "977e4977cc868dc492b943ad0dec94011f220311617db65c280fa1812ea786cb",
+          "bytes": 2221393
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.3/JustOverlay-part-linux-x86_64.tar.gz",
-          "sha256": "29d52a795410e3dfd8e8ecbf780988876166899fffc9c85530020ae4c8593943",
-          "bytes": 243213
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.1.0/JustOverlay-part-linux-x86_64.tar.gz",
+          "sha256": "927465dbc815eeb14f1edb9e6005cfe5a08f9e3847825c7f9219daf7df686772",
+          "bytes": 4219439
         }
       },
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.3/JustOverlay-mac.dmg",
-          "sha256": "1fc22d3ac9dceceb7a006ac68e4aa0904d98a9d7132a7b5e9142f34f4844e561",
-          "bytes": 324802037
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.1.0/JustOverlay-mac.dmg",
+          "sha256": "ab0a3cb9e635519960cd680598938a002a3d42e4e1f900bbcbf915ac990d19d7",
+          "bytes": 328393305
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.3/JustOverlay-windows-setup.exe",
-          "sha256": "e3519b7adfac5fc259b5fd16148fb55de64bdabddc6a4d9c645bfbdf841b6d9a",
-          "bytes": 214298270
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.1.0/JustOverlay-windows-setup.exe",
+          "sha256": "7151584d0594faec8b186d4befcf26257b8d644d3e62bc13129a59f26a4973a2",
+          "bytes": 215762921
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.3/JustOverlay-windows-portable.exe",
-          "sha256": "17fd9fb1940a8d149f4a99151ed792fa4beea11d68d147ffb3fc50cda0726dcc",
-          "bytes": 196797654
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.1.0/JustOverlay-windows-portable.exe",
+          "sha256": "8e274d8cdacc9fd77c30b40192a85ed164dc2d8ca3a666aa63abb671dfb5edd3",
+          "bytes": 198219197
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.3/JustOverlay-linux-x86_64.AppImage",
-          "sha256": "9170d67b272b8bd378ef44246166b6152f3196b280e5b948d8b8777e3d102f92",
-          "bytes": 176117198
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.1.0/JustOverlay-linux-x86_64.AppImage",
+          "sha256": "85adb5c011559b36d3216f46d9a64be65457c3831ed910f1e24280aec8e7a599",
+          "bytes": 179828689
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.0.3/JustOverlay-linux-x86_64.tar.gz",
-          "sha256": "b79fe9aa12692bdf70f31f067dcd3f39ace8c7235bc2bd9c6379686cb8ce1d1a",
-          "bytes": 179183100
+          "url": "https://github.com/ponder-dev/just-overlay/releases/download/v1.1.0/JustOverlay-linux-x86_64.tar.gz",
+          "sha256": "087501299d6f4ebf7add8feab74fcd4c29ef870148dbedfa3437fac7ae262963",
+          "bytes": 183002131
         }
       },
-      "kit": "1.5.0",
+      "kit": "1.9.0",
       "describe": {
         "url": "https://ponderdev.com/tools/justoverlay.json",
-        "sha256": "f8b4b9b38ded51d27c6d0663d620eb02eb50b266ee5d20bea74c29b2a54315bc"
+        "sha256": "df220181a24fa1a7e23e2001fa366de52e1ba30ad45d33be5fbbe3140b07a54f"
       }
     },
     {
