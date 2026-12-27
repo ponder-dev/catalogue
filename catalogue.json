@@ -1,7 +1,7 @@
 {
   "schema": "ponderdev.catalogue/1",
-  "serial": 35,
-  "generated": "2026-12-27T07:29:04.225Z",
+  "serial": 36,
+  "generated": "2026-12-27T07:52:57.868Z",
   "tools": [
     {
       "id": "justfits",
@@ -90,73 +90,73 @@
       "page": "https://ponderdev.com/tools/just-jpeg",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.3/JustJPEG-mac.zip",
-          "sha256": "1b203fac2748d9fe1e920fd50dba28cdd4ee9d53e548e654d2510bb4aeb93f0b",
-          "bytes": 227052843
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.4/JustJPEG-mac.zip",
+          "sha256": "2fdd3d6927cf4389875a6902125bfa2044f2c7ec83efa9dac56a21ffffc956cf",
+          "bytes": 227046725
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.3/JustJPEG-windows.zip",
-          "sha256": "dd380ba6bd8714481630b19693a3bcbb63bddfc04dda9b040a01d6968531aaaa",
-          "bytes": 150956348
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.4/JustJPEG-windows.zip",
+          "sha256": "6f853fbf116150ae89b20565379bdca5279f1dd738b5110b869705e4eb5fc775",
+          "bytes": 150950431
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.3/JustJPEG-linux-x86_64.tar.gz",
-          "sha256": "e0127a890ad8f7a95fe48eeb2e28b5f8df02187ad1327905d774a36a0adc1f56",
-          "bytes": 127314051
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.4/JustJPEG-linux-x86_64.tar.gz",
+          "sha256": "6e45c2492d2e13a605778d5b50f28b3710e19e159eb683cb2d6db23ef475e8c0",
+          "bytes": 127307148
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-jpeg",
-      "version": "1.5.3",
-      "released": "2026-12-22",
+      "version": "1.5.4",
+      "released": "2026-12-27",
       "parts": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.3/JustJPEG-part-mac.tar.gz",
-          "sha256": "80a49a7b49792800191833a1311b82dff4330de4727f0815c503a9742a675d5c",
-          "bytes": 5050364
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.4/JustJPEG-part-mac.tar.gz",
+          "sha256": "6873a90c7d6ff4297b9e849c70ed48d9b673de228904736ded1c15c89ce202c6",
+          "bytes": 5043879
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.3/JustJPEG-part-windows.tar.gz",
-          "sha256": "4d0a80a714088af077b17f5dc4edc0484b5406d4936a00e0ebf4680d745b9f97",
-          "bytes": 5056078
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.4/JustJPEG-part-windows.tar.gz",
+          "sha256": "8a26922d55d8ea674fdff6b1b329f0eaa6472c5164e37e8ad128bb400b82f0cf",
+          "bytes": 5049698
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.3/JustJPEG-part-linux-x86_64.tar.gz",
-          "sha256": "7ef45af8d0c944c527d0d69fd6640d91c8c2f85be98ca2552ab9092f37a76aa8",
-          "bytes": 5057597
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.4/JustJPEG-part-linux-x86_64.tar.gz",
+          "sha256": "51909ebc742fe48cb83cd180248624e35ebdccb0efdddf8658cfa0ab9561451d",
+          "bytes": 5049648
         }
       },
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.3/JustJPEG-mac.dmg",
-          "sha256": "32b5a7788d8d92d4a1c0648fd9eeaf4e6249003175952277e74090feb4821842",
-          "bytes": 227426397
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.4/JustJPEG-mac.dmg",
+          "sha256": "f5dd46b77f3fb36b8733af2d05d7f6d56f09aca5ea74f6437143d202b5b70490",
+          "bytes": 227416057
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.3/JustJPEG-windows-setup.exe",
-          "sha256": "a9421ba2a3fd290cb4663451fb935e5e4b6b1d76914b30b09752b3180792a7dc",
-          "bytes": 107980791
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.4/JustJPEG-windows-setup.exe",
+          "sha256": "6b75663ad7eef17e1817b2d6a3647bd082de9271de5ca51998619d492bc727ba",
+          "bytes": 107975243
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.3/JustJPEG-windows-portable.exe",
-          "sha256": "eec25d4a99a197fb3a8ad407ae7e36ff447ad2733d0fa483015cd1e24488f1eb",
-          "bytes": 107733523
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.4/JustJPEG-windows-portable.exe",
+          "sha256": "0b2d6d2419ce06654d812aab3405b0f5d6077e311620d73c165917b7f592cbea",
+          "bytes": 107727969
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.3/JustJPEG-linux-x86_64.AppImage",
-          "sha256": "b5cad17e6b779c1e6873f97b791db95d707ca1c1c986e0993a9f0c421ee3fc0e",
-          "bytes": 125000236
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.4/JustJPEG-linux-x86_64.AppImage",
+          "sha256": "4d19e1c8f06e7595f4b3f58759f05aeef2106f12d792ad8ad023911de572b7c4",
+          "bytes": 125024873
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.3/JustJPEG-linux-x86_64.tar.gz",
-          "sha256": "e0127a890ad8f7a95fe48eeb2e28b5f8df02187ad1327905d774a36a0adc1f56",
-          "bytes": 127314051
+          "url": "https://github.com/ponder-dev/just-jpeg/releases/download/v1.5.4/JustJPEG-linux-x86_64.tar.gz",
+          "sha256": "6e45c2492d2e13a605778d5b50f28b3710e19e159eb683cb2d6db23ef475e8c0",
+          "bytes": 127307148
         }
       },
-      "kit": "1.5.0",
+      "kit": "1.9.0",
       "describe": {
         "url": "https://ponderdev.com/tools/justjpeg.json",
-        "sha256": "b71a07f8c2f4041d6271b67d51b8dee8b161652b6a8d1a0804023560fb202e6e"
+        "sha256": "a4bc0355ea5c0561db129997448b806c288f1a536ccf81d2d880b2446af04847"
       }
     },
     {
