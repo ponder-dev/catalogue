@@ -1,7 +1,7 @@
 {
   "schema": "ponderdev.catalogue/1",
-  "serial": 41,
-  "generated": "2026-12-27T18:18:10.705Z",
+  "serial": 42,
+  "generated": "2026-12-27T19:19:58.963Z",
   "tools": [
     {
       "id": "justfits",
@@ -580,73 +580,73 @@
       "page": "https://ponderdev.com/tools/just-mp3",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.0/JustMP3-mac.zip",
-          "sha256": "3fe1db8ce7ffc38185b74d8d85f96118ca0ec05fce399bfc7a1675b93793a553",
-          "bytes": 313625045
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.1/JustMP3-mac.zip",
+          "sha256": "283aafbc79029c9ca4fa5a0d804529b80f90f04c38680d61c1d3802936a24c74",
+          "bytes": 313625213
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.0/JustMP3-windows.zip",
-          "sha256": "e18b653ccd932a5a0ca8543c24347158001c52855077b35259106bfc0cb5a6e4",
-          "bytes": 276317549
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.1/JustMP3-windows.zip",
+          "sha256": "53e05358c599dab2f3af57ca80b29d5a8a07b6472838eaecacd94faa52ef344c",
+          "bytes": 276317454
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.0/JustMP3-linux-x86_64.tar.gz",
-          "sha256": "dcd2d856753e2ce39e4ca0e702827292b5f44e06bdb0f3f5e07b0674478771f8",
-          "bytes": 179204933
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.1/JustMP3-linux-x86_64.tar.gz",
+          "sha256": "35469bd5550bf68b9e75dbcd4c3b7bbe46c6762bbc42a6da7375af8fb240dc49",
+          "bytes": 179205835
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-mp3",
-      "version": "1.1.0",
-      "released": "2026-12-23",
+      "version": "1.1.1",
+      "released": "2026-12-27",
       "parts": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.0/JustMP3-part-mac.tar.gz",
-          "sha256": "3ca3f8252387f23b556fa58f889d62e153b1aea1c9b7a300f28fa7576e3ea086",
-          "bytes": 172306
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.1/JustMP3-part-mac.tar.gz",
+          "sha256": "f45bc1ecf7e1b3f30de57ddc1150848cbaeed0db2afa32cbfaa8de86203073e1",
+          "bytes": 172497
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.0/JustMP3-part-windows.tar.gz",
-          "sha256": "32c192f3e46c3a55811ac14a83e5f0fbc30de5e22dd1adbdd9739517671067ae",
-          "bytes": 172687
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.1/JustMP3-part-windows.tar.gz",
+          "sha256": "2a0d8e5dce88f865032962b3e38355061ef0ce0504cb7a212fbfdf6d125498e8",
+          "bytes": 172719
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.0/JustMP3-part-linux-x86_64.tar.gz",
-          "sha256": "1ba1e24a3e95132a6ea1ad6b24e795391543b485927e9e9ddffba4264c322c2e",
-          "bytes": 171321
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.1/JustMP3-part-linux-x86_64.tar.gz",
+          "sha256": "6a2e853284a2d0d79d6b95e028a77fedd7d94d383690f4b6bc4d17b6bb8b8ad6",
+          "bytes": 171515
         }
       },
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.0/JustMP3-mac.dmg",
-          "sha256": "0cc34d7ea797643365860bbdaa50145b2e50d84ece1b53992e34a612a4491a78",
-          "bytes": 324764254
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.1/JustMP3-mac.dmg",
+          "sha256": "995f8934e80ad78d5edd4a0c1f7df643fcbd7ac7000c4959dccca8da3518fd20",
+          "bytes": 324760877
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.0/JustMP3-windows-setup.exe",
-          "sha256": "2f2d60430a7c73584b703bb6b4c36bcef443daa5e0cb94e7fbed52c357a26160",
-          "bytes": 214282807
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.1/JustMP3-windows-setup.exe",
+          "sha256": "4d11f8cf4e60ceb8c9b8a8b9ea8f6cff4c938f18d7e814cfbedeabb2054998b1",
+          "bytes": 214282960
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.0/JustMP3-windows-portable.exe",
-          "sha256": "9a90958d5fc5c625ba42355ca75d8cbde18638ef6c3f6b070f41d60fc258edea",
-          "bytes": 196765451
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.1/JustMP3-windows-portable.exe",
+          "sha256": "0f4b30ec867882ac4a5729b8aa350dc4fe094a1aad4ca94c983d2f6f9c0e34c4",
+          "bytes": 196766798
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.0/JustMP3-linux-x86_64.AppImage",
-          "sha256": "2ddfbafa2db3ebbad5119edc9f1f52d84ec917b72ec6334dd12137ffb28d3412",
-          "bytes": 176158194
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.1/JustMP3-linux-x86_64.AppImage",
+          "sha256": "806d433426889bb4d4e26f7eab5a1117c6c25ed01a9f4dd2361695833bbb5a27",
+          "bytes": 176158183
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.0/JustMP3-linux-x86_64.tar.gz",
-          "sha256": "dcd2d856753e2ce39e4ca0e702827292b5f44e06bdb0f3f5e07b0674478771f8",
-          "bytes": 179204933
+          "url": "https://github.com/ponder-dev/just-mp3/releases/download/v1.1.1/JustMP3-linux-x86_64.tar.gz",
+          "sha256": "35469bd5550bf68b9e75dbcd4c3b7bbe46c6762bbc42a6da7375af8fb240dc49",
+          "bytes": 179205835
         }
       },
-      "kit": "1.5.1",
+      "kit": "1.9.0",
       "describe": {
         "url": "https://ponderdev.com/tools/justmp3.json",
-        "sha256": "f4cbe7b4e935f6072fcc3489a38213986371041a6f584cf6e464e54130e67171"
+        "sha256": "b5a14e6220ab4d263dc551fd3f2d504acf395b9ad9aa1aa0fb875928cb0b8eb4"
       }
     },
     {

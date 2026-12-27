@@ -2,9 +2,9 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justmp3",
   "product": "Just MP3",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "licence": "GPL-3.0-or-later",
-  "kit": "1.5.1",
+  "kit": "1.9.0",
   "command": "justmp3",
   "job": "Convert audio files and folders, and the sound of video, to MP3 or another common format, keeping names, folders, dates and tags.",
   "network": false,
@@ -242,6 +242,9 @@
       "sourceCodec": "string",
       "dates": "object {modified: boolean, created: kept|not-kept|unavailable}",
       "tags": "kept|partly|none-in-source",
+      "tagsLost": "string[], only when tags is partly",
+      "picturesLost": "integer, only when a cover picture was not kept",
+      "notes": "string[], only when the result carries a location, title or comment: which were kept from the original",
       "dryRun": "boolean"
     }
   },
