@@ -2,8 +2,8 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justcolor",
   "product": "Just Color",
-  "version": "1.0.5",
-  "kit": "1.5.2",
+  "version": "1.0.6",
+  "kit": "1.9.0",
   "licence": "GPL-3.0-or-later",
   "command": "justcolor",
   "job": "Grade a video: apply a conversion LUT, adjust seven sliders or fit them automatically, and add a film look.",
@@ -22,7 +22,12 @@
       ".mpg",
       ".mpeg",
       ".wmv",
-      ".flv"
+      ".flv",
+      ".mts",
+      ".m2ts",
+      ".ts",
+      ".3gp",
+      ".3g2"
     ],
     "note": "any file ffmpeg reads as a video; a still picture, a file with no picture and a file ffmpeg cannot read are refused with exit 1",
     "lut": {
@@ -319,6 +324,7 @@
       "duration": "number",
       "soundReencoded": "boolean",
       "soundNote": "string|null",
+      "lengthNote": "string|null",
       "dryRun": "boolean",
       "job": "object",
       "measurements": "object",
