@@ -2,17 +2,17 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justpeek",
   "product": "Just Peek",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "licence": "GPL-3.0-or-later",
-  "kit": "1.5.2",
+  "kit": "1.9.0",
   "command": "justpeek",
   "job": "See how a link or a web page will look when shared on chat apps, social sites and search, and what to fix.",
   "network": {
     "fetches": true,
-    "scope": "the address you give, and the images and icons that page itself names; nothing else",
+    "scope": "the address you give, and the images and icons that page itself names, on whatever site they are; nothing else",
     "local": "a local file never touches the network for the page; the one exception is the first PNG export from an npm install fetching Electron, which --no-fetch stops; --no-fetch refuses any request",
     "file": "src/net.cjs",
-    "electron": "the one other download: installed from npm, the first PNG export fetches Electron once from github.com/electron/electron/releases (src/own-electron.cjs), checks it against a pinned SHA-256 and keeps it in your user cache folder; never with --no-fetch"
+    "electron": "the one other download: installed from npm, the first PNG export fetches Electron once from github.com/electron/electron/releases (src/kit/own-electron.cjs), checks it against a pinned SHA-256 and keeps it in your user cache folder; never with --no-fetch"
   },
   "accepts": {
     "mediaTypes": [
@@ -311,7 +311,7 @@
     }
   ],
   "guarantees": [
-    "for a page, fetches only the address given and the images and icons that page names, over http or https, and lists each",
+    "for a page, fetches only the address given and the images and icons that page names (on whatever site they are), over http or https, and lists each",
     "never follows a public page to a private or local address",
     "a local file never touches the network for the page; the one exception is the first PNG export from an npm install fetching Electron, which --no-fetch stops",
     "nothing is written unless -o is given, and then only into that folder; --dry-run writes nothing at all",
