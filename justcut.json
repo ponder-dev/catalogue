@@ -2,9 +2,9 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justcut",
   "product": "Just Cut",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "licence": "GPL-3.0-or-later",
-  "kit": "1.5.0",
+  "kit": "1.9.0",
   "command": "justcut",
   "job": "Cut a video down and put the pieces in order.",
   "network": false,
@@ -22,7 +22,12 @@
       ".mpg",
       ".mpeg",
       ".wmv",
-      ".flv"
+      ".flv",
+      ".mts",
+      ".m2ts",
+      ".ts",
+      ".3gp",
+      ".3g2"
     ]
   },
   "emits": {
@@ -329,6 +334,10 @@
     {
       "code": 2,
       "meaning": "Usage: a bad option or value, a bad job file, no clips, a missing clip, an edit that does not fit its clips, or an output name it will not write to. Nothing was started."
+    },
+    {
+      "code": 3,
+      "meaning": "Partly done: a video in a folder could not be read and was left out, as a note says. The file was written from the rest (with --dry-run, would be)."
     },
     {
       "code": 129,
