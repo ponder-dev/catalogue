@@ -2,7 +2,7 @@
   "schema": "ponderdev.cli-describe/1",
   "name": "justshots",
   "product": "Just Shots",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "licence": "GPL-3.0-or-later",
   "kit": "1.9.0",
   "command": "justshots",
@@ -26,7 +26,7 @@
   "job": "Take pictures of a web page or a list of pages at phone, tablet and desktop sizes, light and dark, first screen or full page, and compare two versions.",
   "network": {
     "fetches": true,
-    "scope": "the address you give, and what that page itself loads; nothing else",
+    "scope": "the address you give, and what that page itself loads; and a browser it does not have yet, downloaded once: its own (an npm install), and Firefox or WebKit the first time --browser asks for one; nothing else",
     "local": "a local file loads offline; --offline refuses any public address",
     "file": "src/shoot-electron.cjs"
   },
@@ -591,7 +591,7 @@
     }
   ],
   "guarantees": [
-    "loads only the address given and what that page itself loads, and reports every host and every refused request",
+    "loads only the address given and what that page itself loads (and, once, a browser it does not have yet), and reports every host and every refused request",
     "never lets a public page reach a private or local address",
     "a local file loads offline and reads only its own folder",
     "pages run sandboxed with no node access, no kept cookies, and every permission refused",

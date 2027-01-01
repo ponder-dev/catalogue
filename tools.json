@@ -1,5 +1,5 @@
 {
-  "_note": "The list bin/catalogue builds catalogue.json from. Facts only: what each tool is called, its one job, and where it lives. A tool is listed as coming until its repo is public and has a published release.",
+  "_note": "The list bin/catalogue builds catalogue.json from. Facts only: what each tool is called, its one job, and where it lives. A tool is listed as coming until its repo is public and has a published release. The tag \"studio\" puts a tool in the belt's default studio once it is released; the steps follow the order of this list.",
   "tools": [
     {
       "id": "justfits",
@@ -20,35 +20,50 @@
       "product": "Just Cut",
       "job": "Cut a video down and put the pieces in order.",
       "repo": "ponder-dev/just-cut",
-      "page": "https://ponderdev.com/tools/just-cut"
+      "page": "https://ponderdev.com/tools/just-cut",
+      "tags": [
+        "studio"
+      ]
     },
     {
       "id": "justcolor",
       "product": "Just Color",
       "job": "Make a video look right.",
       "repo": "ponder-dev/just-color",
-      "page": "https://ponderdev.com/tools/just-color"
+      "page": "https://ponderdev.com/tools/just-color",
+      "tags": [
+        "studio"
+      ]
     },
     {
       "id": "justsound",
       "product": "Just Sound",
       "job": "Make the audio in a video sound right.",
       "repo": "ponder-dev/just-sound",
-      "page": "https://ponderdev.com/tools/just-sound"
+      "page": "https://ponderdev.com/tools/just-sound",
+      "tags": [
+        "studio"
+      ]
     },
     {
       "id": "justcaption",
       "product": "Just Caption",
       "job": "Put captions on a video.",
       "repo": "ponder-dev/just-caption",
-      "page": "https://ponderdev.com/tools/just-caption"
+      "page": "https://ponderdev.com/tools/just-caption",
+      "tags": [
+        "studio"
+      ]
     },
     {
       "id": "justoverlay",
       "product": "Just Overlay",
       "job": "Put things on top of a video.",
       "repo": "ponder-dev/just-overlay",
-      "page": "https://ponderdev.com/tools/just-overlay"
+      "page": "https://ponderdev.com/tools/just-overlay",
+      "tags": [
+        "studio"
+      ]
     },
     {
       "id": "justzip",

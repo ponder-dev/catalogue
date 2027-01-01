@@ -1,7 +1,7 @@
 {
   "schema": "ponderdev.catalogue/1",
-  "serial": 42,
-  "generated": "2026-12-27T19:19:58.963Z",
+  "serial": 43,
+  "generated": "2027-01-01T20:03:27.488Z",
   "tools": [
     {
       "id": "justfits",
@@ -184,6 +184,9 @@
         }
       },
       "needs": [],
+      "tags": [
+        "studio"
+      ],
       "repo": "https://github.com/ponder-dev/just-cut",
       "version": "1.2.4",
       "released": "2026-12-27",
@@ -262,6 +265,9 @@
         }
       },
       "needs": [],
+      "tags": [
+        "studio"
+      ],
       "repo": "https://github.com/ponder-dev/just-color",
       "version": "1.0.6",
       "released": "2026-12-27",
@@ -340,6 +346,9 @@
         }
       },
       "needs": [],
+      "tags": [
+        "studio"
+      ],
       "repo": "https://github.com/ponder-dev/just-sound",
       "version": "1.1.1",
       "released": "2026-12-27",
@@ -402,6 +411,9 @@
       "page": "https://ponderdev.com/tools/just-caption",
       "assets": {},
       "needs": [],
+      "tags": [
+        "studio"
+      ],
       "repo": "https://github.com/ponder-dev/just-caption"
     },
     {
@@ -429,6 +441,9 @@
         }
       },
       "needs": [],
+      "tags": [
+        "studio"
+      ],
       "repo": "https://github.com/ponder-dev/just-overlay",
       "version": "1.1.0",
       "released": "2026-12-27",
@@ -814,73 +829,73 @@
       "page": "https://ponderdev.com/tools/just-shots",
       "assets": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.1/JustShots-mac.zip",
-          "sha256": "4882d59a28175be8aae45e8e967e4f528e8343a304fb706ce806459e16e715cc",
-          "bytes": 220294478
+          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.2/JustShots-mac.zip",
+          "sha256": "57f5bbb7b9bbd38f71388b516c30e60893dcce7411e4b75ffeb4e66f4b9ab4e3",
+          "bytes": 220294603
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.1/JustShots-windows.zip",
-          "sha256": "ea8df044501b581a31f673160155e27c513a5cb66c426c4dd669ef4b46c89637",
-          "bytes": 149128479
+          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.2/JustShots-windows.zip",
+          "sha256": "49112f50d7311ccba54afb031428a1903745dbd2341e9678b0df787ad227702b",
+          "bytes": 149128594
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.1/JustShots-linux-x86_64.tar.gz",
-          "sha256": "21bbc0f7c9676ac4fd36f9d963edbbdfb74a5971422e6d5a69d133ae2e7c8e2f",
-          "bytes": 125600849
+          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.2/JustShots-linux-x86_64.tar.gz",
+          "sha256": "30ff0d2fa14160c53dfad338a89bbba1fac588c9c112412c9cf4d695a8f7f938",
+          "bytes": 125601306
         }
       },
       "needs": [],
       "repo": "https://github.com/ponder-dev/just-shots",
-      "version": "1.1.1",
-      "released": "2026-12-27",
+      "version": "1.1.2",
+      "released": "2027-01-01",
       "parts": {
         "mac": {
-          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.1/JustShots-part-mac.tar.gz",
-          "sha256": "4b7b18807485e235c4ba866512d27efa5b305551a7cd1209c1ff5b7f6d3f0e62",
-          "bytes": 3228812
+          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.2/JustShots-part-mac.tar.gz",
+          "sha256": "38d968822d2bf1317921a86ca580caaed96ee9a4dcb0ed8c9457c6f9a0f8e060",
+          "bytes": 3228970
         },
         "windows-x64": {
-          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.1/JustShots-part-windows.tar.gz",
-          "sha256": "e09f65cf944a8c82610a09da03339d37d4a3b9a27b80dd62476154e2e6e3f2bf",
-          "bytes": 3229323
+          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.2/JustShots-part-windows.tar.gz",
+          "sha256": "cd3bdf6a4eedae5d7adc03720793cc97bbd4a259684dd43985516e8c572dce89",
+          "bytes": 3229466
         },
         "linux-x86_64": {
-          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.1/JustShots-part-linux-x86_64.tar.gz",
-          "sha256": "e9e90e53b6296222dcf1a9d3bf12c612aa4ffbe5136c9f0b6fb23f2aad3088f6",
-          "bytes": 3230922
+          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.2/JustShots-part-linux-x86_64.tar.gz",
+          "sha256": "311f732d43eeeeaf62104f5279f81edda58e532aa42677604cfe83eb9a6b8f7d",
+          "bytes": 3230930
         }
       },
       "downloads": {
         "mac-dmg": {
-          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.1/JustShots-mac.dmg",
-          "sha256": "957f392b90a5215bcd1fd2ba94aeddedfbbf2edb5f67b3b036bf75859896465f",
-          "bytes": 228095620
+          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.2/JustShots-mac.dmg",
+          "sha256": "45b71fd52d2ad545bd48c4f91316c7026c5d02b31fe307583222bd7425bab155",
+          "bytes": 228095919
         },
         "windows-setup": {
-          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.1/JustShots-windows-setup.exe",
-          "sha256": "e7aee3d892a45e8e2da21d7f540cebc8eba2ce89a1793cc2986b0671484ec9cf",
-          "bytes": 115155736
+          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.2/JustShots-windows-setup.exe",
+          "sha256": "77473d0f862d8d479e31abb6a46ebb20901485b528653637abbe20bb89f8a329",
+          "bytes": 115155878
         },
         "windows-portable": {
-          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.1/JustShots-windows-portable.exe",
-          "sha256": "5fce37f6949ae6a75c34c0a171c1c5b11561c87c84be6814027ec6bd98f7d175",
-          "bytes": 104466270
+          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.2/JustShots-windows-portable.exe",
+          "sha256": "986ba0ed956fd3d1d010ec37b092e638ef5322cb248fa7ea39e83a25e777beac",
+          "bytes": 104471446
         },
         "linux-appimage": {
-          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.1/JustShots-linux-x86_64.AppImage",
-          "sha256": "7bf398354ce3ac56f6301f9f4ff75563cb6a426838323154dfa46e764192c5fc",
-          "bytes": 124085781
+          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.2/JustShots-linux-x86_64.AppImage",
+          "sha256": "c10491110afc831c92b7f9c8b2c805ee9cc2e510f58aee8bfa640b85db03a20c",
+          "bytes": 124085727
         },
         "linux-tar": {
-          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.1/JustShots-linux-x86_64.tar.gz",
-          "sha256": "21bbc0f7c9676ac4fd36f9d963edbbdfb74a5971422e6d5a69d133ae2e7c8e2f",
-          "bytes": 125600849
+          "url": "https://github.com/ponder-dev/just-shots/releases/download/v1.1.2/JustShots-linux-x86_64.tar.gz",
+          "sha256": "30ff0d2fa14160c53dfad338a89bbba1fac588c9c112412c9cf4d695a8f7f938",
+          "bytes": 125601306
         }
       },
       "kit": "1.9.0",
       "describe": {
         "url": "https://ponderdev.com/tools/justshots.json",
-        "sha256": "5a5b0faa56572ef71b5396f49a9c00e8287d8b4c0dd9c58a82565c9e608c948b"
+        "sha256": "23e0614c5454fed997679a2039ad39d621be9d1d9f1eaf357f309c75b166dd2c"
       }
     },
     {
